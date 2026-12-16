@@ -1,6 +1,7 @@
 import {
   ALERT_TYPES, VIBRATION_PATTERNS, DEFAULT_SETTINGS, clampSensitivity,
-  thresholdForSensitivity, classifySound, createAlert, addToHistory,
+  thresholdForSensitivity, classifyWindow, mapYamnetCategories,
+  combineSuggestions, createAlert, addToHistory,
   buildEmergencyMessage, smsLink, formatClock,
 } from "./logic.js";
 
@@ -16,6 +17,7 @@ const els = {
   helpBtn: $("help-btn"), helpOut: $("help-out"), helpText: $("help-text"),
   helpSms: $("help-sms"), helpShare: $("help-share"), helpCopy: $("help-copy"),
   helpNote: $("help-note"), wakeNote: $("wake-note"),
+  hearing: $("hearing"), modelNote: $("model-note"),
 };
 
 const SETTINGS_KEY = "hearme-settings";
@@ -132,9 +134,62 @@ els.helpShare.addEventListener("click", async () => {
 });
 
 // Microphone listening
-let stream = null, audioCtx = null, rafId = null;
-let lastAlertAt = 0, loudSince = 0, burstTimes = [], wasLoud = false;
+let stream = null, audioCtx = null, rafId = null, processor = null;
+let lastAlertAt = 0, lastAlertType = "", loudSince = 0, burstTimes = [], wasLoud = false;
 let listening = false, wakeLock = null;
+let featureFrames = [], noiseFloor = 0.01, lastModelRun = 0, yamnetSuggestion = null;
+let pcmChunks = [], pcmSamples = 0; // about 3 seconds of raw audio for YAMNet
+let audioClassifier = null, modelState = "idle"; // idle|loading|ready|failed
+
+// YAMNet through MediaPipe Tasks Audio, loaded lazily from CDN. Audio is
+// classified on this device; only the model file is downloaded once.
+async function loadSoundModel() {
+  if (modelState === "loading" || modelState === "ready") return;
+  modelState = "loading";
+  els.modelNote.textContent = "Loading sound recognition model (one time download, about 4 MB). Pattern detection works meanwhile.";
+  try {
+    const { AudioClassifier, FilesetResolver } = await import(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio@0.10.14/+esm"
+    );
+    const fileset = await FilesetResolver.forAudioTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio@0.10.14/wasm"
+    );
+    audioClassifier = await AudioClassifier.createFromOptions(fileset, {
+      baseOptions: {
+        modelAssetPath:
+          "https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet/resolve/main/yamnet.tflite",
+      },
+      maxResults: 8,
+    });
+    modelState = "ready";
+    els.modelNote.textContent = "Sound recognition model ready. HearMe suggests the type of sound it hears, on this device.";
+  } catch {
+    modelState = "failed";
+    els.modelNote.textContent = "Sound model could not load (network). Using pattern detection to suggest the sound type instead.";
+  }
+}
+
+function recentPcm(seconds = 2) {
+  const want = Math.floor((audioCtx?.sampleRate || 44100) * seconds);
+  const out = new Float32Array(Math.min(want, pcmSamples));
+  let pos = out.length;
+  for (let i = pcmChunks.length - 1; i >= 0 && pos > 0; i--) {
+    const chunk = pcmChunks[i];
+    const take = Math.min(chunk.length, pos);
+    out.set(chunk.subarray(chunk.length - take), pos - take);
+    pos -= take;
+  }
+  return out;
+}
+
+function runYamnet() {
+  if (modelState !== "ready" || !audioClassifier || pcmSamples < audioCtx.sampleRate * 0.6) return;
+  try {
+    const results = audioClassifier.classify(recentPcm(2), audioCtx.sampleRate);
+    const categories = results?.[0]?.classifications?.[0]?.categories || [];
+    yamnetSuggestion = mapYamnetCategories(categories);
+  } catch { yamnetSuggestion = null; }
+}
 
 function setStatus(text, live = false) {
   els.status.textContent = text;
@@ -178,61 +233,135 @@ async function startListening() {
     return;
   }
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // Raw audio: noise suppression and auto gain hide doorbells and alarms.
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+    });
   } catch {
-    setStatus("Microphone permission was not given. Allow the microphone, then tap Start listening again.");
-    return;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch {
+      setStatus("Microphone permission was not given. Allow the microphone, then tap Start listening again.");
+      return;
+    }
   }
   audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  await audioCtx.resume().catch(() => {});
   const source = audioCtx.createMediaStreamSource(stream);
   const analyser = audioCtx.createAnalyser();
   analyser.fftSize = 2048;
+  analyser.smoothingTimeConstant = 0.35;
   source.connect(analyser);
+
+  // Capture raw PCM for YAMNet (ScriptProcessor works in Safari and Chrome).
+  processor = audioCtx.createScriptProcessor(4096, 1, 1);
+  const mute = audioCtx.createGain();
+  mute.gain.value = 0;
+  processor.onaudioprocess = (e) => {
+    const data = e.inputBuffer.getChannelData(0);
+    pcmChunks.push(new Float32Array(data));
+    pcmSamples += data.length;
+    const cap = audioCtx.sampleRate * 3;
+    while (pcmSamples > cap && pcmChunks.length > 1) {
+      pcmSamples -= pcmChunks[0].length;
+      pcmChunks.shift();
+    }
+  };
+  source.connect(processor);
+  processor.connect(mute);
+  mute.connect(audioCtx.destination);
+
   const timeData = new Float32Array(analyser.fftSize);
   const freqData = new Uint8Array(analyser.frequencyBinCount);
   els.start.disabled = true;
   els.stop.disabled = false;
   listening = true;
+  featureFrames = []; burstTimes = []; loudSince = 0; wasLoud = false;
   requestWakeLock();
-  setStatus("Listening now. Keep this page open with the screen on. Important sounds will appear here in big text.", true);
+  loadSoundModel();
+  setStatus("Listening now. Keep this page open with the screen on. HearMe will suggest the type of sound it hears.", true);
+  els.hearing.textContent = "Hearing: quiet";
 
   const tick = () => {
+    if (!listening) return;
     analyser.getFloatTimeDomainData(timeData);
     analyser.getByteFrequencyData(freqData);
-    let sum = 0;
-    for (const v of timeData) sum += v * v;
+    let sum = 0, crossings = 0;
+    for (let i = 0; i < timeData.length; i++) {
+      sum += timeData[i] * timeData[i];
+      if (i > 0 && (timeData[i] >= 0) !== (timeData[i - 1] >= 0)) crossings++;
+    }
     const rms = Math.sqrt(sum / timeData.length);
-    els.meter.style.width = `${Math.min(100, rms * 220)}%`;
+    els.meter.style.width = `${Math.min(100, rms * 320)}%`;
 
-    let peakBin = 0, total = 0, high = 0;
+    // Spectral features from the FFT magnitude spectrum.
     const binHz = audioCtx.sampleRate / analyser.fftSize;
+    let peakBin = 1, total = 0, low = 0, mid = 0, high = 0, weighted = 0, logSum = 0, bins = 0;
     for (let i = 1; i < freqData.length; i++) {
-      total += freqData[i];
-      if (i * binHz > 2000) high += freqData[i];
+      const hz = i * binHz;
+      if (hz > 8000) break;
+      const mag = freqData[i] / 255;
+      total += mag; weighted += mag * hz; bins++;
+      logSum += Math.log(mag + 1e-4);
+      if (hz < 300) low += mag; else if (hz <= 2000) mid += mag; else high += mag;
       if (freqData[i] > freqData[peakBin]) peakBin = i;
     }
+    const centroid = total ? weighted / total : 0;
+    const flatness = total && bins
+      ? Math.min(1, Math.exp(logSum / bins) / (total / bins))
+      : 0.5;
+    const peakMag = freqData[peakBin] / 255;
+    const harmonicRatio = total ? Math.min(1, (peakMag * bins) / (total * 6)) : 0;
+
     const now = Date.now();
-    const threshold = thresholdForSensitivity(settings.sensitivity);
+    // Adaptive threshold: room noise floor learned while quiet.
+    if (rms < thresholdForSensitivity(settings.sensitivity)) {
+      noiseFloor = noiseFloor * 0.98 + rms * 0.02;
+    }
+    const threshold = Math.max(
+      thresholdForSensitivity(settings.sensitivity),
+      Math.min(0.12, noiseFloor * 3.5)
+    );
     const loud = rms >= threshold;
     if (loud && !wasLoud) { burstTimes.push(now); if (!loudSince) loudSince = now; }
-    if (!loud) loudSince = 0;
+    if (!loud && now - (burstTimes[burstTimes.length - 1] || 0) > 1200) loudSince = 0;
     wasLoud = loud;
-    burstTimes = burstTimes.filter((t) => now - t < 4000);
+    burstTimes = burstTimes.filter((t) => now - t < 5000);
 
-    if (loud && now - lastAlertAt > 4000) {
-      const result = classifySound({
-        rms,
-        peakFrequency: peakBin * binHz,
-        highRatio: total ? high / total : 0,
-        burstCount: Math.max(1, burstTimes.length),
-        durationMs: loudSince ? now - loudSince : 0,
-      }, settings.sensitivity);
-      if (result) {
-        lastAlertAt = now;
-        const alert = createAlert(result.type, "microphone", now);
-        alert.detail = `${ALERT_TYPES[result.type].detail} (${result.confidence} confidence)`;
-        showAlert(alert);
+    featureFrames.push({
+      at: now, rms,
+      peakFrequency: peakBin * binHz,
+      spectralCentroid: centroid,
+      highRatio: total ? high / total : 0,
+      midRatio: total ? mid / total : 0,
+      lowRatio: total ? low / total : 0,
+      flatness, harmonicRatio,
+      zeroCrossingRate: crossings / timeData.length,
+      burstCount: Math.max(1, burstTimes.length),
+      durationMs: loudSince ? now - loudSince : 0,
+    });
+    featureFrames = featureFrames.filter((f) => now - f.at < 2500);
+
+    if (loud) {
+      // Let the event develop briefly so bursts and pitch movement count,
+      // then suggest a type. YAMNet runs at most twice a second.
+      if (now - lastModelRun > 550) { lastModelRun = now; runYamnet(); }
+      const heuristic = classifyWindow(featureFrames, settings.sensitivity);
+      const suggestion = combineSuggestions(yamnetSuggestion, heuristic);
+      if (suggestion) {
+        els.hearing.textContent =
+          `Hearing: ${suggestion.label.toLowerCase()} (${suggestion.confidence} confidence)`;
+        const cooledDown = now - lastAlertAt > 6000 || suggestion.type !== lastAlertType;
+        const developed = loudSince && now - loudSince > 650;
+        const urgent = suggestion.type === "alarm" && suggestion.score >= 0.5;
+        if ((developed || urgent) && cooledDown && suggestion.score >= 0.34) {
+          lastAlertAt = now;
+          lastAlertType = suggestion.type;
+          showAlert(createAlert(suggestion.type, "microphone", now, suggestion));
+        }
       }
+    } else if (now - lastAlertAt > 2500) {
+      els.hearing.textContent = "Hearing: quiet";
+      yamnetSuggestion = null;
     }
     rafId = requestAnimationFrame(tick);
   };
@@ -243,10 +372,14 @@ function stopListening() {
   listening = false;
   releaseWakeLock();
   els.wakeNote.textContent = "";
+  els.hearing.textContent = "";
   cancelAnimationFrame(rafId);
+  processor?.disconnect();
+  processor = null;
   stream?.getTracks().forEach((t) => t.stop());
   audioCtx?.close().catch(() => {});
   stream = null; audioCtx = null;
+  pcmChunks = []; pcmSamples = 0; featureFrames = [];
   els.meter.style.width = "0%";
   els.start.disabled = false;
   els.stop.disabled = true;

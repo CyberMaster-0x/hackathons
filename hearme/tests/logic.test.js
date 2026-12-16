@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  clampSensitivity, thresholdForSensitivity, classifySound, createAlert,
+  clampSensitivity, thresholdForSensitivity, classifySound, classifyWindow,
+  mapYamnetCategories, combineSuggestions, createAlert,
   addToHistory, buildEmergencyMessage, smsLink, VIBRATION_PATTERNS, ALERT_TYPES,
 } from "../logic.js";
 
@@ -15,7 +16,7 @@ test("sensitivity clamps to 1..10", () => {
 test("higher sensitivity lowers the loudness threshold", () => {
   assert.ok(thresholdForSensitivity(10) < thresholdForSensitivity(5));
   assert.ok(thresholdForSensitivity(5) < thresholdForSensitivity(1));
-  assert.equal(thresholdForSensitivity(5), 0.225);
+  assert.equal(thresholdForSensitivity(5), 0.1);
 });
 
 test("quiet sound does not alert", () => {
@@ -34,16 +35,16 @@ test("single high beep is not called an alarm", () => {
   assert.notEqual(r.type, "alarm");
 });
 
-test("two mid pitch bursts classify as possible doorbell", () => {
+test("two mid pitch bursts suggest possible doorbell first", () => {
   const r = classifySound({ rms: 0.3, peakFrequency: 800, highRatio: 0.1, burstCount: 2, durationMs: 300 }, 5);
   assert.equal(r.type, "doorbell");
-  assert.equal(r.confidence, "low");
+  assert.equal(r.label, "Possible doorbell");
 });
 
-test("sustained mid pitch sound classifies as possible baby, low confidence", () => {
+test("sustained mid pitch sound suggests possible baby crying first", () => {
   const r = classifySound({ rms: 0.4, peakFrequency: 550, highRatio: 0.1, burstCount: 1, durationMs: 1500 }, 5);
   assert.equal(r.type, "baby");
-  assert.equal(r.confidence, "low");
+  assert.equal(r.label, "Possible baby crying");
 });
 
 test("very loud sound classifies as loud", () => {
@@ -52,14 +53,14 @@ test("very loud sound classifies as loud", () => {
 });
 
 test("sensitivity changes what triggers", () => {
-  const features = { rms: 0.15, peakFrequency: 800, highRatio: 0.1, burstCount: 2, durationMs: 300 };
+  const features = { rms: 0.08, peakFrequency: 800, highRatio: 0.1, burstCount: 2, durationMs: 300 };
   assert.equal(classifySound(features, 1), null);
   assert.equal(classifySound(features, 10).type, "doorbell");
 });
 
 test("createAlert carries label, urgency and source", () => {
   const a = createAlert("alarm", "simulation", 1000);
-  assert.equal(a.label, "ALARM");
+  assert.equal(a.label, "Possible alarm");
   assert.equal(a.urgency, "urgent");
   assert.equal(a.source, "simulation");
   assert.equal(createAlert("nope", "microphone", 1000).type, "sound");
@@ -95,4 +96,92 @@ test("sms link cleans the number and encodes the message", () => {
   const link = smsLink("+234 801-234", "I need help & more");
   assert.ok(link.startsWith("sms:+234801234?&body="));
   assert.ok(link.includes(encodeURIComponent("I need help & more")));
+});
+
+// Synthetic real-world patterns (feature shapes a phone mic produces)
+test("ding-dong doorbell pattern suggests doorbell first", () => {
+  const r = classifySound({ rms: 0.16, peakFrequency: 660, spectralCentroid: 900,
+    highRatio: 0.08, midRatio: 0.82, lowRatio: 0.1, flatness: 0.08,
+    harmonicRatio: 0.9, burstCount: 2, durationMs: 900, pitchVariation: 0.25 }, 5);
+  assert.equal(r.type, "doorbell");
+  assert.equal(r.label, "Possible doorbell");
+});
+
+test("smoke alarm beeps suggest alarm, not generic sound", () => {
+  const r = classifySound({ rms: 0.2, peakFrequency: 3100, spectralCentroid: 3200,
+    highRatio: 0.85, midRatio: 0.14, lowRatio: 0.01, flatness: 0.05,
+    harmonicRatio: 0.95, burstCount: 3, durationMs: 1200 }, 5);
+  assert.equal(r.type, "alarm");
+  assert.equal(r.label, "Possible alarm");
+});
+
+test("baby wail pattern suggests baby crying", () => {
+  const frames = Array.from({ length: 20 }, (_, i) => ({
+    rms: 0.18, peakFrequency: 450 + Math.sin(i / 3) * 220, spectralCentroid: 800,
+    highRatio: 0.15, midRatio: 0.75, lowRatio: 0.1, flatness: 0.2,
+    harmonicRatio: 0.7, burstCount: 2, durationMs: 1600, zeroCrossingRate: 0.08,
+  }));
+  const r = classifyWindow(frames, 5);
+  assert.equal(r.type, "baby");
+  assert.equal(r.label, "Possible baby crying");
+});
+
+test("speech pattern suggests possible voice calling", () => {
+  const r = classifySound({ rms: 0.14, peakFrequency: 220, spectralCentroid: 1100,
+    highRatio: 0.2, midRatio: 0.65, lowRatio: 0.15, flatness: 0.45,
+    harmonicRatio: 0.35, burstCount: 5, durationMs: 1500, pitchVariation: 0.7 }, 5);
+  assert.equal(r.type, "voice");
+});
+
+test("knock pattern suggests doorbell", () => {
+  const r = classifySound({ rms: 0.22, peakFrequency: 140, spectralCentroid: 420,
+    highRatio: 0.1, midRatio: 0.3, lowRatio: 0.6, flatness: 0.4,
+    harmonicRatio: 0.3, burstCount: 3, durationMs: 500 }, 5);
+  assert.equal(r.type, "doorbell");
+});
+
+test("every loud pattern suggests a named type, never bare sound", () => {
+  const patterns = [
+    { rms: 0.3, peakFrequency: 900, burstCount: 1, durationMs: 300 },
+    { rms: 0.12, peakFrequency: 2500, highRatio: 0.6, burstCount: 2, durationMs: 800 },
+    { rms: 0.5, peakFrequency: 120, flatness: 0.8, burstCount: 1, durationMs: 150 },
+  ];
+  for (const p of patterns) {
+    const r = classifySound(p, 5);
+    assert.ok(r && r.type !== "sound", JSON.stringify(r));
+    assert.match(r.label, /^Possible /);
+    assert.ok(["low", "medium", "high"].includes(r.confidence));
+  }
+});
+
+test("YAMNet labels map to type-first suggestions", () => {
+  const cases = [
+    [[{ categoryName: "Doorbell", score: 0.62 }, { categoryName: "Speech", score: 0.2 }], "doorbell"],
+    [[{ categoryName: "Smoke detector, smoke alarm", score: 0.71 }], "alarm"],
+    [[{ categoryName: "Baby cry, infant cry", score: 0.55 }], "baby"],
+    [[{ categoryName: "Speech", score: 0.8 }], "voice"],
+    [[{ categoryName: "Knock", score: 0.4 }], "doorbell"],
+  ];
+  for (const [cats, type] of cases) {
+    const r = mapYamnetCategories(cats);
+    assert.equal(r.type, type);
+    assert.match(r.label, /^Possible /);
+  }
+  assert.equal(mapYamnetCategories([{ categoryName: "Music", score: 0.9 }]), null);
+  assert.equal(mapYamnetCategories([{ categoryName: "Doorbell", score: 0.05 }]), null);
+});
+
+test("YAMNet suggestion wins over weaker heuristic", () => {
+  const y = mapYamnetCategories([{ categoryName: "Doorbell", score: 0.6 }]);
+  const h = { type: "loud", label: "Possible loud bang", confidence: "medium", score: 0.55 };
+  assert.equal(combineSuggestions(y, h).type, "doorbell");
+  assert.equal(combineSuggestions(null, h).type, "loud");
+});
+
+test("alert headline is type first, confidence in detail", () => {
+  const s = mapYamnetCategories([{ categoryName: "Doorbell", score: 0.62 }]);
+  const a = createAlert(s.type, "microphone", 1000, s);
+  assert.equal(a.label, "Possible doorbell");
+  assert.match(a.detail, /confidence \(62%\)/);
+  assert.match(a.detail, /Model heard: Doorbell/);
 });

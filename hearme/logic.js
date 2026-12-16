@@ -1,24 +1,30 @@
 // HearMe pure logic. No DOM, no microphone. Testable in Node and browser.
 //
-// Honesty note: a browser microphone plus simple signal features cannot
-// reliably identify real world sounds the way a trained audio model can.
-// classifySound is a transparent heuristic: it reacts to loudness, pitch
-// band and repetition, and labels results as "possible" with a confidence.
-// The simulation buttons exist so judges can see every alert type on demand.
+// Detection has two layers:
+//  1. YAMNet (Google's on-device audio model, loaded in app.js through
+//     MediaPipe) names the sound: doorbell, alarm, baby cry, speech and more.
+//     mapYamnetCategories() turns its 521 AudioSet labels into HearMe alerts.
+//  2. A transparent spectral heuristic fallback (classifySound /
+//     classifyWindow) that scores doorbell, alarm, baby, voice, knock and
+//     loud bang from pitch, band energy, tonality, bursts and duration.
+// Both layers always suggest a type first ("Possible doorbell") with the
+// confidence second, never a bare "sound detected".
 
 export const ALERT_TYPES = {
-  doorbell: { label: "DOOR", detail: "Possible doorbell or knock", urgency: "normal" },
-  alarm: { label: "ALARM", detail: "Possible alarm or siren", urgency: "urgent" },
-  baby: { label: "BABY CRYING", detail: "Possible baby crying", urgency: "high" },
-  name: { label: "YOUR NAME", detail: "Someone may be calling you", urgency: "normal" },
-  loud: { label: "LOUD SOUND", detail: "A loud sound happened nearby", urgency: "high" },
-  sound: { label: "SOUND NEARBY", detail: "A sound was detected nearby", urgency: "normal" },
+  doorbell: { label: "Possible doorbell", short: "DOOR", detail: "Doorbell, ding dong or knock at the door", urgency: "normal" },
+  alarm: { label: "Possible alarm", short: "ALARM", detail: "Alarm, smoke detector or siren sound", urgency: "urgent" },
+  baby: { label: "Possible baby crying", short: "BABY CRYING", detail: "Baby cry or wailing sound", urgency: "high" },
+  voice: { label: "Possible voice calling", short: "VOICE", detail: "Someone speaking or calling nearby", urgency: "normal" },
+  name: { label: "Your name", short: "YOUR NAME", detail: "Someone may be calling you", urgency: "normal" },
+  loud: { label: "Possible loud bang", short: "LOUD SOUND", detail: "A very loud sound happened nearby", urgency: "high" },
+  sound: { label: "Possible sound nearby", short: "SOUND NEARBY", detail: "A sound was detected nearby", urgency: "normal" },
 };
 
 export const VIBRATION_PATTERNS = {
   doorbell: [200, 100, 200],
   alarm: [500, 150, 500, 150, 500, 150, 800],
   baby: [300, 120, 300, 120, 300],
+  voice: [150, 80, 150, 80, 400],
   name: [150, 80, 150, 80, 400],
   loud: [400, 100, 400],
   sound: [200],
@@ -38,62 +44,221 @@ export function clampSensitivity(value) {
   return Math.min(10, Math.max(1, Math.round(n)));
 }
 
-// RMS loudness (0..1) needed before anything triggers.
-// Sensitivity 1 -> 0.325, sensitivity 5 -> 0.225, sensitivity 10 -> 0.10.
+// RMS loudness (0..1) needed before anything triggers. Phone microphones
+// rarely pass 0.2 RMS for room sounds, so this is deliberately much lower
+// than a first guess: sensitivity 1 -> 0.148, 5 -> 0.10, 10 -> 0.04.
+// app.js also adapts to the room noise floor on top of this.
 export function thresholdForSensitivity(sensitivity) {
   const s = clampSensitivity(sensitivity);
-  return Math.round((0.35 - s * 0.025) * 1000) / 1000;
+  return Math.round((0.16 - s * 0.012) * 1000) / 1000;
+}
+
+const clamp01 = (v) => Math.min(1, Math.max(0, Number(v) || 0));
+// Smooth membership: 1 inside [lo,hi], fading to 0 at the edges.
+function band(value, lo, hi, fade) {
+  if (value >= lo && value <= hi) return 1;
+  if (value < lo) return clamp01(1 - (lo - value) / fade);
+  return clamp01(1 - (value - hi) / fade);
+}
+
+function confidenceFor(score) {
+  if (score >= 0.72) return "high";
+  if (score >= 0.45) return "medium";
+  return "low";
 }
 
 /**
- * Heuristic classification from simple audio features.
- * features: { rms, peakFrequency, highRatio, burstCount, durationMs }
- *   rms            0..1 loudness
- *   peakFrequency  Hz of the strongest frequency bin
- *   highRatio      0..1 share of energy above 2 kHz
- *   burstCount     loud bursts seen in the last few seconds
- *   durationMs     how long the sound has stayed above threshold
- * Returns { type, confidence } or null when too quiet.
+ * Score every alert type from one aggregated feature set.
+ * features: {
+ *   rms, peakFrequency, spectralCentroid, highRatio (energy >2kHz),
+ *   midRatio (300Hz-2kHz), lowRatio (<300Hz), flatness (0 tonal..1 noise),
+ *   harmonicRatio (0..1 peak prominence), burstCount, durationMs,
+ *   pitchVariation (0..1 how much the pitch moved), zeroCrossingRate
+ * }
+ * Returns sorted [{type, score 0..1}] best first.
+ */
+export function scoreSoundTypes(features) {
+  const peak = features.peakFrequency || 0;
+  const centroid = features.spectralCentroid || peak;
+  const high = clamp01(features.highRatio);
+  const mid = clamp01(features.midRatio ?? (1 - high - clamp01(features.lowRatio)));
+  const low = clamp01(features.lowRatio);
+  const flat = clamp01(features.flatness ?? 0.5);
+  const tonal = clamp01(features.harmonicRatio ?? (1 - flat));
+  const bursts = features.burstCount || 1;
+  const duration = features.durationMs || 0;
+  const pitchMove = clamp01(features.pitchVariation);
+  const zcr = clamp01(features.zeroCrossingRate);
+
+  const scores = {
+    // Repeating high tonal beeps (smoke alarm ~3kHz) or sweeping siren.
+    alarm:
+      0.34 * band(peak, 1800, 4500, 900) * Math.max(high, 0.35) +
+      0.26 * clamp01((bursts - 1) / 2) +
+      0.22 * tonal +
+      0.18 * band(centroid, 1500, 5000, 1200),
+    // Ding-dong: 1-3 tonal mid pitch bursts, short. Knock: low thumps.
+    doorbell:
+      0.32 * band(peak, 450, 1600, 420) +
+      0.20 * (bursts >= 1 && bursts <= 3 ? 1 : 0.25) +
+      0.22 * tonal +
+      0.14 * mid +
+      0.12 * band(duration, 80, 1400, 700),
+    // Baby cry: sustained, pitch wails up and down, mid pitch, harmonic.
+    baby:
+      0.28 * band(peak, 300, 1000, 350) +
+      0.26 * clamp01(duration / 1400) +
+      0.24 * pitchMove +
+      0.12 * tonal +
+      0.10 * mid,
+    // Voice: speech band energy, pitch moves, bursts like syllables, not tonal.
+    voice:
+      0.30 * band(centroid, 500, 1800, 500) * (1 - low * 0.6) +
+      0.24 * mid +
+      0.20 * pitchMove +
+      0.14 * clamp01(bursts / 4) +
+      0.12 * band(flat, 0.25, 0.85, 0.3),
+    // Loud bang / slam / clap: very loud, broadband, short, noisy.
+    loud:
+      0.42 * clamp01((features.rms || 0) / 0.45) +
+      0.24 * flat +
+      0.20 * band(duration, 0, 500, 700) +
+      0.22 * Math.max(low, zcr),
+  };
+  if (duration >= 1300) scores.doorbell *= pitchMove > 0.3 ? 0.7 : 0.75;
+  // A knock is a door event too: low, short, repeated thumps boost doorbell.
+  if (low > 0.45 && duration < 900 && bursts >= 1 && bursts <= 4) {
+    scores.doorbell = Math.max(scores.doorbell, 0.55 + 0.12 * clamp01(bursts / 3));
+  }
+  return Object.entries(scores)
+    .map(([type, score]) => ({ type, score: Math.round(clamp01(score) * 100) / 100 }))
+    .sort((a, b) => b.score - a.score);
+}
+
+/**
+ * Classify one aggregated feature set. Always suggests the closest type
+ * first; confidence and the runner-up are secondary detail.
+ * Returns { type, label, confidence, score, runnerUp } or null when quiet.
  */
 export function classifySound(features, sensitivity = DEFAULT_SETTINGS.sensitivity) {
   if (!features || typeof features.rms !== "number") return null;
-  const threshold = thresholdForSensitivity(sensitivity);
-  if (features.rms < threshold) return null;
-
-  const peak = features.peakFrequency || 0;
-  const high = features.highRatio || 0;
-  const bursts = features.burstCount || 1;
-  const duration = features.durationMs || 0;
-
-  // Repeating high pitched beeps are the classic alarm / smoke detector shape.
-  if (peak >= 1800 && peak <= 4500 && high >= 0.45 && bursts >= 2) {
-    return { type: "alarm", confidence: "medium" };
-  }
-  // Sustained mid pitch wailing can be a baby. Very rough, low confidence.
-  if (peak >= 300 && peak <= 900 && duration >= 900 && features.rms >= threshold * 1.3) {
-    return { type: "baby", confidence: "low" };
-  }
-  // Two mid pitch bursts look like a ding dong doorbell.
-  if (peak >= 500 && peak <= 1400 && bursts === 2) {
-    return { type: "doorbell", confidence: "low" };
-  }
-  if (features.rms >= threshold * 1.9) {
-    return { type: "loud", confidence: "medium" };
-  }
-  return { type: "sound", confidence: "low" };
+  if (features.rms < thresholdForSensitivity(sensitivity)) return null;
+  const ranked = scoreSoundTypes(features);
+  const best = ranked[0];
+  return {
+    type: best.type,
+    label: ALERT_TYPES[best.type].label,
+    confidence: confidenceFor(best.score),
+    score: best.score,
+    runnerUp: ranked[1] && ranked[1].score >= 0.3 ? ranked[1] : null,
+    source: "pattern",
+  };
 }
 
-export function createAlert(type, source, now = Date.now()) {
-  const meta = ALERT_TYPES[type] || ALERT_TYPES.sound;
+/**
+ * Aggregate feature frames collected over an event window (about 1-2s)
+ * into one classification. Frames are per-tick feature objects from app.js.
+ */
+export function classifyWindow(frames, sensitivity = DEFAULT_SETTINGS.sensitivity) {
+  const loud = (frames || []).filter((f) => f && f.rms >= thresholdForSensitivity(sensitivity) * 0.7);
+  if (!loud.length) return null;
+  const median = (key) => {
+    const vals = loud.map((f) => f[key] || 0).sort((a, b) => a - b);
+    return vals[Math.floor(vals.length / 2)];
+  };
+  const peaks = loud.map((f) => f.peakFrequency || 0).filter((p) => p > 0);
+  const peakMedian = median("peakFrequency") || 1;
+  const pitchVariation = peaks.length > 1
+    ? clamp01((Math.max(...peaks) - Math.min(...peaks)) / Math.max(peakMedian, 1))
+    : 0;
+  return classifySound({
+    rms: Math.max(...loud.map((f) => f.rms)),
+    peakFrequency: peakMedian,
+    spectralCentroid: median("spectralCentroid"),
+    highRatio: median("highRatio"),
+    midRatio: median("midRatio"),
+    lowRatio: median("lowRatio"),
+    flatness: median("flatness"),
+    harmonicRatio: median("harmonicRatio"),
+    zeroCrossingRate: median("zeroCrossingRate"),
+    burstCount: Math.max(...loud.map((f) => f.burstCount || 1)),
+    durationMs: Math.max(...loud.map((f) => f.durationMs || 0)),
+    pitchVariation,
+  }, sensitivity);
+}
+
+// YAMNet AudioSet labels -> HearMe alert types. Order matters: check the
+// specific important sounds before generic speech/music.
+const YAMNET_RULES = [
+  ["alarm", /smoke detector|fire alarm|alarm clock|car alarm|civil defense siren|siren|buzzer|^alarm$|beep/i],
+  ["baby", /baby cry|infant cry|crying, sobbing|whimper|wail/i],
+  ["doorbell", /doorbell|ding-dong|knock|^door$|slam|tap/i],
+  ["voice", /speech|shout|yell|screaming|conversation|narration|babbling|singing/i],
+  ["loud", /explosion|gunshot|glass|clapping|thunder|bang|crash/i],
+];
+
+/**
+ * Turn YAMNet categories [{categoryName, score}] into a HearMe suggestion.
+ * Returns { type, label, confidence, score, heard } or null if nothing
+ * relevant passes the score floor. `heard` is YAMNet's own label, shown
+ * as secondary detail under the type headline.
+ */
+export function mapYamnetCategories(categories, minScore = 0.18) {
+  if (!Array.isArray(categories)) return null;
+  let best = null;
+  for (const cat of categories) {
+    const name = cat.categoryName || cat.displayName || "";
+    const score = Number(cat.score) || 0;
+    if (score < minScore) continue;
+    for (const [type, pattern] of YAMNET_RULES) {
+      if (pattern.test(name)) {
+        if (!best || score > best.score) best = { type, score, heard: name };
+        break;
+      }
+    }
+  }
+  if (!best) return null;
   return {
+    type: best.type,
+    label: ALERT_TYPES[best.type].label,
+    confidence: confidenceFor(best.score),
+    score: Math.round(best.score * 100) / 100,
+    heard: best.heard,
+    source: "yamnet",
+  };
+}
+
+// Pick the stronger of the YAMNet and heuristic suggestions. YAMNet wins
+// ties because it was trained on real sounds.
+export function combineSuggestions(yamnet, heuristic) {
+  if (!yamnet) return heuristic;
+  if (!heuristic) return yamnet;
+  return yamnet.score >= heuristic.score - 0.08 ? yamnet : heuristic;
+}
+
+export function createAlert(type, source, now = Date.now(), suggestion = null) {
+  const meta = ALERT_TYPES[type] || ALERT_TYPES.sound;
+  const alert = {
     id: `${now}-${type}`,
     type: ALERT_TYPES[type] ? type : "sound",
+    // Headline is the suggested type first, e.g. "Possible doorbell".
     label: meta.label,
     detail: meta.detail,
     urgency: meta.urgency,
     source: source === "simulation" ? "simulation" : "microphone",
     at: now,
   };
+  if (suggestion) {
+    const pct = Math.round((suggestion.score || 0) * 100);
+    const heard = suggestion.heard ? ` Model heard: ${suggestion.heard}.` : "";
+    const runner = suggestion.runnerUp
+      ? ` Could also be ${ALERT_TYPES[suggestion.runnerUp.type].label.replace("Possible ", "")}.`
+      : "";
+    alert.detail = `${meta.detail}. ${suggestion.confidence} confidence (${pct}%).${heard}${runner}`;
+    alert.confidence = suggestion.confidence;
+    alert.score = suggestion.score;
+  }
+  return alert;
 }
 
 export function addToHistory(history, alert, cap = 50) {

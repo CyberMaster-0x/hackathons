@@ -7,10 +7,10 @@ HearMe
 See the sounds around you: big flashing alerts and vibration for deaf and hard of hearing people.
 
 ## Project link
-TODO after deploy (public HTTPS link)
+https://cybermaster-0x.github.io/hackathons/hearme/
 
 ## Source code
-TODO after push (public GitHub repo link)
+https://github.com/CyberMaster-0x/hackathons/tree/main/hearme
 
 ## Description
 

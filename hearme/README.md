@@ -10,7 +10,9 @@ Built for Hack4Service: AccessHack (accessibility and inclusion), deadline
 
 ## Run it
 
-Static site, no build step, no dependencies.
+Static site, no build step. The YAMNet sound model loads lazily from CDN
+(about 4 MB, one time) when listening starts; pattern detection works
+without it and if the download fails.
 
 ```bash
 cd workspace/hackathons/hearme
@@ -30,13 +32,18 @@ node --test tests/logic.test.js
 
 ## How it works
 
-- Web Audio API analyses the microphone live on the device: loudness (RMS),
-  strongest pitch, share of high frequency energy, burst repetition and
-  duration.
-- `logic.js` classifies those features with a transparent heuristic:
-  repeating high pitched beeps suggest an alarm, two mid pitch bursts suggest
-  a doorbell, a sustained mid pitch sound may be a baby crying, very loud
-  sounds always alert.
+- Alerts suggest the type of sound first, for example "Possible doorbell",
+  with confidence second. A live "Hearing:" line shows the current best
+  guess while listening.
+- Google's YAMNet audio model (MediaPipe Tasks Audio, on device) names the
+  sound from 521 AudioSet labels: doorbell, knock, smoke alarm, baby cry,
+  speech and more. `logic.js` maps those labels to HearMe alerts.
+- Backup pattern detection scores the same types from spectral features:
+  loudness, pitch, band energy, tonality, flatness, burst repetition, pitch
+  movement and duration over a 1 to 2 second window, with an adaptive room
+  noise floor. Repeating high beeps suggest an alarm, two tonal mid pitch
+  bursts a doorbell, low thumps a knock, a sustained wailing pitch a baby,
+  speech band bursts a voice.
 - Alerts show huge text, flash the screen (can be turned off), vibrate in a
   pattern per alert type, and are saved to an on-device history.
 - Demo buttons simulate Doorbell, Alarm, Baby crying and Your name so every
@@ -56,11 +63,12 @@ send.
 
 ## Honest limits
 
-- This is not trained sound recognition. Simple signal features cannot
-  reliably tell a baby from a cat or a doorbell from a phone tone, so alerts
-  say "possible" and show a confidence level. A production version would use
-  an on-device audio classification model (for example YAMNet) and personal
-  sound training for the user's own doorbell and name.
+- YAMNet is trained sound recognition, but its scores are not calibrated
+  probabilities and it can still confuse similar sounds, so alerts say
+  "possible" and show a confidence level plus the model's own label. It
+  cannot recognise a specific person's name; speech alerts as possible
+  voice calling. Personal sound training for the user's own doorbell would
+  be the next step.
 - The page must stay open in front with the screen on. If the user leaves
   the page, switches apps, or locks the phone, the browser stops microphone
   analysis, so this web version cannot listen in the background. While
@@ -72,6 +80,6 @@ send.
 
 ## Tech stack
 
-HTML, CSS, vanilla JavaScript (ES modules), Web Audio API, Screen Wake Lock
-API, Vibration API, Geolocation API, Web Share API, localStorage. Node's
-built in test runner.
+HTML, CSS, vanilla JavaScript (ES modules), Web Audio API, MediaPipe Tasks
+Audio with YAMNet (CDN, on device), Screen Wake Lock API, Vibration API,
+Geolocation API, Web Share API, localStorage. Node's built in test runner.
