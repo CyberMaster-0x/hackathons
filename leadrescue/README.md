@@ -37,7 +37,8 @@ python3 -m http.server 8000
 node --test tests/logic.test.js
 ```
 
-19 tests cover live inbox ingest (greeting skipping, same buyer merging,
+22 tests cover connect wizard validation (Nigerian number formats,
+demo verification code, phone masking), live inbox ingest (greeting skipping, same buyer merging,
 rank climbing as messages arrive), WhatsApp chat export fallback import,
 seller skipping, and extraction of names, Nigerian phone numbers, budgets in k,
 million and plain naira, districts like Ikeja and Wuse, urgency, ranking,
@@ -59,6 +60,13 @@ reply and follow up wording, and the dashboard summary.
 - Replies and follow ups are drafts. The owner copies, edits and sends.
   Negotiation, inspection and payment stay with the owner.
 - Leads and business name save in localStorage on the device only.
+- App shell with a prominent green Connect WhatsApp button in the header,
+  hero, inbox card, settings and navigation. Tapping it opens a four step
+  connect wizard: business name and WhatsApp number, how the real Meta
+  WhatsApp Business API connection works, a clearly labelled demo
+  verification code, then a demo connected state that starts the live inbox.
+  Sidebar navigation on desktop, bottom tab bar on phone: Inbox, Reply
+  next, Leads, Connect, Settings.
 - Live demo simulation: 8 incoming messages from 6 buyers arrive on a timer,
   a greeting is ignored, one buyer messages twice and climbs the ranking,
   and Reply next ends on the hottest buyer. Open the live link with ?demo=1.
@@ -68,8 +76,9 @@ reply and follow up wording, and the dashboard summary.
 - Rules can miss unusual wording. The original message stays one tap away on
   every lead so the owner can check.
 - It does not connect to WhatsApp yet. The live inbox on this page is a
-  simulation, labelled as such, because connecting a real number needs a
-  WhatsApp Business API account.
+  simulation, labelled as such, because connecting a real number needs Meta
+  WhatsApp Business API setup and a webhook backend. The wizard is a demo
+  connection and says so at every step.
 - Next step: connect the WhatsApp Business API webhook to the same ingest
   path the simulation uses, so real customer messages stream in, get ranked,
   and the owner approves replies before anything is promised.

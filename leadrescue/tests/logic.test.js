@@ -6,6 +6,7 @@ import {
   looksLikeWhatsAppExport, parseWhatsAppExport, DEMO_WHATSAPP_EXPORT,
   nextLead, normalizePhoneIntl, whatsappReplyLink,
   ingestLiveMessage, DEMO_LIVE_MESSAGES,
+  validateConnectDetails, verifyDemoCode, maskPhone, DEMO_CONNECT_CODE,
 } from "../logic.js";
 
 test("car enquiry extracts buyer, product, budget, city, phone", () => {
@@ -177,4 +178,30 @@ test("demo live sequence ranks hottest buyer first, no export needed", () => {
   assert.ok(["Aisha", "Chinedu"].includes(ranked[0].name));
   assert.equal(nextLead(leads).id, ranked[0].id);
   assert.equal(ranked[ranked.length - 1].name, "Blessing");
+});
+
+test("connect wizard accepts Nigerian number formats, normalises to +234", () => {
+  for (const whatsappNumber of ["0803 555 0142", "+234 803 555 0142", "2348035550142"]) {
+    const r = validateConnectDetails({ businessName: "FusionGalaxyNG", whatsappNumber });
+    assert.equal(r.ok, true, whatsappNumber);
+    assert.equal(r.whatsappNumber, "+2348035550142");
+    assert.equal(r.businessName, "FusionGalaxyNG");
+  }
+});
+
+test("connect wizard rejects missing business name and bad number with clear errors", () => {
+  const r = validateConnectDetails({ businessName: " ", whatsappNumber: "12345" });
+  assert.equal(r.ok, false);
+  assert.match(r.errors.businessName, /business name/i);
+  assert.match(r.errors.whatsappNumber, /valid Nigerian WhatsApp number/i);
+  assert.equal(validateConnectDetails({}).ok, false);
+});
+
+test("demo verification code and phone masking for connected state", () => {
+  assert.equal(verifyDemoCode(DEMO_CONNECT_CODE), true);
+  assert.equal(verifyDemoCode("246 810"), true);
+  assert.equal(verifyDemoCode("000000"), false);
+  assert.equal(verifyDemoCode(""), false);
+  assert.equal(maskPhone("+2348035550142"), "+234 803 *** 0142");
+  assert.equal(maskPhone(""), "");
 });

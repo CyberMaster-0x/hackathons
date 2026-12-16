@@ -382,3 +382,39 @@ export function ingestLiveMessage(leads, event) {
     : [lead, ...leads];
   return { leads: next, action: existing ? "updated" : "added", lead };
 }
+
+// Connect WhatsApp wizard.
+// The wizard walks the seller through the same steps a real connection
+// takes, but this build has no backend, so it ends in a clearly labelled
+// DEMO connection. A real connection needs a Meta WhatsApp Business API
+// account, a registered business number, and a webhook server receiving
+// messages. Nothing here talks to Meta or WhatsApp.
+
+export const DEMO_CONNECT_CODE = "246810";
+
+// Validate the wizard details. Nigerian numbers in 0803, +234 or 234 form.
+export function validateConnectDetails(details) {
+  const businessName = String((details && details.businessName) || "").trim();
+  const rawNumber = String((details && details.whatsappNumber) || "").trim();
+  const errors = {};
+  if (businessName.length < 2) errors.businessName = "Enter your business name, buyers see it in replies.";
+  const intl = normalizePhoneIntl(rawNumber);
+  if (!intl) errors.whatsappNumber = "Enter a valid Nigerian WhatsApp number, like 0803 555 0142 or +234 803 555 0142.";
+  return {
+    ok: Object.keys(errors).length === 0,
+    errors,
+    businessName,
+    whatsappNumber: intl ? "+" + intl : "",
+  };
+}
+
+export function verifyDemoCode(code) {
+  return String(code || "").replace(/\D/g, "") === DEMO_CONNECT_CODE;
+}
+
+// +2348035550142 -> +234 803 *** 0142, safe to show in Settings.
+export function maskPhone(intl) {
+  const d = String(intl || "").replace(/\D/g, "");
+  if (d.length < 7) return d ? "***" : "";
+  return `+${d.slice(0, 3)} ${d.slice(3, 6)} *** ${d.slice(-4)}`;
+}

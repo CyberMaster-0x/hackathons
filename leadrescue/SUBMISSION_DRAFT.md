@@ -20,7 +20,7 @@ Productivity. Nigerian small business sales.
 - Live project: https://cybermaster-0x.github.io/hackathons/leadrescue/
 - Source code: https://github.com/CyberMaster-0x/hackathons/tree/main/leadrescue
 - Screenshots: screenshots/01-mobile.png, screenshots/02-desktop.png,
-  screenshots/03-leads.png in the project folder.
+  screenshots/03-leads.png and screenshots/04-connect-wizard.png in the project folder.
 
 ## Problem
 
@@ -50,6 +50,8 @@ says so plainly.
 
 ## Key features
 
+- Connect WhatsApp wizard: a big green Connect WhatsApp button in the header, hero and app navigation opens a four step wizard, business name and number, how the real Meta API connection works, demo verification code, demo connected state, then the live inbox starts. Labelled demo at every step, no fake connection claim.
+- App shell navigation: sidebar on desktop, bottom tab bar on phone, Inbox, Reply next, Leads, Connect and Settings, with a proper footer.
 - Connect once live inbox: in the real product the WhatsApp Business API streams every new customer message in automatically. The demo simulates that stream, labelled honestly, with messages arriving and ranking in real time.
 - Same buyer merging: follow up messages update the one lead and its rank climbs as they share budget, location and phone number. Pure greetings are ignored.
 - Old chat fallback: import one exported chat or paste enquiries from before connecting, into the same ranked list.
@@ -70,7 +72,7 @@ says so plainly.
 ## How it is built
 
 HTML, CSS and vanilla JavaScript, no backend and no dependencies, hosted on
-GitHub Pages. Extraction, scoring and live ingest live in a tested logic module with 19
+GitHub Pages. Extraction, scoring and live ingest live in a tested logic module with 22
 passing tests. Mobile first design with large tap targets, visible focus,
 reduced motion support and strong contrast.
 
