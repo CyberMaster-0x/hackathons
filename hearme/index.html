@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HearMe — see the sounds around you</title>
+<meta name="description" content="HearMe listens for important sounds and shows them as big flashing text with vibration, for deaf and hard of hearing people.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div id="flash" class="flash" hidden aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <div>
+      <h1>HearMe</h1>
+      <p>See the sounds around you</p>
+    </div>
+  </div>
+  <p class="privacy">Private: sound is analysed on this device only. Nothing is recorded or sent anywhere.</p>
+</header>
+
+<main id="main">
+  <section class="listen card" aria-labelledby="listen-h">
+    <h2 id="listen-h">Listening</h2>
+    <p id="status" class="status" role="status">Not listening yet. Tap Start listening and allow the microphone.</p>
+    <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+    <div class="row">
+      <button id="start-btn" class="btn primary big" type="button">Start listening</button>
+      <button id="stop-btn" class="btn big" type="button" disabled>Stop</button>
+    </div>
+    <p class="note">HearMe reacts to loud and repeating sounds. It cannot perfectly name every sound, so alerts say “possible”. Keep this page open with the screen on.</p>
+  </section>
+
+  <section id="alert-box" class="alert-box" hidden aria-live="assertive">
+    <p class="alert-kicker" id="alert-kicker">Alert</p>
+    <p class="alert-label" id="alert-label">DOOR</p>
+    <p class="alert-detail" id="alert-detail">Possible doorbell or knock</p>
+    <p class="alert-time" id="alert-time"></p>
+    <button id="dismiss-btn" class="btn big" type="button">I saw it</button>
+  </section>
+
+  <section class="card" aria-labelledby="demo-h">
+    <h2 id="demo-h">Try an alert</h2>
+    <p>Demo buttons, so you can see and feel each alert without making noise.</p>
+    <div class="grid">
+      <button class="btn demo" type="button" data-sim="doorbell">Doorbell</button>
+      <button class="btn demo" type="button" data-sim="alarm">Alarm</button>
+      <button class="btn demo" type="button" data-sim="baby">Baby crying</button>
+      <button class="btn demo" type="button" data-sim="name">Your name</button>
+    </div>
+  </section>
+
+  <section class="card emergency" aria-labelledby="help-h">
+    <h2 id="help-h">Need help?</h2>
+    <p>One tap prepares a message with your location, saying you need help and asking people to reply by text.</p>
+    <button id="help-btn" class="btn danger big" type="button">I need help</button>
+    <div id="help-out" hidden>
+      <label for="help-text">Your help message</label>
+      <textarea id="help-text" rows="4" readonly></textarea>
+      <div class="row">
+        <a id="help-sms" class="btn" href="#">Send by SMS</a>
+        <button id="help-share" class="btn" type="button">Share</button>
+        <button id="help-copy" class="btn" type="button">Copy</button>
+      </div>
+      <p id="help-note" class="note" role="status"></p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="settings-h">
+    <h2 id="settings-h">Settings</h2>
+    <label for="sensitivity">Sensitivity <span id="sensitivity-val">5</span> of 10</label>
+    <input id="sensitivity" type="range" min="1" max="10" step="1" value="5">
+    <p class="note">Higher hears quieter sounds, but may alert more often.</p>
+    <label class="check"><input id="flash-toggle" type="checkbox" checked> Flash the screen on alerts</label>
+    <label class="check"><input id="vibration-toggle" type="checkbox" checked> Vibrate on alerts</label>
+    <label for="name-input">Your name (for the help message)</label>
+    <input id="name-input" type="text" autocomplete="name" placeholder="e.g. Joseph">
+    <label for="contact-input">Family phone number (for SMS)</label>
+    <input id="contact-input" type="tel" autocomplete="tel" placeholder="+234...">
+  </section>
+
+  <section class="card" aria-labelledby="history-h">
+    <div class="row between">
+      <h2 id="history-h">Alert history</h2>
+      <button id="clear-btn" class="btn small" type="button">Clear</button>
+    </div>
+    <ul id="history" class="history"></ul>
+    <p id="history-empty" class="note">No alerts yet.</p>
+  </section>
+</main>
+
+<footer>
+  <p>HearMe is a hackathon prototype, not a safety device. For fire and medical emergencies, use proper alarms and emergency services.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
