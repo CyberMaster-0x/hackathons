@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadRescue AI. Answer your hottest buyers first</title>
+<meta name="description" content="Paste messy WhatsApp and Instagram enquiries. LeadRescue pulls out the buyer, product, budget, location and urgency, ranks who to answer first, and writes the reply. Runs on your device.">
+<meta name="theme-color" content="#0c2b26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2b26'/%3E%3Cpath d='M18 14v30h24' stroke='%23f2c94c' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%23e4572e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="LeadRescue AI home">
+    <span class="brand-mark" aria-hidden="true">L</span>
+    <span>LeadRescue <strong>AI</strong></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#rescue">Rescue leads</a>
+    <a href="#leads">Ranked leads</a>
+    <a href="#how">How it works</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Your buyers are already in your DMs. Answer the <em>hot ones</em> first.</h1>
+      <p>Paste the messy WhatsApp and Instagram enquiries you have been meaning to reply to. LeadRescue pulls out the buyer, product, budget, location and urgency, ranks who is ready to pay, and writes a reply you can copy in one tap.</p>
+      <p class="hero-note">No account. No upload. The sorting runs on your device with clear rules you can inspect on every lead.</p>
+    </div>
+    <div class="ledger" aria-label="Lead summary">
+      <div class="ledger-row"><span>Leads rescued</span><strong id="stat-total">0</strong></div>
+      <div class="ledger-row"><span>Hot, answer now</span><strong id="stat-hot">0</strong></div>
+      <div class="ledger-row"><span>Contacted</span><strong id="stat-contacted">0</strong></div>
+      <div class="ledger-row total"><span>Budget on the table</span><strong id="stat-potential">₦0</strong></div>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <section class="panel rescue" id="rescue" aria-labelledby="rescue-title">
+      <h2 id="rescue-title">Paste your enquiries</h2>
+      <p class="panel-sub">One message, or many at once. Separate each buyer with a blank line.</p>
+
+      <label for="business">Your business name <span>(used in replies)</span></label>
+      <input id="business" type="text" placeholder="e.g. FusionGalaxyNG" autocomplete="organization">
+
+      <label for="paste">Buyer messages</label>
+      <textarea id="paste" rows="9" placeholder="Good afternoon, my name is Chinedu. I saw the Toyota Sienna on your page. My budget is ₦9.5m and I am in Kano. I want to inspect it tomorrow. My number is 0803..."></textarea>
+
+      <div class="actions">
+        <button class="primary" id="rescue-btn" type="button">Rescue these leads</button>
+        <button class="ghost" id="demo-btn" type="button">Try demo enquiries</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="leads-wrap" id="leads" aria-labelledby="leads-title">
+      <div class="leads-head">
+        <h2 id="leads-title">Ranked leads</h2>
+        <div class="filters" role="group" aria-label="Filter leads">
+          <button type="button" data-filter="all" class="active">All</button>
+          <button type="button" data-filter="hot">Hot</button>
+          <button type="button" data-filter="warm">Warm</button>
+          <button type="button" data-filter="cold">Cold</button>
+          <button type="button" data-filter="contacted">Contacted</button>
+        </div>
+      </div>
+      <div id="lead-list"></div>
+      <div class="empty" id="empty">
+        <p class="empty-title">No leads yet.</p>
+        <p>Paste a few buyer messages, or tap <strong>Try demo enquiries</strong> to see a car buyer, a tracker buyer and a fashion buyer sorted by who to answer first.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How the ranking works</h2>
+    <div class="how-grid">
+      <article>
+        <h3>It reads what buyers actually write</h3>
+        <p>Names, Nigerian phone numbers, budgets like ₦9.5m or 25k, cities from Kano to Lekki, products from Sienna to ankara, and urgency words like today, tomorrow and urgent.</p>
+      </article>
+      <article>
+        <h3>Every score shows its reasons</h3>
+        <p>Ready to pay, wants inspection, left a phone number, gave a budget. Each signal adds points in the open. Just browsing takes points away. No black box, no made up confidence.</p>
+      </article>
+      <article>
+        <h3>You stay in control</h3>
+        <p>Replies and follow ups are drafts for you to copy, edit and send yourself. Negotiation, inspection and payment stay with you, the owner. Leads are saved only on this device.</p>
+      </article>
+    </div>
+    <p class="honest">Honest note: LeadRescue uses transparent rules on your device, not a cloud model. That keeps buyer details private and the ranking easy to explain. A connected assistant that replies inside WhatsApp is the next step.</p>
+  </section>
+</main>
+
+<footer>
+  <p>LeadRescue AI, built for Dev Winter of Creativity by Joseph Olaniyi, Nigeria.</p>
+  <p>For sellers losing buyers in crowded DMs.</p>
+</footer>
+
+<template id="lead-template">
+  <article class="lead">
+    <div class="stamp" aria-hidden="true"><span class="stamp-score"></span><span class="stamp-band"></span></div>
+    <div class="lead-main">
+      <div class="lead-top">
+        <h3 class="lead-title"></h3>
+        <span class="status-pill"></span>
+      </div>
+      <ul class="meta"></ul>
+      <details class="reasons"><summary>Why this rank</summary><ul></ul></details>
+      <div class="reply-box">
+        <p class="reply-label">Ready reply</p>
+        <p class="reply-text"></p>
+      </div>
+      <div class="lead-actions">
+        <button type="button" class="primary small copy-reply">Copy reply</button>
+        <button type="button" class="ghost small copy-follow">Copy follow up</button>
+        <button type="button" class="ghost small toggle-contacted">Mark contacted</button>
+        <button type="button" class="ghost small toggle-done">Done</button>
+        <button type="button" class="ghost small danger delete">Delete</button>
+      </div>
+      <details class="original"><summary>Original message</summary><p></p></details>
+    </div>
+  </article>
+</template>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

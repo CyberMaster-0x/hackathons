@@ -1,0 +1,185 @@
+import {
+  parseEnquiry, splitEnquiries, rankLeads, buildReply, buildFollowUp,
+  summarise, formatNaira, DEMO_ENQUIRIES,
+} from "./logic.js";
+
+const $ = sel => document.querySelector(sel);
+const STORE_KEY = "leadrescue-leads-v1";
+const BIZ_KEY = "leadrescue-business-v1";
+
+let leads = load();
+let filter = "all";
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(leads)); } catch { /* private mode */ }
+}
+function business() {
+  return { name: $("#business").value.trim() };
+}
+
+function feedback(msg) {
+  $("#feedback").textContent = msg;
+}
+
+async function copyText(text, btn) {
+  const original = btn.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = "Copied";
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    btn.textContent = "Copied";
+  }
+  setTimeout(() => { btn.textContent = original; }, 1600);
+}
+
+function metaItem(label, value, cls) {
+  if (!value) return null;
+  const li = document.createElement("li");
+  if (cls) li.className = cls;
+  const strong = document.createElement("strong");
+  strong.textContent = label;
+  li.append(strong, document.createTextNode(value));
+  return li;
+}
+
+function render() {
+  const stats = summarise(leads);
+  $("#stat-total").textContent = stats.total;
+  $("#stat-hot").textContent = stats.hot;
+  $("#stat-contacted").textContent = stats.contacted;
+  $("#stat-potential").textContent = formatNaira(stats.potential) || "₦0";
+
+  const list = $("#lead-list");
+  list.textContent = "";
+  const visible = rankLeads(leads).filter(lead => {
+    if (filter === "all") return true;
+    if (filter === "contacted") return lead.status === "contacted";
+    return lead.band === filter;
+  });
+
+  $("#empty").style.display = leads.length ? "none" : "";
+  if (leads.length && !visible.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "No leads in this group yet.";
+    list.appendChild(p);
+  }
+
+  const template = $("#lead-template");
+  for (const lead of visible) {
+    const node = template.content.firstElementChild.cloneNode(true);
+    node.dataset.band = lead.band;
+    if (lead.status === "done") node.classList.add("is-done");
+    node.querySelector(".stamp-score").textContent = lead.score;
+    node.querySelector(".stamp-band").textContent = lead.band;
+
+    const title = [lead.name || "Unknown buyer", lead.product].filter(Boolean).join(" wants ");
+    node.querySelector(".lead-title").textContent = lead.product ? title : (lead.name || "Unknown buyer");
+
+    const pill = node.querySelector(".status-pill");
+    pill.textContent = lead.status === "new" ? "Not contacted" : lead.status === "contacted" ? "Contacted" : "Done";
+    pill.classList.add(lead.status);
+
+    const meta = node.querySelector(".meta");
+    [
+      metaItem("Budget", formatNaira(lead.budget), "money"),
+      metaItem("Location", lead.location),
+      metaItem("Phone", lead.phone),
+      metaItem("Urgency", lead.urgency),
+    ].forEach(li => li && meta.appendChild(li));
+    if (!meta.children.length) meta.appendChild(metaItem("Details", "Little detail given, ask for budget and location"));
+
+    const reasons = node.querySelector(".reasons ul");
+    for (const r of lead.reasons) {
+      const li = document.createElement("li");
+      const pts = document.createElement("span");
+      pts.className = "pts";
+      pts.textContent = (r.points > 0 ? "+" : "") + r.points + " ";
+      li.append(pts, document.createTextNode(r.label));
+      reasons.appendChild(li);
+    }
+
+    const reply = buildReply(lead, business());
+    node.querySelector(".reply-text").textContent = reply;
+    node.querySelector(".original p").textContent = lead.raw;
+
+    node.querySelector(".copy-reply").addEventListener("click", e => copyText(reply, e.currentTarget));
+    node.querySelector(".copy-follow").addEventListener("click", e => copyText(buildFollowUp(lead, business()), e.currentTarget));
+
+    const contactedBtn = node.querySelector(".toggle-contacted");
+    contactedBtn.textContent = lead.status === "contacted" ? "Undo contacted" : "Mark contacted";
+    contactedBtn.addEventListener("click", () => {
+      lead.status = lead.status === "contacted" ? "new" : "contacted";
+      save(); render();
+    });
+
+    const doneBtn = node.querySelector(".toggle-done");
+    doneBtn.textContent = lead.status === "done" ? "Reopen" : "Done";
+    doneBtn.addEventListener("click", () => {
+      lead.status = lead.status === "done" ? "new" : "done";
+      save(); render();
+    });
+
+    node.querySelector(".delete").addEventListener("click", () => {
+      leads = leads.filter(l => l.id !== lead.id);
+      save(); render();
+      feedback("Lead deleted.");
+    });
+
+    list.appendChild(node);
+  }
+}
+
+function rescue(text) {
+  const parts = splitEnquiries(text);
+  if (!parts.length) {
+    feedback("Paste at least one buyer message first, or try the demo enquiries.");
+    return;
+  }
+  const fresh = parts.map(part => parseEnquiry(part));
+  leads = [...fresh, ...leads];
+  save(); render();
+  const hot = fresh.filter(l => l.band === "hot").length;
+  feedback(`Rescued ${fresh.length} lead${fresh.length === 1 ? "" : "s"}. ${hot} hot, answer ${hot === 1 ? "that one" : "those"} first.`);
+  document.querySelector("#leads").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+$("#rescue-btn").addEventListener("click", () => {
+  rescue($("#paste").value);
+  $("#paste").value = "";
+});
+$("#demo-btn").addEventListener("click", () => {
+  if (!$("#business").value.trim()) $("#business").value = "FusionGalaxyNG";
+  rescue(DEMO_ENQUIRIES.join("\n\n"));
+});
+$("#business").addEventListener("input", () => {
+  try { localStorage.setItem(BIZ_KEY, $("#business").value); } catch { /* ignore */ }
+  render();
+});
+document.querySelectorAll(".filters button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    filter = btn.dataset.filter;
+    document.querySelectorAll(".filters button").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+
+try { $("#business").value = localStorage.getItem(BIZ_KEY) || ""; } catch { /* ignore */ }
+if (new URLSearchParams(location.search).has("demo") && !leads.length) {
+  if (!$("#business").value.trim()) $("#business").value = "FusionGalaxyNG";
+  leads = DEMO_ENQUIRIES.map(part => parseEnquiry(part));
+  save();
+}
+render();
