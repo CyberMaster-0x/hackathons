@@ -1,0 +1,1 @@
+{"description":"Free WhatsApp lead inbox for small businesses. Sellers share one link, customers message one number, hottest buyers rank first.","engines":{"node":">=22.5"},"name":"leadrescue-live","private":true,"scripts":{"start":"node src/server.js","test":"node --test tests/*.test.js"},"type":"module","version":"1.0.0"}
