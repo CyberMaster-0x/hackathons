@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  clampSensitivity, thresholdForSensitivity, classifySound, classifyWindow,
+  clampSensitivity, thresholdForSensitivity, effectiveThreshold, updateNoiseFloor,
+  classifySound, classifyWindow, DEFAULT_SETTINGS,
   mapYamnetCategories, combineSuggestions, createAlert,
   addToHistory, buildEmergencyMessage, smsLink, VIBRATION_PATTERNS, ALERT_TYPES,
 } from "../logic.js";
@@ -9,18 +10,48 @@ import {
 test("sensitivity clamps to 1..10", () => {
   assert.equal(clampSensitivity(0), 1);
   assert.equal(clampSensitivity(99), 10);
-  assert.equal(clampSensitivity("x"), 5);
+  assert.equal(clampSensitivity("x"), 9);
   assert.equal(clampSensitivity(7.6), 8);
 });
 
 test("higher sensitivity lowers the loudness threshold", () => {
   assert.ok(thresholdForSensitivity(10) < thresholdForSensitivity(5));
   assert.ok(thresholdForSensitivity(5) < thresholdForSensitivity(1));
-  assert.equal(thresholdForSensitivity(5), 0.1);
+});
+
+test("threshold falls strictly at every sensitivity step", () => {
+  for (let s = 1; s < 10; s++) {
+    assert.ok(thresholdForSensitivity(s + 1) < thresholdForSensitivity(s), `step ${s}`);
+  }
+  // Phone-mic reality: top sensitivity must catch very quiet room sounds.
+  assert.equal(thresholdForSensitivity(1), 0.14);
+  assert.ok(thresholdForSensitivity(10) <= 0.005);
+  assert.ok(thresholdForSensitivity(DEFAULT_SETTINGS.sensitivity) <= 0.01);
+  assert.ok(DEFAULT_SETTINGS.sensitivity >= 9);
+});
+
+test("room noise can never cancel out high sensitivity", () => {
+  for (const noise of [0, 0.005, 0.02, 0.05, 0.2]) {
+    for (let s = 1; s < 10; s++) {
+      assert.ok(effectiveThreshold(s + 1, noise) < effectiveThreshold(s, noise),
+        `noise ${noise} step ${s}`);
+    }
+    // Even in a noisy room, sensitivity 10 stays far below the old 0.04 floor.
+    assert.ok(effectiveThreshold(10, noise) <= 0.012, `noise ${noise}`);
+  }
+});
+
+test("noise floor learns from quiet, never from alerting sounds", () => {
+  let floor = 0.002;
+  for (let i = 0; i < 200; i++) floor = updateNoiseFloor(floor, 0.006, 8);
+  assert.ok(floor > 0.002 && floor < 0.006, `floor ${floor}`);
+  const before = floor;
+  for (let i = 0; i < 200; i++) floor = updateNoiseFloor(floor, 0.3, 8);
+  assert.equal(floor, before);
 });
 
 test("quiet sound does not alert", () => {
-  assert.equal(classifySound({ rms: 0.05, peakFrequency: 3000, highRatio: 0.9, burstCount: 3 }, 5), null);
+  assert.equal(classifySound({ rms: 0.01, peakFrequency: 3000, highRatio: 0.9, burstCount: 3 }, 5), null);
   assert.equal(classifySound(null, 5), null);
   assert.equal(classifySound({}, 5), null);
 });
@@ -53,9 +84,14 @@ test("very loud sound classifies as loud", () => {
 });
 
 test("sensitivity changes what triggers", () => {
-  const features = { rms: 0.08, peakFrequency: 800, highRatio: 0.1, burstCount: 2, durationMs: 300 };
+  const features = { rms: 0.02, peakFrequency: 800, highRatio: 0.1, burstCount: 2, durationMs: 300 };
   assert.equal(classifySound(features, 1), null);
   assert.equal(classifySound(features, 10).type, "doorbell");
+  // A genuinely quiet doorbell across the room, as a phone mic reports it.
+  const quiet = { ...features, rms: 0.008 };
+  assert.equal(classifySound(quiet, 5), null);
+  assert.equal(classifySound(quiet, 10).type, "doorbell");
+  assert.equal(classifySound(quiet, DEFAULT_SETTINGS.sensitivity).type, "doorbell");
 });
 
 test("createAlert carries label, urgency and source", () => {

@@ -31,7 +31,8 @@ export const VIBRATION_PATTERNS = {
 };
 
 export const DEFAULT_SETTINGS = {
-  sensitivity: 5, // 1 (only very loud) to 10 (very sensitive)
+  sensitivity: 9, // 1 (only very loud) to 10 (very sensitive). Default is high:
+  // phone mics report small RMS values for real room sounds.
   flash: true,
   vibration: true,
   name: "",
@@ -45,12 +46,44 @@ export function clampSensitivity(value) {
 }
 
 // RMS loudness (0..1) needed before anything triggers. Phone microphones
-// rarely pass 0.2 RMS for room sounds, so this is deliberately much lower
-// than a first guess: sensitivity 1 -> 0.148, 5 -> 0.10, 10 -> 0.04.
-// app.js also adapts to the room noise floor on top of this.
+// report surprisingly small RMS values: a doorbell across a room can read
+// 0.01 to 0.03, and quiet speech even less. The old linear curve bottomed
+// out at 0.04, so even sensitivity 10 missed real sounds. This curve is
+// exponential, so each step up is clearly more sensitive than the last:
+// sensitivity 1 -> 0.140, 5 -> 0.029, 9 (default) -> 0.006, 10 -> 0.004.
 export function thresholdForSensitivity(sensitivity) {
   const s = clampSensitivity(sensitivity);
-  return Math.round((0.16 - s * 0.012) * 1000) / 1000;
+  const ratio = Math.pow(0.004 / 0.14, (s - 1) / 9);
+  return Math.round(0.14 * ratio * 10000) / 10000;
+}
+
+/**
+ * The threshold actually used while listening: the sensitivity threshold,
+ * lifted a little when the room itself is noisy so steady background hum
+ * does not alert all day. The lift is capped at 3x the base threshold, so
+ * room noise can never cancel out a high sensitivity setting (the old code
+ * let the noise floor push the threshold to 0.12 at any sensitivity).
+ * For a fixed noise floor this strictly decreases as sensitivity rises.
+ */
+export function effectiveThreshold(sensitivity, noiseFloor = 0) {
+  const s = clampSensitivity(sensitivity);
+  const base = thresholdForSensitivity(s);
+  const noise = Math.max(0, Number(noiseFloor) || 0);
+  const factor = 4.5 - 0.3 * s; // 4.2 at sensitivity 1, 1.5 at 10
+  const lifted = Math.min(noise * factor, base * 3);
+  return Math.round(Math.max(base, lifted) * 10000) / 10000;
+}
+
+/**
+ * Learn the room noise floor from quiet moments only. Falls quickly when
+ * the room gets quieter, rises very slowly, and never learns from a sound
+ * loud enough to alert, so a doorbell cannot train HearMe to ignore it.
+ */
+export function updateNoiseFloor(current, rms, sensitivity) {
+  const floor = Math.min(0.05, Math.max(0.0005, Number(current) || 0.002));
+  if (!Number.isFinite(rms) || rms >= effectiveThreshold(sensitivity, floor)) return floor;
+  const rate = rms < floor ? 0.05 : 0.005;
+  return Math.min(0.05, Math.max(0.0005, floor * (1 - rate) + rms * rate));
 }
 
 const clamp01 = (v) => Math.min(1, Math.max(0, Number(v) || 0));

@@ -69,6 +69,7 @@
         <div class="meter"><div id="meter-fill"></div></div>
       </div>
       <p id="hearing" class="hearing" role="status"></p>
+      <p id="sens-readout" class="sens-readout" role="status"></p>
 
       <div class="listen-actions">
         <button id="start-btn" class="btn primary huge" type="button">Start listening</button>
@@ -160,9 +161,9 @@
       <p class="lede">Tune HearMe to your home. Everything stays on this device.</p>
 
       <div class="setting-block">
-        <label for="sensitivity">Sensitivity <span class="sens-val"><span id="sensitivity-val">5</span> of 10</span></label>
-        <input id="sensitivity" type="range" min="1" max="10" step="1" value="5">
-        <p class="note">Higher hears quieter sounds, but may alert more often. Start at 5, then adjust after a day at home.</p>
+        <label for="sensitivity">Sensitivity <span class="sens-val"><span id="sensitivity-val">9</span> of 10</span></label>
+        <input id="sensitivity" type="range" min="1" max="10" step="1" value="9">
+        <p class="note" id="sens-note">Higher hears quieter sounds. Changes apply immediately, even while listening.</p>
       </div>
 
       <div class="setting-block">

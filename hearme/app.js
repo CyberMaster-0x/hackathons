@@ -1,6 +1,7 @@
 import {
   ALERT_TYPES, VIBRATION_PATTERNS, DEFAULT_SETTINGS, clampSensitivity,
-  thresholdForSensitivity, classifyWindow, mapYamnetCategories,
+  thresholdForSensitivity, effectiveThreshold, updateNoiseFloor,
+  classifyWindow, mapYamnetCategories,
   combineSuggestions, createAlert, addToHistory,
   buildEmergencyMessage, smsLink, formatClock,
 } from "./logic.js";
@@ -17,7 +18,8 @@ const els = {
   helpBtn: $("help-btn"), helpOut: $("help-out"), helpText: $("help-text"),
   helpSms: $("help-sms"), helpShare: $("help-share"), helpCopy: $("help-copy"),
   helpNote: $("help-note"), wakeNote: $("wake-note"),
-  hearing: $("hearing"), modelNote: $("model-note"), stateWord: $("state-word"), wave: $("wave"),
+  hearing: $("hearing"), sensReadout: $("sens-readout"), sensNote: $("sens-note"),
+  modelNote: $("model-note"), stateWord: $("state-word"), wave: $("wave"),
 };
 
 
@@ -37,7 +39,7 @@ function paintWave(level) {
   for (const bar of waveBars) {
     const shape = Number(bar.dataset.shape || 0.5);
     const jitter = 0.75 + Math.random() * 0.5;
-    bar.style.height = `${Math.min(148, 10 + level * 520 * shape * jitter)}px`;
+    bar.style.height = `${Math.min(148, 10 + Math.sqrt(level) * 230 * shape * jitter)}px`;
   }
 }
 function restWave() {
@@ -68,6 +70,12 @@ const HISTORY_KEY = "hearme-history";
 
 let settings = { ...DEFAULT_SETTINGS };
 try { settings = { ...settings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") }; } catch {}
+if (!settings.sensVersion) {
+  // One-time fix: the old default sensitivity was far too deaf on phone
+  // microphones. Lift anyone still on an old stored value to at least 9.
+  settings.sensitivity = Math.max(9, clampSensitivity(settings.sensitivity));
+  settings.sensVersion = 2;
+}
 let history = [];
 try { history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch {}
 
@@ -136,11 +144,28 @@ document.querySelectorAll("[data-sim]").forEach((btn) => {
 });
 els.clear.addEventListener("click", () => { history = []; saveHistory(); renderHistory(); });
 
-// Settings wiring
+// Live sensitivity readout, shown on Listen and in Settings so the effect
+// of the slider is visible: current level against the trigger threshold.
+let lastLevel = 0, noiseFloor = 0.002;
+function renderSensitivity() {
+  const s = clampSensitivity(settings.sensitivity);
+  const threshold = effectiveThreshold(s, noiseFloor);
+  const text = `Sensitivity ${s} of 10 · triggers above ${threshold.toFixed(3)}`
+    + ` · room noise ${noiseFloor.toFixed(3)} · level ${lastLevel.toFixed(3)}`;
+  if (els.sensReadout) els.sensReadout.textContent = text;
+  if (els.sensNote) els.sensNote.textContent =
+    `Higher hears quieter sounds. Changes apply immediately, even while listening. ${text}.`;
+}
+
+// Settings wiring. The listening loop reads settings.sensitivity on every
+// frame, so moving this slider takes effect at once, no restart needed.
 els.sensitivity.addEventListener("input", () => {
   settings.sensitivity = clampSensitivity(els.sensitivity.value);
   els.sensitivityVal.textContent = settings.sensitivity;
+  // Forget any inflated noise floor so the new sensitivity is felt now.
+  noiseFloor = Math.min(noiseFloor, thresholdForSensitivity(settings.sensitivity));
   saveSettings();
+  renderSensitivity();
 });
 els.flashToggle.addEventListener("change", () => { settings.flash = els.flashToggle.checked; saveSettings(); });
 els.vibrationToggle.addEventListener("change", () => { settings.vibration = els.vibrationToggle.checked; saveSettings(); });
@@ -180,7 +205,7 @@ els.helpShare.addEventListener("click", async () => {
 let stream = null, audioCtx = null, rafId = null, processor = null;
 let lastAlertAt = 0, lastAlertType = "", loudSince = 0, burstTimes = [], wasLoud = false;
 let listening = false, wakeLock = null;
-let featureFrames = [], noiseFloor = 0.01, lastModelRun = 0, yamnetSuggestion = null;
+let featureFrames = [], lastModelRun = 0, lastReadoutAt = 0, yamnetSuggestion = null;
 let pcmChunks = [], pcmSamples = 0; // about 3 seconds of raw audio for YAMNet
 let audioClassifier = null, modelState = "idle"; // idle|loading|ready|failed
 
@@ -230,7 +255,7 @@ function runYamnet() {
   try {
     const results = audioClassifier.classify(recentPcm(2), audioCtx.sampleRate);
     const categories = results?.[0]?.classifications?.[0]?.categories || [];
-    yamnetSuggestion = mapYamnetCategories(categories);
+    yamnetSuggestion = mapYamnetCategories(categories, 0.28 - 0.015 * clampSensitivity(settings.sensitivity));
   } catch { yamnetSuggestion = null; }
 }
 
@@ -320,7 +345,7 @@ async function startListening() {
   listening = true;
   document.body.classList.add("listening");
   if (els.stateWord) els.stateWord.textContent = "Listening now";
-  featureFrames = []; burstTimes = []; loudSince = 0; wasLoud = false;
+  featureFrames = []; burstTimes = []; loudSince = 0; wasLoud = false; noiseFloor = 0.002; lastLevel = 0; renderSensitivity();
   requestWakeLock();
   loadSoundModel();
   setStatus("Listening now. Keep this page open with the screen on. HearMe will suggest the type of sound it hears.", true);
@@ -336,7 +361,7 @@ async function startListening() {
       if (i > 0 && (timeData[i] >= 0) !== (timeData[i - 1] >= 0)) crossings++;
     }
     const rms = Math.sqrt(sum / timeData.length);
-    els.meter.style.width = `${Math.min(100, rms * 320)}%`;
+    els.meter.style.width = `${Math.min(100, Math.sqrt(rms) * 240)}%`;
     paintWave(rms);
 
     // Spectral features from the FFT magnitude spectrum.
@@ -359,14 +384,12 @@ async function startListening() {
     const harmonicRatio = total ? Math.min(1, (peakMag * bins) / (total * 6)) : 0;
 
     const now = Date.now();
-    // Adaptive threshold: room noise floor learned while quiet.
-    if (rms < thresholdForSensitivity(settings.sensitivity)) {
-      noiseFloor = noiseFloor * 0.98 + rms * 0.02;
-    }
-    const threshold = Math.max(
-      thresholdForSensitivity(settings.sensitivity),
-      Math.min(0.12, noiseFloor * 3.5)
-    );
+    lastLevel = rms;
+    // Room noise floor learned from quiet moments only, and capped so it
+    // can never cancel out a high sensitivity setting.
+    noiseFloor = updateNoiseFloor(noiseFloor, rms, settings.sensitivity);
+    const threshold = effectiveThreshold(settings.sensitivity, noiseFloor);
+    if (now - lastReadoutAt > 200) { lastReadoutAt = now; renderSensitivity(); }
     const loud = rms >= threshold;
     if (loud && !wasLoud) { burstTimes.push(now); if (!loudSince) loudSince = now; }
     if (!loud && now - (burstTimes[burstTimes.length - 1] || 0) > 1200) loudSince = 0;
@@ -397,9 +420,10 @@ async function startListening() {
         els.hearing.textContent =
           `Hearing: ${suggestion.label.toLowerCase()} (${suggestion.confidence} confidence)`;
         const cooledDown = now - lastAlertAt > 6000 || suggestion.type !== lastAlertType;
-        const developed = loudSince && now - loudSince > 650;
+        const developed = loudSince && now - loudSince > 450;
         const urgent = suggestion.type === "alarm" && suggestion.score >= 0.5;
-        if ((developed || urgent) && cooledDown && suggestion.score >= 0.34) {
+        const scoreFloor = Math.max(0.22, 0.4 - 0.015 * clampSensitivity(settings.sensitivity));
+        if ((developed || urgent) && cooledDown && suggestion.score >= scoreFloor) {
           lastAlertAt = now;
           lastAlertType = suggestion.type;
           showAlert(createAlert(suggestion.type, "microphone", now, suggestion));
@@ -440,6 +464,7 @@ els.stop.addEventListener("click", stopListening);
 
 applySettingsToForm();
 renderHistory();
+renderSensitivity();
 
 // Deep links for demos and judges: #try, #history, #help, #settings,
 // or #demo-alarm / #demo-doorbell / #demo-baby / #demo-name.

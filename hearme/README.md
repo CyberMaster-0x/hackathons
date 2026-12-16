@@ -51,7 +51,10 @@ node --test tests/logic.test.js
 - The "I need help" button prepares a message with the user's name and GPS
   location, explaining they are deaf / hard of hearing and asking for a text
   reply. It can be sent by SMS, shared, or copied.
-- Settings: sensitivity 1 to 10, flash on/off, vibration on/off, name and
+- Settings: sensitivity 1 to 10 (default 9, exponential threshold from
+  0.140 RMS at 1 down to 0.004 at 10, applied live while listening, with
+  the current threshold, room noise floor and level shown on screen),
+  flash on/off, vibration on/off, name and
   family phone number. Stored only in localStorage on the device.
 
 ## Design

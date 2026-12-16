@@ -111,6 +111,7 @@ body.listening .wave i{background:var(--signal)}
   min-height:40px;margin:14px 2px 0;text-align:center;
   font-size:clamp(24px,4vw,32px);font-weight:700;letter-spacing:-.01em;
 }
+.sens-readout{margin:6px 2px 0;text-align:center;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px;color:var(--muted)}
 .hearing:empty::after{content:"Hearing: quiet";color:#5a6a94;font-weight:600}
 body:not(.listening) .hearing:empty::after{content:"Microphone is off"}
 
