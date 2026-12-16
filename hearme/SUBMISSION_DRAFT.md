@@ -37,9 +37,12 @@ history stay in localStorage on the device.
 We are honest about the limits: HearMe uses transparent signal heuristics
 (loudness, pitch, repetition, duration), not trained sound recognition, so
 alerts say "possible" with a confidence level. Demo buttons simulate each
-alert so judges can see and feel the experience without making noise. A
-production version would add an on-device audio model and personal training
-for the user's own doorbell and name.
+alert so judges can see and feel the experience without making noise. The
+web page must stay open in front with the screen on, because browsers stop
+the microphone in the background; HearMe requests a Screen Wake Lock while
+listening where supported. Background listening would need a native phone
+app. A production version would also add an on-device audio model and
+personal training for the user's own doorbell and name.
 
 HearMe supports SDG 3 (Good Health and Well-being), SDG 10 (Reduced
 Inequalities) and SDG 11 (Sustainable Cities and Communities) by giving deaf
@@ -50,8 +53,9 @@ Deaf and hard of hearing people who can see, especially those living alone,
 parents of babies, and elderly people with hearing loss.
 
 ## Tech stack
-HTML, CSS, vanilla JavaScript, Web Audio API, Vibration API, Geolocation
-API, Web Share API, localStorage. 15 automated tests for the detection logic.
+HTML, CSS, vanilla JavaScript, Web Audio API, Screen Wake Lock API,
+Vibration API, Geolocation API, Web Share API, localStorage. 15 automated
+tests for the detection logic.
 
 ## Screenshots (at least 3)
 See DEMO_SCRIPT.md screenshot plan.

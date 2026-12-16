@@ -15,7 +15,7 @@ const els = {
   name: $("name-input"), contact: $("contact-input"),
   helpBtn: $("help-btn"), helpOut: $("help-out"), helpText: $("help-text"),
   helpSms: $("help-sms"), helpShare: $("help-share"), helpCopy: $("help-copy"),
-  helpNote: $("help-note"),
+  helpNote: $("help-note"), wakeNote: $("wake-note"),
 };
 
 const SETTINGS_KEY = "hearme-settings";
@@ -134,11 +134,43 @@ els.helpShare.addEventListener("click", async () => {
 // Microphone listening
 let stream = null, audioCtx = null, rafId = null;
 let lastAlertAt = 0, loudSince = 0, burstTimes = [], wasLoud = false;
+let listening = false, wakeLock = null;
 
 function setStatus(text, live = false) {
   els.status.textContent = text;
   els.status.classList.toggle("live", live);
 }
+
+async function requestWakeLock() {
+  if (!listening || wakeLock || document.visibilityState !== "visible") return;
+  if (!("wakeLock" in navigator)) {
+    els.wakeNote.textContent = "This browser cannot keep the screen awake for HearMe, so please stop the screen from locking while you listen.";
+    return;
+  }
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    els.wakeNote.textContent = "Screen wake lock is on while listening. Keep this page in front; leaving it stops the microphone.";
+    wakeLock.addEventListener("release", () => {
+      wakeLock = null;
+      if (listening) {
+        els.wakeNote.textContent = "Screen wake lock was released. Keep this page open and the screen on, or listening will stop.";
+      }
+    });
+  } catch {
+    wakeLock = null;
+    els.wakeNote.textContent = "The browser did not allow a screen wake lock, so please stop the screen from locking while you listen.";
+  }
+}
+
+async function releaseWakeLock() {
+  const lock = wakeLock;
+  wakeLock = null;
+  try { await lock?.release(); } catch {}
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (listening && document.visibilityState === "visible") requestWakeLock();
+});
 
 async function startListening() {
   if (!navigator.mediaDevices?.getUserMedia) {
@@ -160,7 +192,9 @@ async function startListening() {
   const freqData = new Uint8Array(analyser.frequencyBinCount);
   els.start.disabled = true;
   els.stop.disabled = false;
-  setStatus("Listening now. Important sounds will appear here in big text.", true);
+  listening = true;
+  requestWakeLock();
+  setStatus("Listening now. Keep this page open with the screen on. Important sounds will appear here in big text.", true);
 
   const tick = () => {
     analyser.getFloatTimeDomainData(timeData);
@@ -206,6 +240,9 @@ async function startListening() {
 }
 
 function stopListening() {
+  listening = false;
+  releaseWakeLock();
+  els.wakeNote.textContent = "";
   cancelAnimationFrame(rafId);
   stream?.getTracks().forEach((t) => t.stop());
   audioCtx?.close().catch(() => {});

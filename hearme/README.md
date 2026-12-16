@@ -61,12 +61,17 @@ send.
   say "possible" and show a confidence level. A production version would use
   an on-device audio classification model (for example YAMNet) and personal
   sound training for the user's own doorbell and name.
-- The page must stay open with the screen on; browsers stop microphone
-  analysis in the background.
+- The page must stay open in front with the screen on. If the user leaves
+  the page, switches apps, or locks the phone, the browser stops microphone
+  analysis, so this web version cannot listen in the background. While
+  listening, HearMe requests a Screen Wake Lock where the browser supports
+  it, and asks again when the page becomes visible. Background listening
+  would need a native phone app.
 - It is a prototype, not a certified safety device. It must not replace
   proper fire alarms, including visual/vibrating alarm systems.
 
 ## Tech stack
 
-HTML, CSS, vanilla JavaScript (ES modules), Web Audio API, Vibration API,
-Geolocation API, Web Share API, localStorage. Node's built in test runner.
+HTML, CSS, vanilla JavaScript (ES modules), Web Audio API, Screen Wake Lock
+API, Vibration API, Geolocation API, Web Share API, localStorage. Node's
+built in test runner.

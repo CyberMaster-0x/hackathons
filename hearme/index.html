@@ -32,7 +32,9 @@
       <button id="start-btn" class="btn primary big" type="button">Start listening</button>
       <button id="stop-btn" class="btn big" type="button" disabled>Stop</button>
     </div>
-    <p class="note">HearMe reacts to loud and repeating sounds. It cannot perfectly name every sound, so alerts say “possible”. Keep this page open with the screen on.</p>
+    <p class="note"><strong>Keep this page open with the screen on while listening.</strong> If you leave the page, switch apps, or lock the phone, the browser stops the microphone and HearMe cannot hear sounds in the background. While listening, HearMe asks the browser to keep the screen awake where that is supported. Background listening would need a native phone app.</p>
+    <p id="wake-note" class="note" role="status"></p>
+    <p class="note">HearMe reacts to loud and repeating sounds. It cannot perfectly name every sound, so alerts say “possible”.</p>
   </section>
 
   <section id="alert-box" class="alert-box" hidden aria-live="assertive">
