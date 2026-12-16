@@ -164,6 +164,7 @@ export function parseEnquiry(text, id) {
     id: id || Math.random().toString(36).slice(2, 10),
     raw, name, phone, budget, location, product, urgency,
     score, band, reasons, status: "new", createdAt: Date.now(),
+    source: "manual", messageCount: 1, lastMessageAt: Date.now(),
   };
 }
 
@@ -321,3 +322,63 @@ export const DEMO_WHATSAPP_EXPORT = [
   "16/12/2026, 11:02 - Tunde: Good day, do you have iPhone 14 Pro? Price please, I can pay now. I am in Bodija, 0812 555 0177",
   "16/12/2026, 11:30 - Blessing: Hello good morning",
 ].join("\n");
+
+// Live inbox.
+// Real product flow: the seller connects their WhatsApp Business number once,
+// and every new customer message arrives here on its own through the
+// WhatsApp Business API webhook. No copying, no exporting chat by chat.
+// This build has no API connection, so the app feeds DEMO_LIVE_MESSAGES
+// through the same ingest path as a clearly labelled simulation.
+
+export const DEMO_LIVE_MESSAGES = [
+  { sender: "Blessing", text: "Hello good morning" },
+  { sender: "Funmi", text: "Hi, interested in the ankara dress. How much last? I am in Ibadan, budget 25k, need it this weekend for a wedding." },
+  { sender: "Chinedu", text: "Good afternoon, I saw the 2013 Toyota Sienna on your page. Is it still available?" },
+  { sender: "Aisha", text: "Hello, how much is your GPS tracker with installation? I need it urgent, my car was almost stolen last night. I am in Ikeja, Lagos. Ready to pay today. 0705 555 0198" },
+  { sender: "Chinedu", text: "My budget is ₦9.5m and I am in Kano. I want to come and inspect it tomorrow. My number is 0803 555 0142." },
+  { sender: "Tunde", text: "Good day, do you have iPhone 14 Pro 128GB? Price please. I can pay now if the price is good. I am in Bodija. Call me on 0812 555 0177." },
+  { sender: "Ibrahim", text: "Please I need CCTV camera for my shop in Abuja, Wuse area. Budget is ₦350,000. How much is delivery and installation? I need it this week. 0906 555 0110" },
+  { sender: "Blessing", text: "Just checking the price of your lace fabric. Maybe later next month. No rush." },
+];
+
+function liveKey(sender, phone) {
+  const intl = normalizePhoneIntl(phone);
+  return intl || String(sender || "").trim().toLowerCase();
+}
+
+// One incoming customer message, the shape a WhatsApp Business API webhook
+// delivers: who sent it and what they wrote. Messages from the same buyer
+// merge into one lead and the rank updates as they say more. Pure greetings
+// with no buying signal are ignored until the buyer actually asks for
+// something. Returns { leads, action: "added"|"updated"|"skipped", lead }.
+export function ingestLiveMessage(leads, event) {
+  const sender = String((event && event.sender) || "").trim();
+  const text = String((event && event.text) || "").trim();
+  const at = (event && event.at) || Date.now();
+  if (!sender || !text) return { leads, action: "skipped", lead: null };
+
+  const phoneInText = extractPhone(text);
+  const key = liveKey(sender, phoneInText);
+  const existing = leads.find(l => l.source === "live" && liveKey(l.name, l.phone) === key)
+    || leads.find(l => l.source === "live" && l.name && l.name.toLowerCase() === sender.toLowerCase());
+
+  if (!existing && !BUYING_SIGNAL.test(text) && !extractProduct(text)) {
+    return { leads, action: "skipped", lead: null };
+  }
+
+  const combined = existing ? `${existing.raw}\n${text}` : `My name is ${sender}. ${text}`;
+  const parsed = parseEnquiry(combined, existing && existing.id);
+  const lead = {
+    ...parsed,
+    name: parsed.name || sender,
+    source: "live",
+    status: existing ? existing.status : "new",
+    createdAt: existing ? existing.createdAt : at,
+    messageCount: (existing ? existing.messageCount || 1 : 0) + 1,
+    lastMessageAt: at,
+  };
+  const next = existing
+    ? leads.map(l => (l.id === existing.id ? lead : l))
+    : [lead, ...leads];
+  return { leads: next, action: existing ? "updated" : "added", lead };
+}

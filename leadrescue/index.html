@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeadRescue AI. Answer your hottest buyers first</title>
-<meta name="description" content="Upload a WhatsApp chat export or paste enquiries. LeadRescue pulls out the buyer, product, budget, location and urgency, ranks who to answer first, and writes the reply. Runs on your device.">
+<meta name="description" content="Connect your WhatsApp Business number once. Every new customer message enters LeadRescue on its own, gets ranked hottest first, and comes with a ready reply. Live inbox demo inside.">
 <meta name="theme-color" content="#0c2b26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2b26'/%3E%3Cpath d='M18 14v30h24' stroke='%23f2c94c' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%23e4572e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -16,7 +16,7 @@
     <span>LeadRescue <strong>AI</strong></span>
   </a>
   <nav aria-label="Sections">
-    <a href="#rescue">Rescue leads</a>
+    <a href="#rescue">Live inbox</a>
     <a href="#leads">Ranked leads</a>
     <a href="#how">How it works</a>
   </nav>
@@ -25,12 +25,18 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-      <h1>Your buyers are already in your DMs. Answer the <em>hot ones</em> first.</h1>
-      <p>Export your WhatsApp chat once and upload the file. LeadRescue reads every buyer in it, pulls out product, budget, location and urgency, ranks who is ready to pay, and writes a reply you can copy in one tap. No copying message by message.</p>
-      <p class="hero-note">No account. No upload. The sorting runs on your device with clear rules you can inspect on every lead.</p>
+      <h1>Connect WhatsApp once. Answer the <em>hot buyers</em> first.</h1>
+      <p>Your customers already message you all day. Connect your WhatsApp Business number once, and every new message enters LeadRescue on its own through the WhatsApp Business API. No copying. No exporting chat by chat. Each buyer is ranked hottest first with a ready reply, so the person ready to pay never sits under ten people just checking prices.</p>
+      <ol class="flow">
+        <li><strong>Connect once</strong><span>Link your WhatsApp Business number one time.</span></li>
+        <li><strong>Messages arrive alone</strong><span>Every new enquiry lands here automatically.</span></li>
+        <li><strong>Hottest first</strong><span>Budget, urgency and readiness decide the order.</span></li>
+        <li><strong>You reply</strong><span>One tap opens the buyer chat with the reply ready.</span></li>
+      </ol>
+      <p class="hero-note">This page is a working demo. The ranking and replies are real, the incoming messages below are a simulation, and no WhatsApp account is connected here yet.</p>
     </div>
     <div class="ledger" aria-label="Lead summary">
-      <div class="ledger-row"><span>Leads rescued</span><strong id="stat-total">0</strong></div>
+      <div class="ledger-row"><span>Buyers in inbox</span><strong id="stat-total">0</strong></div>
       <div class="ledger-row"><span>Hot, answer now</span><strong id="stat-hot">0</strong></div>
       <div class="ledger-row"><span>Contacted</span><strong id="stat-contacted">0</strong></div>
       <div class="ledger-row total"><span>Budget on the table</span><strong id="stat-potential">₦0</strong></div>
@@ -39,30 +45,45 @@
 
   <div class="workspace">
     <section class="panel rescue" id="rescue" aria-labelledby="rescue-title">
-      <h2 id="rescue-title">Bring in your buyers</h2>
-      <p class="panel-sub">Fastest way: in WhatsApp open the chat, tap Export chat, choose Without media, then upload the text file here. Every buyer becomes one ranked lead.</p>
+      <h2 id="rescue-title">Live inbox</h2>
+      <p class="panel-sub">In the real product your WhatsApp Business number connects once and customer messages stream in here by themselves. Watch the simulation to see buyers arrive and get ranked in real time.</p>
 
-      <label for="wa-file">WhatsApp chat export <span>(.txt file)</span></label>
-      <input id="wa-file" type="file" accept=".txt,text/plain">
-      <label for="seller">Your name in that chat <span>(so your own replies are skipped)</span></label>
-      <input id="seller" type="text" placeholder="e.g. FusionGalaxyNG" autocomplete="name">
-      <div class="actions">
-        <button class="primary" id="import-btn" type="button">Import chat and rank buyers</button>
-        <button class="ghost" id="demo-import-btn" type="button">Try demo chat import</button>
+      <div class="connect-card">
+        <p class="connect-state"><span class="dot" aria-hidden="true"></span> Demo simulation. WhatsApp API not connected on this page.</p>
+        <p>Connecting a live number needs a WhatsApp Business API account, so this demo simulates the incoming messages instead of pretending to be connected.</p>
       </div>
-      <p class="or-line">Or paste messages yourself</p>
 
       <label for="business">Your business name <span>(used in replies)</span></label>
       <input id="business" type="text" placeholder="e.g. FusionGalaxyNG" autocomplete="organization">
 
-      <label for="paste">Buyer messages</label>
-      <textarea id="paste" rows="9" placeholder="Good afternoon, my name is Chinedu. I saw the Toyota Sienna on your page. My budget is ₦9.5m and I am in Kano. I want to inspect it tomorrow. My number is 0803..."></textarea>
-
       <div class="actions">
-        <button class="primary" id="rescue-btn" type="button">Rescue these leads</button>
-        <button class="ghost" id="demo-btn" type="button">Try demo enquiries</button>
+        <button class="primary" id="live-btn" type="button">Start live demo</button>
+        <button class="ghost" id="live-pause" type="button" hidden>Pause</button>
       </div>
       <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+      <h3 class="feed-title">Incoming messages</h3>
+      <ul class="feed" id="feed" aria-live="polite"></ul>
+      <p class="feed-empty" id="feed-empty">Nothing yet. Start the live demo and watch customer messages arrive.</p>
+
+      <details class="fallback">
+        <summary>Old chats? Import or paste instead</summary>
+        <p class="panel-sub">Only for messages from before you connect. Export one old chat or paste enquiries and they join the same ranked list.</p>
+        <label for="wa-file">WhatsApp chat export <span>(.txt file)</span></label>
+        <input id="wa-file" type="file" accept=".txt,text/plain">
+        <label for="seller">Your name in that chat <span>(so your own replies are skipped)</span></label>
+        <input id="seller" type="text" placeholder="e.g. FusionGalaxyNG" autocomplete="name">
+        <div class="actions">
+          <button class="ghost" id="import-btn" type="button">Import old chat</button>
+          <button class="ghost" id="demo-import-btn" type="button">Try demo import</button>
+        </div>
+        <label for="paste">Or paste buyer messages</label>
+        <textarea id="paste" rows="6" placeholder="Good afternoon, my name is Chinedu. I saw the Toyota Sienna on your page. My budget is ₦9.5m and I am in Kano. I want to inspect it tomorrow. My number is 0803..."></textarea>
+        <div class="actions">
+          <button class="ghost" id="rescue-btn" type="button">Add pasted leads</button>
+          <button class="ghost" id="demo-btn" type="button">Try demo enquiries</button>
+        </div>
+      </details>
     </section>
 
     <section class="leads-wrap" id="leads" aria-labelledby="leads-title">
@@ -80,32 +101,32 @@
       <div id="lead-list"></div>
       <div class="empty" id="empty">
         <p class="empty-title">No leads yet.</p>
-        <p>Upload a WhatsApp chat export, or tap <strong>Try demo chat import</strong> to see a car buyer, a tracker buyer and a fashion buyer sorted by who to answer first, with the seller replies skipped automatically.</p>
+        <p>Tap <strong>Start live demo</strong> and watch customer messages arrive on their own, then get ranked hottest first. That is how the connected inbox works all day.</p>
       </div>
     </section>
   </div>
 
   <section class="how" id="how" aria-labelledby="how-title">
-    <h2 id="how-title">How the ranking works</h2>
+    <h2 id="how-title">How it works</h2>
     <div class="how-grid">
       <article>
-        <h3>One export, every buyer</h3>
-        <p>WhatsApp already holds the whole conversation. Export it once and LeadRescue groups each buyer messages together, skips your own replies, and ignores pure greetings with no buying signal.</p>
+        <h3>Connect once, not 100 exports</h3>
+        <p>Exporting chats means one export per customer. That is not a product. The seller links their WhatsApp Business number one time, and the WhatsApp Business API sends every new customer message to LeadRescue automatically.</p>
       </article>
       <article>
-        <h3>It reads what buyers actually write</h3>
-        <p>Names, Nigerian phone numbers, budgets like ₦9.5m or 25k, cities from Kano to Lekki, products from Sienna to ankara, and urgency words like today, tomorrow and urgent.</p>
+        <h3>Every message becomes one buyer</h3>
+        <p>Messages from the same buyer merge into one lead. A pure greeting is ignored until they ask for something. Name, product, budget like ₦9.5m or 25k, location, phone number and urgency are pulled out as they write.</p>
       </article>
       <article>
-        <h3>Every score shows its reasons</h3>
-        <p>Ready to pay, wants inspection, left a phone number, gave a budget. Each signal adds points in the open. Just browsing takes points away. No black box, no made up confidence.</p>
+        <h3>Hottest buyer always on top</h3>
+        <p>Ready to pay, wants inspection, left a phone number, needs it today. Each signal adds points in the open, just browsing takes points away, and the list reorders itself as new messages arrive. No black box.</p>
       </article>
       <article>
-        <h3>You stay in control</h3>
-        <p>Replies and follow ups are drafts for you to copy, edit and send yourself. Negotiation, inspection and payment stay with you, the owner. Leads are saved only on this device.</p>
+        <h3>Reply in one tap, stay in control</h3>
+        <p>Reply next opens the hottest buyer chat on WhatsApp with the reply already written. You read it, tap send, and the next buyer moves up. Negotiation, inspection and payment stay with you, the owner.</p>
       </article>
     </div>
-    <p class="honest">Honest note: LeadRescue uses transparent rules on your device, not a cloud model. That keeps buyer details private and the ranking easy to explain. A connected assistant that replies inside WhatsApp is the next step.</p>
+    <p class="honest">Honest note: this demo simulates the incoming messages and ranks them with transparent rules on your device, not a cloud model. No WhatsApp account is connected here. The real product connects through the WhatsApp Business API, with the seller approving replies before anything is promised.</p>
   </section>
 </main>
 
@@ -129,7 +150,8 @@
         <p class="reply-text"></p>
       </div>
       <div class="lead-actions">
-        <button type="button" class="primary small copy-reply">Copy reply</button>
+        <button type="button" class="primary small reply-wa">Reply on WhatsApp</button>
+        <button type="button" class="ghost small copy-reply">Copy reply</button>
         <button type="button" class="ghost small copy-follow">Copy follow up</button>
         <button type="button" class="ghost small toggle-contacted">Mark contacted</button>
         <button type="button" class="ghost small toggle-done">Done</button>

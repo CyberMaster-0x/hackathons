@@ -2,6 +2,7 @@ import {
   parseEnquiry, splitEnquiries, rankLeads, buildReply, buildFollowUp,
   summarise, formatNaira, DEMO_ENQUIRIES, nextLead, whatsappReplyLink,
   looksLikeWhatsAppExport, parseWhatsAppExport, DEMO_WHATSAPP_EXPORT,
+  ingestLiveMessage, DEMO_LIVE_MESSAGES,
 } from "./logic.js";
 
 const $ = sel => document.querySelector(sel);
@@ -113,6 +114,7 @@ function render() {
       metaItem("Location", lead.location),
       metaItem("Phone", lead.phone),
       metaItem("Urgency", lead.urgency),
+      lead.source === "live" ? metaItem("Messages", String(lead.messageCount || 1)) : null,
     ].forEach(li => li && meta.appendChild(li));
     if (!meta.children.length) meta.appendChild(metaItem("Details", "Little detail given, ask for budget and location"));
 
@@ -130,6 +132,14 @@ function render() {
     node.querySelector(".reply-text").textContent = reply;
     node.querySelector(".original p").textContent = lead.raw;
 
+    node.querySelector(".reply-wa").addEventListener("click", async e => {
+      const link = whatsappReplyLink(lead, business());
+      if (link) window.open(link, "_blank", "noopener");
+      else await copyText(reply, e.currentTarget);
+      lead.status = "contacted";
+      save(); render();
+      feedback(link ? `WhatsApp opened for ${lead.name || "the buyer"} with the reply ready. Marked contacted.` : "No phone number on this lead, so the reply was copied instead. Marked contacted.");
+    });
     node.querySelector(".copy-reply").addEventListener("click", e => copyText(reply, e.currentTarget));
     node.querySelector(".copy-follow").addEventListener("click", e => copyText(buildFollowUp(lead, business()), e.currentTarget));
 
@@ -222,11 +232,7 @@ document.querySelectorAll(".filters button").forEach(btn => {
 });
 
 try { $("#business").value = localStorage.getItem(BIZ_KEY) || ""; } catch { /* ignore */ }
-if (new URLSearchParams(location.search).has("demo") && !leads.length) {
-  if (!$("#business").value.trim()) $("#business").value = "FusionGalaxyNG";
-  leads = DEMO_ENQUIRIES.map(part => parseEnquiry(part));
-  save();
-}
+const DEMO_MODE = new URLSearchParams(location.search).has("demo");
 
 $("#reply-next").addEventListener("click", async e => {
   const lead = nextLead(leads);
@@ -246,4 +252,89 @@ $("#reply-next").addEventListener("click", async e => {
     : `${who} left no phone number, so the reply was copied instead. Marked contacted.${upcoming ? ` Next up: ${upcoming.name || "Unknown buyer"}.` : " That was the last one."}`);
 });
 
+
+// Live inbox simulation. In the real product these events arrive from the
+// WhatsApp Business API webhook after the seller connects their number once.
+// Here they are replayed on a timer and labelled as a simulation.
+let simIndex = 0;
+let simTimer = null;
+let simPaused = false;
+
+function feedEntry(msg, result) {
+  $("#feed-empty").style.display = "none";
+  const li = document.createElement("li");
+  if (result.action === "skipped") li.className = "skipped";
+  else if (result.lead) li.className = result.lead.band;
+  const head = document.createElement("div");
+  head.className = "feed-head";
+  const who = document.createElement("span");
+  who.textContent = msg.sender;
+  const time = document.createElement("span");
+  time.className = "feed-time";
+  time.textContent = new Date().toLocaleTimeString("en-NG", { hour: "2-digit", minute: "2-digit" });
+  head.append(who, time);
+  const text = document.createElement("p");
+  text.className = "feed-text";
+  text.textContent = msg.text;
+  const outcome = document.createElement("p");
+  outcome.className = "feed-result";
+  outcome.textContent = result.action === "skipped"
+    ? "Greeting only, ignored until they ask for something"
+    : result.action === "added"
+      ? `New buyer ranked: ${result.lead.score} ${result.lead.band}`
+      : `Same buyer, rank updated: ${result.lead.score} ${result.lead.band}`;
+  li.append(head, text, outcome);
+  $("#feed").prepend(li);
+}
+
+function simStep() {
+  if (simPaused) return;
+  if (simIndex >= DEMO_LIVE_MESSAGES.length) { stopSimulation(true); return; }
+  const msg = DEMO_LIVE_MESSAGES[simIndex++];
+  const result = ingestLiveMessage(leads, msg);
+  leads = result.leads;
+  save(); render();
+  feedEntry(msg, result);
+  if (simIndex >= DEMO_LIVE_MESSAGES.length) { stopSimulation(true); return; }
+  simTimer = setTimeout(simStep, 2400);
+}
+
+function startSimulation() {
+  if (!$("#business").value.trim()) $("#business").value = "FusionGalaxyNG";
+  leads = [];
+  simIndex = 0;
+  simPaused = false;
+  $("#feed").textContent = "";
+  save(); render();
+  document.querySelector(".connect-card").classList.add("live");
+  $("#live-btn").textContent = "Restart live demo";
+  $("#live-pause").hidden = false;
+  $("#live-pause").textContent = "Pause";
+  feedback("Live demo running. Customer messages are arriving on their own, like they would after connecting WhatsApp once.");
+  clearTimeout(simTimer);
+  simTimer = setTimeout(simStep, 700);
+}
+
+function stopSimulation(finished) {
+  clearTimeout(simTimer);
+  simTimer = null;
+  $("#live-pause").hidden = true;
+  document.querySelector(".connect-card").classList.remove("live");
+  if (finished) {
+    const next = nextLead(leads);
+    feedback(next
+      ? `Simulation done. ${leads.length} buyers ranked, hottest first. Reply next: ${next.name} (${next.score} ${next.band}).`
+      : "Simulation done.");
+  }
+}
+
+$("#live-btn").addEventListener("click", startSimulation);
+$("#live-pause").addEventListener("click", e => {
+  simPaused = !simPaused;
+  e.currentTarget.textContent = simPaused ? "Resume" : "Pause";
+  if (simPaused) { clearTimeout(simTimer); feedback("Live demo paused."); }
+  else { feedback("Live demo resumed."); simTimer = setTimeout(simStep, 500); }
+});
+
 render();
+if (DEMO_MODE) startSimulation();

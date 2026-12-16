@@ -5,6 +5,7 @@ import {
   summarise, extractBudget, extractPhone, DEMO_ENQUIRIES,
   looksLikeWhatsAppExport, parseWhatsAppExport, DEMO_WHATSAPP_EXPORT,
   nextLead, normalizePhoneIntl, whatsappReplyLink,
+  ingestLiveMessage, DEMO_LIVE_MESSAGES,
 } from "../logic.js";
 
 test("car enquiry extracts buyer, product, budget, city, phone", () => {
@@ -137,4 +138,43 @@ test("whatsapp reply link prefills reply, null without phone", () => {
   const noPhone = parseEnquiry(DEMO_ENQUIRIES[4], "b");
   assert.equal(noPhone.phone, "");
   assert.equal(whatsappReplyLink(noPhone, { name: "FusionGalaxyNG" }), null);
+});
+
+test("live inbox ignores pure greetings until a buying signal arrives", () => {
+  let r = ingestLiveMessage([], { sender: "Blessing", text: "Hello good morning" });
+  assert.equal(r.action, "skipped");
+  assert.equal(r.leads.length, 0);
+  r = ingestLiveMessage(r.leads, { sender: "Blessing", text: "Just checking the price of your lace fabric. Maybe later." });
+  assert.equal(r.action, "added");
+  assert.equal(r.lead.source, "live");
+  assert.equal(r.lead.band, "cold");
+});
+
+test("live messages from same buyer merge and rank climbs", () => {
+  let r = ingestLiveMessage([], { sender: "Chinedu", text: "Good afternoon, I saw the 2013 Toyota Sienna. Is it still available?" });
+  const before = r.lead.score;
+  r = ingestLiveMessage(r.leads, { sender: "Chinedu", text: "My budget is ₦9.5m, I am in Kano, I want to inspect it tomorrow. 0803 555 0142" });
+  assert.equal(r.action, "updated");
+  assert.equal(r.leads.length, 1);
+  assert.equal(r.lead.messageCount, 2);
+  assert.ok(r.lead.score > before);
+  assert.equal(r.lead.band, "hot");
+  assert.equal(r.lead.phone, "0803 555 0142");
+});
+
+test("demo live sequence ranks hottest buyer first, no export needed", () => {
+  let leads = [];
+  const actions = [];
+  for (const msg of DEMO_LIVE_MESSAGES) {
+    const r = ingestLiveMessage(leads, msg);
+    leads = r.leads;
+    actions.push(r.action);
+  }
+  assert.equal(actions[0], "skipped"); // greeting
+  assert.equal(leads.length, 6);
+  const ranked = rankLeads(leads);
+  assert.equal(ranked[0].band, "hot");
+  assert.ok(["Aisha", "Chinedu"].includes(ranked[0].name));
+  assert.equal(nextLead(leads).id, ranked[0].id);
+  assert.equal(ranked[ranked.length - 1].name, "Blessing");
 });

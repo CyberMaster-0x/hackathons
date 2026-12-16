@@ -32,19 +32,27 @@ feel every one.
 
 ## Solution
 
-LeadRescue AI turns a pile of messy enquiries into a ranked call list.
-The seller exports a WhatsApp chat once and uploads the text file, so there is
-no copying message by message. LeadRescue groups each buyer messages together,
-skips the seller own replies and pure greetings, and extracts the
-buyer name, product, budget, location, phone number and urgency, scores each
-lead with reasons shown in the open, and writes a ready reply and a follow up
-for one tap copying. A dashboard shows leads rescued, hot leads, contacted
-leads and the total budget on the table.
+LeadRescue AI is a live inbox for sellers. The seller connects their WhatsApp
+Business number once, and every new customer message enters LeadRescue on its
+own through the WhatsApp Business API. No copying message by message, and no
+exporting 100 chats for 100 customers, which is what chat export tools force.
+Messages from the same buyer merge into one lead, pure greetings are ignored
+until the buyer asks for something, and name, product, budget, location, phone
+number and urgency are extracted as they write. Buyers rank hottest first with
+reasons shown in the open and a ready reply, and a dashboard shows buyers in
+the inbox, hot leads, contacted leads and budget on the table.
+
+The submitted build demonstrates this with a clearly labelled live simulation:
+customer messages arrive on a timer through the same ingest path a WhatsApp
+Business API webhook would feed, get ranked in real time, and the seller
+replies in order. No WhatsApp account is connected in the demo, and the app
+says so plainly.
 
 ## Key features
 
-- WhatsApp chat import: export the chat once, upload the text file, and every buyer becomes one ranked lead. Seller replies and pure greetings are skipped. No copying message by message.
-- Paste many WhatsApp or Instagram enquiries at once, separated by blank lines.
+- Connect once live inbox: in the real product the WhatsApp Business API streams every new customer message in automatically. The demo simulates that stream, labelled honestly, with messages arriving and ranking in real time.
+- Same buyer merging: follow up messages update the one lead and its rank climbs as they share budget, location and phone number. Pure greetings are ignored.
+- Old chat fallback: import one exported chat or paste enquiries from before connecting, into the same ranked list.
 - Nigerian aware extraction: budgets like ₦9.5m and 25k, phone numbers in
   local and +234 formats, cities and districts from Kano to Ikeja and Wuse,
   products from cars and GPS trackers to ankara and iPhones.
@@ -62,7 +70,7 @@ leads and the total budget on the table.
 ## How it is built
 
 HTML, CSS and vanilla JavaScript, no backend and no dependencies, hosted on
-GitHub Pages. Extraction and scoring live in a tested logic module with 16
+GitHub Pages. Extraction, scoring and live ingest live in a tested logic module with 19
 passing tests. Mobile first design with large tap targets, visible focus,
 reduced motion support and strong contrast.
 
@@ -71,9 +79,11 @@ reduced motion support and strong contrast.
 The ranking uses transparent rules on the device, not a cloud model. That is
 a deliberate choice for privacy and explainability, and the app states it
 plainly. Rules can miss unusual wording, so the original message stays
-visible on every lead. The next step is a connected assistant inside WhatsApp
-that qualifies enquiries as they arrive and sends the owner a clean summary,
-with human approval before any promise, price or payment step.
+visible on every lead. The demo simulates incoming messages because connecting
+a real number needs a WhatsApp Business API account. The next step is wiring
+that API webhook to the same ingest path, so real enquiries stream in and get
+qualified as they arrive, with human approval before any promise, price or
+payment step.
 
 ## Who it serves
 

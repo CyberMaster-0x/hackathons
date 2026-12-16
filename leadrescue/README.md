@@ -3,11 +3,18 @@
 **Answer your hottest buyers first.** LeadRescue is a mobile first web app for
 Nigerian small businesses losing buyers in crowded WhatsApp and Instagram DMs.
 
-Export a WhatsApp chat once and upload the text file, or paste enquiries.
-LeadRescue groups each buyer messages together, skips the seller own replies,
-and pulls out the buyer name, product,
-budget, location, phone number and urgency, ranks who is ready to pay, and
-writes a human reply plus a follow up you can copy in one tap.
+The seller connects their WhatsApp Business number once, and every new
+customer message enters LeadRescue on its own through the WhatsApp Business
+API. No copying message by message, no exporting 100 chats for 100 customers.
+Messages from the same buyer merge into one lead, pure greetings are ignored,
+and name, product, budget, location, phone number and urgency are pulled out
+as they write. Buyers rank hottest first with a ready reply.
+
+This build is a working demo of that flow: incoming messages are a clearly
+labelled simulation replayed through the same ingest path a WhatsApp Business
+API webhook would feed. No WhatsApp account is connected here. Importing an
+old chat export or pasting enquiries remains as a small fallback for messages
+from before connecting.
 
 Built for Dev Winter of Creativity, deadline 17 December 2026, 11:00pm Lagos.
 
@@ -30,7 +37,9 @@ python3 -m http.server 8000
 node --test tests/logic.test.js
 ```
 
-16 tests cover WhatsApp chat export import, seller and greeting skipping, and extraction of names, Nigerian phone numbers, budgets in k,
+19 tests cover live inbox ingest (greeting skipping, same buyer merging,
+rank climbing as messages arrive), WhatsApp chat export fallback import,
+seller skipping, and extraction of names, Nigerian phone numbers, budgets in k,
 million and plain naira, districts like Ikeja and Wuse, urgency, ranking,
 reply and follow up wording, and the dashboard summary.
 
@@ -50,18 +59,20 @@ reply and follow up wording, and the dashboard summary.
 - Replies and follow ups are drafts. The owner copies, edits and sends.
   Negotiation, inspection and payment stay with the owner.
 - Leads and business name save in localStorage on the device only.
-- Demo enquiries cover a Kano car buyer, an urgent Lagos GPS tracker buyer,
-  an Ibadan fashion buyer, a phone buyer, a browsing enquiry and an Abuja
-  CCTV buyer.
+- Live demo simulation: 8 incoming messages from 6 buyers arrive on a timer,
+  a greeting is ignored, one buyer messages twice and climbs the ranking,
+  and Reply next ends on the hottest buyer. Open the live link with ?demo=1.
 
 ## Limits, stated honestly
 
 - Rules can miss unusual wording. The original message stays one tap away on
   every lead so the owner can check.
-- It does not connect to WhatsApp or Instagram yet. Input is a WhatsApp chat export upload or pasted enquiries.
-- Next step: a connected assistant that captures enquiries inside WhatsApp,
-  qualifies them, and sends the owner a clean lead summary, with human
-  approval before anything is promised.
+- It does not connect to WhatsApp yet. The live inbox on this page is a
+  simulation, labelled as such, because connecting a real number needs a
+  WhatsApp Business API account.
+- Next step: connect the WhatsApp Business API webhook to the same ingest
+  path the simulation uses, so real customer messages stream in, get ranked,
+  and the owner approves replies before anything is promised.
 
 ## Tech
 
