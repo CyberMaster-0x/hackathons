@@ -54,6 +54,18 @@ node --test tests/logic.test.js
 - Settings: sensitivity 1 to 10, flash on/off, vibration on/off, name and
   family phone number. Stored only in localStorage on the device.
 
+## Design
+
+A signal board for sound: calm deep ink ground, signal yellow reserved for
+listening and the main action, red only for alarm and help. IBM Plex Sans
+for words and IBM Plex Mono for state and times, chosen for their
+instrument panel character and tabular figures. The app has five views
+(Listen, Try alerts, History, Help, Settings) with a side rail on desktop
+and a bottom tab bar on phones. Listening shows a live sound wave and
+level meter; an alert takes over the whole screen with the sound named in
+huge text. Deep links work for demos: `#try`, `#history`, `#help`,
+`#settings`, `#demo-alarm`, `#demo-doorbell`, `#demo-baby`, `#demo-name`.
+
 ## Privacy
 
 Audio is analysed in the browser and never recorded, stored or uploaded.

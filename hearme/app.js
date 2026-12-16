@@ -17,8 +17,51 @@ const els = {
   helpBtn: $("help-btn"), helpOut: $("help-out"), helpText: $("help-text"),
   helpSms: $("help-sms"), helpShare: $("help-share"), helpCopy: $("help-copy"),
   helpNote: $("help-note"), wakeNote: $("wake-note"),
-  hearing: $("hearing"), modelNote: $("model-note"),
+  hearing: $("hearing"), modelNote: $("model-note"), stateWord: $("state-word"), wave: $("wave"),
 };
+
+
+// Sound wave bars, animated from the live microphone level.
+const waveBars = [];
+if (els.wave) {
+  for (let i = 0; i < 36; i++) {
+    const bar = document.createElement("i");
+    const shape = 0.35 + 0.65 * Math.abs(Math.sin(i / 4.2));
+    bar.dataset.shape = shape.toFixed(2);
+    bar.style.height = `${10 + shape * 16}px`;
+    els.wave.append(bar);
+    waveBars.push(bar);
+  }
+}
+function paintWave(level) {
+  for (const bar of waveBars) {
+    const shape = Number(bar.dataset.shape || 0.5);
+    const jitter = 0.75 + Math.random() * 0.5;
+    bar.style.height = `${Math.min(148, 10 + level * 520 * shape * jitter)}px`;
+  }
+}
+function restWave() {
+  for (const bar of waveBars) {
+    bar.style.height = `${10 + Number(bar.dataset.shape || 0.5) * 16}px`;
+  }
+}
+
+// Section tabs: one view at a time, like an app.
+const tabButtons = [...document.querySelectorAll("[data-view]")];
+function showView(name) {
+  for (const btn of tabButtons) {
+    const active = btn.dataset.view === name;
+    btn.classList.toggle("is-active", active);
+    if (active) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+  }
+  document.querySelectorAll(".view").forEach((view) => {
+    view.hidden = view.id !== `view-${name}`;
+    view.classList.toggle("is-active", view.id === `view-${name}`);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+tabButtons.forEach((btn) => btn.addEventListener("click", () => showView(btn.dataset.view)));
 
 const SETTINGS_KEY = "hearme-settings";
 const HISTORY_KEY = "hearme-history";
@@ -65,7 +108,7 @@ function showAlert(alert) {
   els.alertLabel.textContent = alert.label;
   els.alertDetail.textContent = alert.detail;
   els.alertTime.textContent = formatClock(alert.at);
-  els.alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  els.dismiss.focus({ preventScroll: true });
 
   if (settings.flash) {
     els.flash.className = `flash ${alert.urgency === "urgent" ? "urgent" : ""}`;
@@ -275,6 +318,8 @@ async function startListening() {
   els.start.disabled = true;
   els.stop.disabled = false;
   listening = true;
+  document.body.classList.add("listening");
+  if (els.stateWord) els.stateWord.textContent = "Listening now";
   featureFrames = []; burstTimes = []; loudSince = 0; wasLoud = false;
   requestWakeLock();
   loadSoundModel();
@@ -292,6 +337,7 @@ async function startListening() {
     }
     const rms = Math.sqrt(sum / timeData.length);
     els.meter.style.width = `${Math.min(100, rms * 320)}%`;
+    paintWave(rms);
 
     // Spectral features from the FFT magnitude spectrum.
     const binHz = audioCtx.sampleRate / analyser.fftSize;
@@ -370,6 +416,9 @@ async function startListening() {
 
 function stopListening() {
   listening = false;
+  document.body.classList.remove("listening");
+  if (els.stateWord) els.stateWord.textContent = "Not listening";
+  restWave();
   releaseWakeLock();
   els.wakeNote.textContent = "";
   els.hearing.textContent = "";
@@ -391,3 +440,12 @@ els.stop.addEventListener("click", stopListening);
 
 applySettingsToForm();
 renderHistory();
+
+// Deep links for demos and judges: #try, #history, #help, #settings,
+// or #demo-alarm / #demo-doorbell / #demo-baby / #demo-name.
+const hash = location.hash.replace("#", "");
+if (["listen", "try", "history", "help", "settings"].includes(hash)) showView(hash);
+if (hash.startsWith("demo-")) {
+  const type = hash.slice(5);
+  if (ALERT_TYPES[type]) trigger(type, "simulation");
+}
