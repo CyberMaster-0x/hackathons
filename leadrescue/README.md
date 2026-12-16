@@ -3,7 +3,9 @@
 **Answer your hottest buyers first.** LeadRescue is a mobile first web app for
 Nigerian small businesses losing buyers in crowded WhatsApp and Instagram DMs.
 
-Paste messy buyer enquiries. LeadRescue pulls out the buyer name, product,
+Export a WhatsApp chat once and upload the text file, or paste enquiries.
+LeadRescue groups each buyer messages together, skips the seller own replies,
+and pulls out the buyer name, product,
 budget, location, phone number and urgency, ranks who is ready to pay, and
 writes a human reply plus a follow up you can copy in one tap.
 
@@ -28,7 +30,7 @@ python3 -m http.server 8000
 node --test tests/logic.test.js
 ```
 
-11 tests cover extraction of names, Nigerian phone numbers, budgets in k,
+13 tests cover WhatsApp chat export import, seller and greeting skipping, and extraction of names, Nigerian phone numbers, budgets in k,
 million and plain naira, districts like Ikeja and Wuse, urgency, ranking,
 reply and follow up wording, and the dashboard summary.
 
@@ -53,7 +55,7 @@ reply and follow up wording, and the dashboard summary.
 
 - Rules can miss unusual wording. The original message stays one tap away on
   every lead so the owner can check.
-- It does not connect to WhatsApp or Instagram yet. Pasting is the input.
+- It does not connect to WhatsApp or Instagram yet. Input is a WhatsApp chat export upload or pasted enquiries.
 - Next step: a connected assistant that captures enquiries inside WhatsApp,
   qualifies them, and sends the owner a clean lead summary, with human
   approval before anything is promised.

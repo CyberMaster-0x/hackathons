@@ -1,6 +1,7 @@
 import {
   parseEnquiry, splitEnquiries, rankLeads, buildReply, buildFollowUp,
   summarise, formatNaira, DEMO_ENQUIRIES,
+  looksLikeWhatsAppExport, parseWhatsAppExport, DEMO_WHATSAPP_EXPORT,
 } from "./logic.js";
 
 const $ = sel => document.querySelector(sel);
@@ -142,7 +143,25 @@ function render() {
   }
 }
 
+function rescueImported(buyers, sourceLabel) {
+  if (!buyers.length) {
+    feedback("No buyers found in that chat. Check your name in the chat is filled in correctly, so your own replies are skipped and buyers remain.");
+    return;
+  }
+  const fresh = buyers.map(b => parseEnquiry(b.text));
+  leads = [...fresh, ...leads];
+  save(); render();
+  const hot = fresh.filter(l => l.band === "hot").length;
+  const msgs = buyers.reduce((s, b) => s + b.messageCount, 0);
+  feedback(`${sourceLabel}: read ${msgs} buyer messages from ${buyers.length} buyers. ${hot} hot, answer ${hot === 1 ? "that one" : "those"} first.`);
+  document.querySelector("#leads").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function rescue(text) {
+  if (looksLikeWhatsAppExport(text)) {
+    rescueImported(parseWhatsAppExport(text, $("#seller").value || $("#business").value), "Chat import");
+    return;
+  }
   const parts = splitEnquiries(text);
   if (!parts.length) {
     feedback("Paste at least one buyer message first, or try the demo enquiries.");
@@ -159,6 +178,18 @@ function rescue(text) {
 $("#rescue-btn").addEventListener("click", () => {
   rescue($("#paste").value);
   $("#paste").value = "";
+});
+$("#import-btn").addEventListener("click", async () => {
+  const file = $("#wa-file").files && $("#wa-file").files[0];
+  if (!file) { feedback("Choose the WhatsApp export text file first, or tap Try demo chat import."); return; }
+  const text = await file.text();
+  if (!looksLikeWhatsAppExport(text)) { feedback("That file does not look like a WhatsApp chat export. Export the chat Without media and upload the .txt file inside."); return; }
+  rescueImported(parseWhatsAppExport(text, $("#seller").value || $("#business").value), "Chat import");
+});
+$("#demo-import-btn").addEventListener("click", () => {
+  if (!$("#business").value.trim()) $("#business").value = "FusionGalaxyNG";
+  if (!$("#seller").value.trim()) $("#seller").value = "FusionGalaxyNG";
+  rescueImported(parseWhatsAppExport(DEMO_WHATSAPP_EXPORT, $("#seller").value), "Demo chat import");
 });
 $("#demo-btn").addEventListener("click", () => {
   if (!$("#business").value.trim()) $("#business").value = "FusionGalaxyNG";

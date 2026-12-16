@@ -235,3 +235,67 @@ export const DEMO_ENQUIRIES = [
   "Hello, just checking the price of your lace fabric. Maybe later next month. No rush.",
   "Please I need CCTV camera for my shop in Abuja, Wuse area. Budget is ₦350,000. How much is delivery and installation? I need it this week. My name is Ibrahim, 0906 555 0110.",
 ];
+
+// WhatsApp chat export import.
+// Seller exports a chat once (WhatsApp: chat > Export chat > Without media),
+// uploads the .txt file, and every buyer becomes one ranked lead.
+// No copying message by message. Parsing stays on the device.
+
+const WA_LINE = /^(?:\[(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}),?\s+([^\]]+)\]\s*|(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:[AaPp][Mm])?)\s*-\s*)([^:]{1,60}):\s?([\s\S]*)$/;
+const WA_SYSTEM = /^(messages and calls are end-to-end encrypted|you created group|.* (joined|left|added|removed|changed the subject|changed this group's icon)|security code changed)/i;
+const WA_SKIP_BODY = /^(\u200e?<?(media|image|video|audio|document|sticker|gif) omitted>?|this message was deleted|you deleted this message|\u200e?location:.*)$/i;
+const BUYING_SIGNAL = /\b(price|how much|cost|available|in stock|buy|order|deliver|delivery|pay|payment|budget|inspect|last price|discount|need|want|interested|send|account number)\b|₦|\bnaira\b/i;
+
+export function looksLikeWhatsAppExport(text) {
+  const lines = String(text || "").split(/\r?\n/).filter(l => l.trim());
+  if (lines.length < 2) return false;
+  return lines.filter(l => WA_LINE.test(l.trim())).length >= 2;
+}
+
+export function parseWhatsAppExport(text, sellerName = "") {
+  const seller = String(sellerName || "").trim().toLowerCase();
+  const bySender = new Map();
+  let current = null;
+  for (const rawLine of String(text || "").split(/\r?\n/)) {
+    const line = rawLine.replace(/^\u200e/, "");
+    const m = line.match(WA_LINE);
+    if (m) {
+      const sender = m[5].trim();
+      const body = (m[6] || "").trim();
+      current = null;
+      if (WA_SYSTEM.test(sender) || WA_SYSTEM.test(body)) continue;
+      if (seller && sender.toLowerCase() === seller) continue;
+      if (WA_SKIP_BODY.test(body)) continue;
+      if (!bySender.has(sender)) bySender.set(sender, []);
+      bySender.get(sender).push(body);
+      current = sender;
+    } else if (current && line.trim() && !WA_SKIP_BODY.test(line.trim())) {
+      const msgs = bySender.get(current);
+      msgs[msgs.length - 1] += "\n" + line.trim();
+    }
+  }
+  const buyers = [];
+  for (const [sender, messages] of bySender) {
+    const joined = messages.join(". ");
+    // Skip pure greetings with no buying signal, they are not leads yet.
+    if (!BUYING_SIGNAL.test(joined) && !extractProduct(joined)) continue;
+    const isPhone = /^[+\d][\d\s()-]{6,}$/.test(sender);
+    const intro = isPhone ? `My number is ${sender}. ` : `My name is ${sender}. `;
+    buyers.push({ sender, messageCount: messages.length, text: intro + joined });
+  }
+  return buyers;
+}
+
+export const DEMO_WHATSAPP_EXPORT = [
+  "16/12/2026, 08:02 - Messages and calls are end-to-end encrypted. No one outside of this chat can read them.",
+  "16/12/2026, 08:05 - Chinedu: Good afternoon, I saw the 2013 Toyota Sienna on your page",
+  "16/12/2026, 08:05 - Chinedu: Is it still available? My budget is ₦9.5m and I am in Kano",
+  "16/12/2026, 08:06 - FusionGalaxyNG: Yes sir, it is available. When do you want to inspect?",
+  "16/12/2026, 08:07 - Chinedu: Tomorrow please. My number is 0803 555 0142",
+  "16/12/2026, 09:14 - Aisha: Hello, how much is your GPS tracker with installation?",
+  "16/12/2026, 09:15 - Aisha: I need it urgent, I am in Ikeja, Lagos. Ready to pay today. 0705 555 0198",
+  "16/12/2026, 10:40 - Funmi: Hi, interested in the ankara dress. How much last?",
+  "16/12/2026, 10:41 - Funmi: I am in Ibadan, budget 25k, need it this weekend",
+  "16/12/2026, 11:02 - Tunde: Good day, do you have iPhone 14 Pro? Price please, I can pay now. I am in Bodija, 0812 555 0177",
+  "16/12/2026, 11:30 - Blessing: Hello good morning",
+].join("\n");

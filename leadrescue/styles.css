@@ -186,7 +186,7 @@ summary { cursor: pointer; font-weight: 650; color: var(--accent-dark); min-heig
 
 /* How */
 .how { padding-top: 64px; }
-.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 24px; }
+.how-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 24px; }
 .how article { border-top: 3px solid var(--deep); padding-top: 16px; }
 .how h3 { margin: 0 0 8px; font-size: 1.15rem; }
 .how p { color: #243832; margin: 0; }
@@ -221,3 +221,7 @@ footer p { margin: 0; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+.or-line { display:flex; align-items:center; gap:12px; color:var(--muted); font-weight:650; margin:26px 0 4px; }
+.or-line::before,.or-line::after{content:"";flex:1;border-top:1.5px solid var(--line);}
+input[type="file"]{padding:11px 14px;background:#eef6f1;}

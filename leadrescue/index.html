@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeadRescue AI. Answer your hottest buyers first</title>
-<meta name="description" content="Paste messy WhatsApp and Instagram enquiries. LeadRescue pulls out the buyer, product, budget, location and urgency, ranks who to answer first, and writes the reply. Runs on your device.">
+<meta name="description" content="Upload a WhatsApp chat export or paste enquiries. LeadRescue pulls out the buyer, product, budget, location and urgency, ranks who to answer first, and writes the reply. Runs on your device.">
 <meta name="theme-color" content="#0c2b26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2b26'/%3E%3Cpath d='M18 14v30h24' stroke='%23f2c94c' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%23e4572e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -26,7 +26,7 @@
   <section class="hero">
     <div class="hero-copy">
       <h1>Your buyers are already in your DMs. Answer the <em>hot ones</em> first.</h1>
-      <p>Paste the messy WhatsApp and Instagram enquiries you have been meaning to reply to. LeadRescue pulls out the buyer, product, budget, location and urgency, ranks who is ready to pay, and writes a reply you can copy in one tap.</p>
+      <p>Export your WhatsApp chat once and upload the file. LeadRescue reads every buyer in it, pulls out product, budget, location and urgency, ranks who is ready to pay, and writes a reply you can copy in one tap. No copying message by message.</p>
       <p class="hero-note">No account. No upload. The sorting runs on your device with clear rules you can inspect on every lead.</p>
     </div>
     <div class="ledger" aria-label="Lead summary">
@@ -39,8 +39,18 @@
 
   <div class="workspace">
     <section class="panel rescue" id="rescue" aria-labelledby="rescue-title">
-      <h2 id="rescue-title">Paste your enquiries</h2>
-      <p class="panel-sub">One message, or many at once. Separate each buyer with a blank line.</p>
+      <h2 id="rescue-title">Bring in your buyers</h2>
+      <p class="panel-sub">Fastest way: in WhatsApp open the chat, tap Export chat, choose Without media, then upload the text file here. Every buyer becomes one ranked lead.</p>
+
+      <label for="wa-file">WhatsApp chat export <span>(.txt file)</span></label>
+      <input id="wa-file" type="file" accept=".txt,text/plain">
+      <label for="seller">Your name in that chat <span>(so your own replies are skipped)</span></label>
+      <input id="seller" type="text" placeholder="e.g. FusionGalaxyNG" autocomplete="name">
+      <div class="actions">
+        <button class="primary" id="import-btn" type="button">Import chat and rank buyers</button>
+        <button class="ghost" id="demo-import-btn" type="button">Try demo chat import</button>
+      </div>
+      <p class="or-line">Or paste messages yourself</p>
 
       <label for="business">Your business name <span>(used in replies)</span></label>
       <input id="business" type="text" placeholder="e.g. FusionGalaxyNG" autocomplete="organization">
@@ -69,7 +79,7 @@
       <div id="lead-list"></div>
       <div class="empty" id="empty">
         <p class="empty-title">No leads yet.</p>
-        <p>Paste a few buyer messages, or tap <strong>Try demo enquiries</strong> to see a car buyer, a tracker buyer and a fashion buyer sorted by who to answer first.</p>
+        <p>Upload a WhatsApp chat export, or tap <strong>Try demo chat import</strong> to see a car buyer, a tracker buyer and a fashion buyer sorted by who to answer first, with the seller replies skipped automatically.</p>
       </div>
     </section>
   </div>
@@ -77,6 +87,10 @@
   <section class="how" id="how" aria-labelledby="how-title">
     <h2 id="how-title">How the ranking works</h2>
     <div class="how-grid">
+      <article>
+        <h3>One export, every buyer</h3>
+        <p>WhatsApp already holds the whole conversation. Export it once and LeadRescue groups each buyer messages together, skips your own replies, and ignores pure greetings with no buying signal.</p>
+      </article>
       <article>
         <h3>It reads what buyers actually write</h3>
         <p>Names, Nigerian phone numbers, budgets like ₦9.5m or 25k, cities from Kano to Lekki, products from Sienna to ankara, and urgency words like today, tomorrow and urgent.</p>

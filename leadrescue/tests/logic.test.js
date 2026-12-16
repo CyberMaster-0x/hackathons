@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   parseEnquiry, splitEnquiries, rankLeads, buildReply, buildFollowUp,
   summarise, extractBudget, extractPhone, DEMO_ENQUIRIES,
+  looksLikeWhatsAppExport, parseWhatsAppExport, DEMO_WHATSAPP_EXPORT,
 } from "../logic.js";
 
 test("car enquiry extracts buyer, product, budget, city, phone", () => {
@@ -85,4 +86,24 @@ test("score always carries transparent reasons and stays in range", () => {
     assert.ok(lead.score >= 0 && lead.score <= 100);
     assert.ok(lead.reasons.every(r => r.label && typeof r.points === "number"));
   }
+});
+
+test("whatsapp export groups buyers, skips seller and greetings", () => {
+  assert.equal(looksLikeWhatsAppExport(DEMO_WHATSAPP_EXPORT), true);
+  const buyers = parseWhatsAppExport(DEMO_WHATSAPP_EXPORT, "FusionGalaxyNG");
+  assert.deepEqual(buyers.map(b => b.sender), ["Chinedu", "Aisha", "Funmi", "Tunde"]);
+  const chinedu = parseEnquiry(buyers[0].text);
+  assert.equal(chinedu.name, "Chinedu");
+  assert.equal(chinedu.budget, 9500000);
+  assert.equal(chinedu.phone, "0803 555 0142");
+  assert.equal(chinedu.band, "hot");
+});
+
+test("whatsapp iOS bracket format and phone sender", () => {
+  const text = "[16/12/2026, 09:14:22] +234 705 555 0198: How much is the GPS tracker?\n[16/12/2026, 09:15:01] +234 705 555 0198: I need it urgent in Ikeja, ready to pay";
+  const buyers = parseWhatsAppExport(text, "FusionGalaxyNG");
+  assert.equal(buyers.length, 1);
+  const lead = parseEnquiry(buyers[0].text);
+  assert.equal(lead.phone, "0705 555 0198");
+  assert.equal(lead.product, "GPS tracker");
 });

@@ -33,7 +33,9 @@ feel every one.
 ## Solution
 
 LeadRescue AI turns a pile of messy enquiries into a ranked call list.
-The seller pastes buyer messages, one or many at once. The app extracts the
+The seller exports a WhatsApp chat once and uploads the text file, so there is
+no copying message by message. LeadRescue groups each buyer messages together,
+skips the seller own replies and pure greetings, and extracts the
 buyer name, product, budget, location, phone number and urgency, scores each
 lead with reasons shown in the open, and writes a ready reply and a follow up
 for one tap copying. A dashboard shows leads rescued, hot leads, contacted
@@ -41,6 +43,7 @@ leads and the total budget on the table.
 
 ## Key features
 
+- WhatsApp chat import: export the chat once, upload the text file, and every buyer becomes one ranked lead. Seller replies and pure greetings are skipped. No copying message by message.
 - Paste many WhatsApp or Instagram enquiries at once, separated by blank lines.
 - Nigerian aware extraction: budgets like ₦9.5m and 25k, phone numbers in
   local and +234 formats, cities and districts from Kano to Ikeja and Wuse,
@@ -58,7 +61,7 @@ leads and the total budget on the table.
 ## How it is built
 
 HTML, CSS and vanilla JavaScript, no backend and no dependencies, hosted on
-GitHub Pages. Extraction and scoring live in a tested logic module with 11
+GitHub Pages. Extraction and scoring live in a tested logic module with 13
 passing tests. Mobile first design with large tap targets, visible focus,
 reduced motion support and strong contrast.
 
