@@ -30,7 +30,7 @@ python3 -m http.server 8000
 node --test tests/logic.test.js
 ```
 
-13 tests cover WhatsApp chat export import, seller and greeting skipping, and extraction of names, Nigerian phone numbers, budgets in k,
+16 tests cover WhatsApp chat export import, seller and greeting skipping, and extraction of names, Nigerian phone numbers, budgets in k,
 million and plain naira, districts like Ikeja and Wuse, urgency, ranking,
 reply and follow up wording, and the dashboard summary.
 
@@ -44,6 +44,9 @@ reply and follow up wording, and the dashboard summary.
   Just browsing takes points away. Every lead shows the exact reasons and
   points behind its rank.
 - Bands: hot 65 and above, warm 40 to 64, cold under 40.
+- Reply next on WhatsApp button: opens WhatsApp to the hottest uncontacted
+  buyer with the reply prefilled (wa.me link), marks them contacted, and the
+  next buyer moves up. No phone number means the reply is copied instead.
 - Replies and follow ups are drafts. The owner copies, edits and sends.
   Negotiation, inspection and payment stay with the owner.
 - Leads and business name save in localStorage on the device only.

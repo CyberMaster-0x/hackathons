@@ -178,6 +178,28 @@ export function rankLeads(leads) {
   return [...leads].sort((a, b) => b.score - a.score || b.budget - a.budget || a.createdAt - b.createdAt);
 }
 
+// Hottest buyer not yet contacted, so the seller always answers in order.
+export function nextLead(leads) {
+  return rankLeads(leads).find(l => l.status === "new") || null;
+}
+
+// Nigerian number in international digits for wa.me, or "" if unusable.
+export function normalizePhoneIntl(phone) {
+  const d = String(phone || "").replace(/\D/g, "");
+  if (/^234[789][01]\d{8}$/.test(d)) return d;
+  if (/^0[789][01]\d{8}$/.test(d)) return "234" + d.slice(1);
+  if (/^[789][01]\d{8}$/.test(d)) return "234" + d;
+  return "";
+}
+
+// WhatsApp deep link with the ready reply prefilled, or null with no phone
+// (caller falls back to copying the reply).
+export function whatsappReplyLink(lead, business) {
+  const intl = normalizePhoneIntl(lead && lead.phone);
+  if (!intl) return null;
+  return `https://wa.me/${intl}?text=${encodeURIComponent(buildReply(lead, business))}`;
+}
+
 export function buildReply(lead, business) {
   const biz = (business && business.name || "").trim();
   const first = lead.name ? lead.name.split(" ")[0] : "";

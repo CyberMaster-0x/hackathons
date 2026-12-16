@@ -1,6 +1,6 @@
 import {
   parseEnquiry, splitEnquiries, rankLeads, buildReply, buildFollowUp,
-  summarise, formatNaira, DEMO_ENQUIRIES,
+  summarise, formatNaira, DEMO_ENQUIRIES, nextLead, whatsappReplyLink,
   looksLikeWhatsAppExport, parseWhatsAppExport, DEMO_WHATSAPP_EXPORT,
 } from "./logic.js";
 
@@ -61,6 +61,20 @@ function render() {
   $("#stat-hot").textContent = stats.hot;
   $("#stat-contacted").textContent = stats.contacted;
   $("#stat-potential").textContent = formatNaira(stats.potential) || "₦0";
+
+  const next = nextLead(leads);
+  const replyNextBtn = $("#reply-next");
+  replyNextBtn.hidden = !leads.length;
+  if (next) {
+    const who = next.name || "Unknown buyer";
+    replyNextBtn.disabled = false;
+    replyNextBtn.textContent = next.phone
+      ? `Reply next on WhatsApp: ${who} (${next.score} ${next.band})`
+      : `Reply next: copy reply for ${who} (${next.score} ${next.band}, no phone)`;
+  } else if (leads.length) {
+    replyNextBtn.disabled = true;
+    replyNextBtn.textContent = "All buyers contacted. Well done.";
+  }
 
   const list = $("#lead-list");
   list.textContent = "";
@@ -213,4 +227,23 @@ if (new URLSearchParams(location.search).has("demo") && !leads.length) {
   leads = DEMO_ENQUIRIES.map(part => parseEnquiry(part));
   save();
 }
+
+$("#reply-next").addEventListener("click", async e => {
+  const lead = nextLead(leads);
+  if (!lead) return;
+  const link = whatsappReplyLink(lead, business());
+  const who = lead.name || "Unknown buyer";
+  if (link) {
+    window.open(link, "_blank", "noopener");
+  } else {
+    await copyText(buildReply(lead, business()), e.currentTarget);
+  }
+  lead.status = "contacted";
+  save(); render();
+  const upcoming = nextLead(leads);
+  feedback(link
+    ? `WhatsApp opened for ${who} with the reply ready to send. Marked contacted.${upcoming ? ` Next up: ${upcoming.name || "Unknown buyer"}.` : " That was the last one."}`
+    : `${who} left no phone number, so the reply was copied instead. Marked contacted.${upcoming ? ` Next up: ${upcoming.name || "Unknown buyer"}.` : " That was the last one."}`);
+});
+
 render();

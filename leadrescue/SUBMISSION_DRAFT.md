@@ -53,6 +53,7 @@ leads and the total budget on the table.
   lists its exact reasons.
 - Hot, warm and cold bands with filters, so the seller answers in the right
   order.
+- Reply next on WhatsApp: one tap opens WhatsApp to the hottest uncontacted buyer with the reply prefilled, marks them contacted, and the next buyer moves up. Buyers with no phone number get the reply copied instead.
 - Human sounding reply and follow up drafts using the buyer name, product,
   budget and location. The owner edits and sends. Nothing is auto sent.
 - Mark contacted, mark done, delete. Leads save on the device only.
@@ -61,7 +62,7 @@ leads and the total budget on the table.
 ## How it is built
 
 HTML, CSS and vanilla JavaScript, no backend and no dependencies, hosted on
-GitHub Pages. Extraction and scoring live in a tested logic module with 13
+GitHub Pages. Extraction and scoring live in a tested logic module with 16
 passing tests. Mobile first design with large tap targets, visible focus,
 reduced motion support and strong contrast.
 

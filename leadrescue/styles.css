@@ -225,3 +225,13 @@ footer p { margin: 0; }
 .or-line { display:flex; align-items:center; gap:12px; color:var(--muted); font-weight:650; margin:26px 0 4px; }
 .or-line::before,.or-line::after{content:"";flex:1;border-top:1.5px solid var(--line);}
 input[type="file"]{padding:11px 14px;background:#eef6f1;}
+
+.reply-next {
+  display: block; width: 100%; min-height: 52px; margin: 0 0 16px;
+  padding: 14px 18px; border: 0; border-radius: var(--radius-small);
+  background: var(--accent); color: #fff; font: inherit; font-weight: 700;
+  font-size: 1.02rem; cursor: pointer; text-align: center;
+}
+.reply-next:hover { background: var(--accent-dark); }
+.reply-next[hidden] { display: none; }
+.reply-next:disabled { background: var(--line); color: var(--muted); cursor: default; }

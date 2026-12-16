@@ -4,6 +4,7 @@ import {
   parseEnquiry, splitEnquiries, rankLeads, buildReply, buildFollowUp,
   summarise, extractBudget, extractPhone, DEMO_ENQUIRIES,
   looksLikeWhatsAppExport, parseWhatsAppExport, DEMO_WHATSAPP_EXPORT,
+  nextLead, normalizePhoneIntl, whatsappReplyLink,
 } from "../logic.js";
 
 test("car enquiry extracts buyer, product, budget, city, phone", () => {
@@ -106,4 +107,34 @@ test("whatsapp iOS bracket format and phone sender", () => {
   const lead = parseEnquiry(buyers[0].text);
   assert.equal(lead.phone, "0705 555 0198");
   assert.equal(lead.product, "GPS tracker");
+});
+
+test("reply next picks hottest uncontacted, then next moves up", () => {
+  const leads = DEMO_ENQUIRIES.map((text, i) => ({ ...parseEnquiry(text, String(i)), status: "new", createdAt: i }));
+  const first = nextLead(leads);
+  assert.equal(first.score, Math.max(...leads.map(l => l.score)));
+  first.status = "contacted";
+  const second = nextLead(leads);
+  assert.notEqual(second.id, first.id);
+  assert.ok(second.score <= first.score);
+  leads.forEach(l => { l.status = "contacted"; });
+  assert.equal(nextLead(leads), null);
+});
+
+test("nigerian phone normalises for wa.me, junk returns empty", () => {
+  assert.equal(normalizePhoneIntl("0803 555 0142"), "2348035550142");
+  assert.equal(normalizePhoneIntl("+234 705 555 0198"), "2347055550198");
+  assert.equal(normalizePhoneIntl("2347055550198"), "2347055550198");
+  assert.equal(normalizePhoneIntl(""), "");
+  assert.equal(normalizePhoneIntl("12345"), "");
+});
+
+test("whatsapp reply link prefills reply, null without phone", () => {
+  const lead = parseEnquiry(DEMO_ENQUIRIES[0], "a");
+  const link = whatsappReplyLink(lead, { name: "FusionGalaxyNG" });
+  assert.ok(link.startsWith("https://wa.me/2348035550142?text="));
+  assert.match(decodeURIComponent(link.split("text=")[1]), /Hello Chinedu/);
+  const noPhone = parseEnquiry(DEMO_ENQUIRIES[4], "b");
+  assert.equal(noPhone.phone, "");
+  assert.equal(whatsappReplyLink(noPhone, { name: "FusionGalaxyNG" }), null);
 });
