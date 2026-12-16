@@ -37,6 +37,7 @@ export const DEFAULT_SETTINGS = {
   vibration: true,
   name: "",
   contact: "",
+  manualLocation: "",
 };
 
 export function clampSensitivity(value) {
@@ -300,15 +301,37 @@ export function addToHistory(history, alert, cap = 50) {
   return list.slice(0, cap);
 }
 
-export function buildEmergencyMessage({ name = "", location = null } = {}) {
+export function buildEmergencyMessage({ name = "", location = null, manualLocation = "" } = {}) {
   const who = name && name.trim() ? `I am ${name.trim()}. ` : "";
   let where = "I cannot share my location right now.";
   if (location && Number.isFinite(location.latitude) && Number.isFinite(location.longitude)) {
     const lat = location.latitude.toFixed(5);
     const lng = location.longitude.toFixed(5);
     where = `My location: https://maps.google.com/?q=${lat},${lng}`;
+  } else if (manualLocation && manualLocation.trim()) {
+    // Typed address or landmark, so the message works with GPS blocked.
+    where = `My location: ${manualLocation.trim()}`;
   }
   return `${who}I need help. I am deaf / hard of hearing and may not hear you. Please come to me or reply by text. ${where}`;
+}
+
+/**
+ * Plain-language reason for a geolocation failure, with the fix.
+ * Codes: 1 permission denied, 2 position unavailable, 3 timeout.
+ */
+export function locationErrorMessage(code) {
+  if (code === 1) {
+    return "Location permission is blocked for this site, so GPS could not be added. "
+      + "On iPhone: open Settings, Privacy and Security, Location Services, Safari Websites, "
+      + "and choose While Using the App. Or in Safari tap aA, Website Settings, Location, Allow. "
+      + "Then tap I need help again. You can also type your location below and send now.";
+  }
+  if (code === 3) {
+    return "GPS took too long to answer. Tap I need help again outdoors or near a window, "
+      + "or type your location below and send now.";
+  }
+  return "Your device could not work out its location right now. "
+    + "Type your location below and send now, or tap I need help again.";
 }
 
 export function smsLink(contact, message) {

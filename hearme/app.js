@@ -3,7 +3,7 @@ import {
   thresholdForSensitivity, effectiveThreshold, updateNoiseFloor,
   classifyWindow, mapYamnetCategories,
   combineSuggestions, createAlert, addToHistory,
-  buildEmergencyMessage, smsLink, formatClock,
+  buildEmergencyMessage, locationErrorMessage, smsLink, formatClock,
 } from "./logic.js";
 
 const $ = (id) => document.getElementById(id);
@@ -17,7 +17,7 @@ const els = {
   name: $("name-input"), contact: $("contact-input"),
   helpBtn: $("help-btn"), helpOut: $("help-out"), helpText: $("help-text"),
   helpSms: $("help-sms"), helpShare: $("help-share"), helpCopy: $("help-copy"),
-  helpNote: $("help-note"), wakeNote: $("wake-note"),
+  helpNote: $("help-note"), manualLocation: $("manual-location"), wakeNote: $("wake-note"),
   hearing: $("hearing"), sensReadout: $("sens-readout"), sensNote: $("sens-note"),
   modelNote: $("model-note"), stateWord: $("state-word"), wave: $("wave"),
 };
@@ -89,6 +89,7 @@ function applySettingsToForm() {
   els.vibrationToggle.checked = !!settings.vibration;
   els.name.value = settings.name || "";
   els.contact.value = settings.contact || "";
+  if (els.manualLocation) els.manualLocation.value = settings.manualLocation || "";
 }
 
 function renderHistory() {
@@ -172,21 +173,42 @@ els.vibrationToggle.addEventListener("change", () => { settings.vibration = els.
 els.name.addEventListener("input", () => { settings.name = els.name.value; saveSettings(); });
 els.contact.addEventListener("input", () => { settings.contact = els.contact.value; saveSettings(); });
 
-// Emergency help
+// Emergency help. Location is requested only when the button is tapped,
+// never on page load. If GPS is blocked, the typed location is used so
+// the message can still be sent straight away.
+let gpsLocation = null;
+function refreshHelpMessage(note) {
+  const message = buildEmergencyMessage({
+    name: settings.name, location: gpsLocation,
+    manualLocation: settings.manualLocation || "",
+  });
+  els.helpText.value = message;
+  els.helpSms.href = smsLink(settings.contact, message);
+  if (note) els.helpNote.textContent = note;
+}
+els.manualLocation?.addEventListener("input", () => {
+  settings.manualLocation = els.manualLocation.value;
+  saveSettings();
+  if (!els.helpOut.hidden) refreshHelpMessage();
+});
 els.helpBtn.addEventListener("click", () => {
   els.helpOut.hidden = false;
-  els.helpNote.textContent = "Getting your location…";
-  const finish = (location, note) => {
-    const message = buildEmergencyMessage({ name: settings.name, location });
-    els.helpText.value = message;
-    els.helpSms.href = smsLink(settings.contact, message);
-    els.helpNote.textContent = note;
-  };
-  if (!navigator.geolocation) { finish(null, "Location is not available on this device."); return; }
+  // Show a sendable message immediately, before GPS answers.
+  refreshHelpMessage("Getting your location… You can send this message now, or wait for GPS.");
+  if (!navigator.geolocation) {
+    refreshHelpMessage("This browser has no location support. Type your location below and send.");
+    return;
+  }
   navigator.geolocation.getCurrentPosition(
-    (pos) => finish({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }, "Location added. Choose how to send it."),
-    () => finish(null, "Location permission was not given, so the message has no location."),
-    { timeout: 8000 }
+    (pos) => {
+      gpsLocation = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+      refreshHelpMessage("GPS location added. Choose how to send it.");
+    },
+    (err) => {
+      gpsLocation = null;
+      refreshHelpMessage(locationErrorMessage(err && err.code));
+    },
+    { timeout: 10000, maximumAge: 60000 }
   );
 });
 els.helpCopy.addEventListener("click", async () => {

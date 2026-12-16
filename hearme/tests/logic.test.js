@@ -4,7 +4,7 @@ import {
   clampSensitivity, thresholdForSensitivity, effectiveThreshold, updateNoiseFloor,
   classifySound, classifyWindow, DEFAULT_SETTINGS,
   mapYamnetCategories, combineSuggestions, createAlert,
-  addToHistory, buildEmergencyMessage, smsLink, VIBRATION_PATTERNS, ALERT_TYPES,
+  addToHistory, buildEmergencyMessage, locationErrorMessage, smsLink, VIBRATION_PATTERNS, ALERT_TYPES,
 } from "../logic.js";
 
 test("sensitivity clamps to 1..10", () => {
@@ -220,4 +220,22 @@ test("alert headline is type first, confidence in detail", () => {
   assert.equal(a.label, "Possible doorbell");
   assert.match(a.detail, /confidence \(62%\)/);
   assert.match(a.detail, /Model heard: Doorbell/);
+});
+
+test("help message works with typed location when GPS is blocked", () => {
+  const msg = buildEmergencyMessage({ name: "Joseph", manualLocation: "Bodija Market, Ibadan" });
+  assert.match(msg, /My location: Bodija Market, Ibadan/);
+  // GPS still wins when it is available.
+  const gps = buildEmergencyMessage({
+    location: { latitude: 7.4, longitude: 3.9 }, manualLocation: "Bodija",
+  });
+  assert.match(gps, /maps\.google\.com/);
+});
+
+test("location errors explain the reason and the Safari fix", () => {
+  assert.match(locationErrorMessage(1), /blocked/);
+  assert.match(locationErrorMessage(1), /Location Services, Safari Websites/);
+  assert.match(locationErrorMessage(1), /type your location below/);
+  assert.match(locationErrorMessage(3), /too long/);
+  assert.match(locationErrorMessage(2), /type your location below/i);
 });

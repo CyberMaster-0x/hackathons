@@ -142,6 +142,12 @@
       <h2 id="help-h" class="view-title">Ask for help<br>without a call</h2>
       <p class="lede">One tap prepares a message with your location. It says you need help, explains you are deaf or hard of hearing, and asks people to reply by text.</p>
       <button id="help-btn" class="btn danger huge wide" type="button">I need help</button>
+      <p class="note">Location is asked for only when you tap the button. If Safari says location is not allowed, allow it in iPhone Settings, Privacy and Security, Location Services, Safari Websites, While Using the App. Or type your location below, the message works without GPS.</p>
+      <div class="setting-block">
+        <label for="manual-location">Your location, typed by you</label>
+        <input id="manual-location" type="text" autocomplete="street-address" placeholder="e.g. Bodija Market, Ibadan, near the main gate">
+        <p class="note">Saved on this device. Used in the help message when GPS is blocked or slow.</p>
+      </div>
       <div id="help-out" hidden>
         <label for="help-text">Your help message</label>
         <textarea id="help-text" rows="4" readonly></textarea>
