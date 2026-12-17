@@ -129,3 +129,85 @@ test('explanations mention the key numbers', () => {
   assert.match(L.explainCircuit(L.circuit(12, 10, 20, 'parallel', true)), /full 12 V/);
   assert.match(L.explainCircuit(L.circuit(12, 10, 20, 'series', true)), /30 ohms/);
 });
+
+test('wave: v = f lambda and T = 1/f', () => {
+  const w = L.wave(2, 3, 10);
+  assert.ok(near(w.wavelength, 5));
+  assert.ok(near(w.period, 0.5));
+  assert.ok(near(w.frequency * w.wavelength, w.speed));
+  assert.ok(near(w.intensity, 9));
+});
+
+test('wave: doubling frequency halves wavelength at same speed', () => {
+  assert.ok(near(L.wave(4, 3, 10).wavelength, L.wave(2, 3, 10).wavelength / 2));
+  // amplitude changes energy, not wavelength or period
+  const a = L.wave(2, 1, 10), b = L.wave(2, 5, 10);
+  assert.ok(near(a.wavelength, b.wavelength) && near(a.period, b.period));
+  assert.ok(b.intensity > a.intensity * 20);
+});
+
+test('wavePoint oscillates within amplitude and travels', () => {
+  const w = L.wave(2, 3, 10);
+  for (let t = 0; t < 2; t += 0.1) {
+    assert.ok(Math.abs(L.wavePoint(w, 1.3, t)) <= 3.0001);
+  }
+  // one period later the same point repeats
+  assert.ok(near(L.wavePoint(w, 1.3, 0.2), L.wavePoint(w, 1.3, 0.2 + w.period), 1e-9));
+  // crest moves: value at x,t equals value at x+lambda, t
+  assert.ok(near(L.wavePoint(w, 0.7, 0.1), L.wavePoint(w, 0.7 + w.wavelength, 0.1), 1e-9));
+});
+
+test('lens: real inverted image beyond focal point', () => {
+  const l = L.lens(15, 45, 6);
+  assert.ok(near(l.imageDistance, 22.5, 0.01));
+  assert.ok(near(l.magnification, -0.5, 0.01));
+  assert.ok(l.real && l.inverted && !l.virtual);
+  assert.ok(near(l.imageHeight, -3, 0.01));
+  assert.ok(near(l.powerDioptres, 100 / 15, 0.01));
+  // lens equation holds
+  assert.ok(near(1 / l.focalLength, 1 / l.objectDistance + 1 / l.imageDistance, 1e-9));
+});
+
+test('lens: object at 2F gives same size image at 2F', () => {
+  const l = L.lens(15, 30, 6);
+  assert.ok(near(l.imageDistance, 30));
+  assert.ok(near(l.magnification, -1));
+});
+
+test('lens: inside focal length is a virtual magnifier', () => {
+  const l = L.lens(15, 10, 5);
+  assert.ok(l.virtual && !l.real && !l.inverted);
+  assert.ok(l.imageDistance < 0);
+  assert.ok(l.magnification > 1);
+  assert.match(L.explainLens(l), /magnifying glass/);
+});
+
+test('lens: object at focus forms no screen image', () => {
+  const l = L.lens(15, 15, 5);
+  assert.ok(l.atFocus);
+  assert.strictEqual(l.imageDistance, Infinity);
+  assert.match(L.explainLens(l), /parallel/);
+});
+
+test('gas: one mole at 300 K in 24.6 L is about one atmosphere', () => {
+  const g = L.gas(1, 300, 24.6);
+  assert.ok(near(g.pressureAtm, 1, 0.01), g.pressureAtm);
+  assert.ok(near(g.pressureKPa, 101.3, 1));
+  assert.ok(near(g.temperatureC, 26.85, 0.01));
+  // PV = nRT in SI units
+  assert.ok(near(g.pressurePa * g.volumeM3, g.moles * L.GAS_R * g.temperatureK, 0.01));
+});
+
+test('gas: heating or squeezing raises pressure', () => {
+  const base = L.gas(1, 300, 25).pressureKPa;
+  assert.ok(near(L.gas(1, 600, 25).pressureKPa, base * 2, 0.01));
+  assert.ok(near(L.gas(1, 300, 12.5).pressureKPa, base * 2, 0.01));
+  assert.ok(near(L.gas(2, 300, 25).pressureKPa, base * 2, 0.01));
+  assert.ok(L.gas(1, 600, 25).avgKineticPerMole > L.gas(1, 300, 25).avgKineticPerMole);
+});
+
+test('new module explanations mention key numbers', () => {
+  assert.match(L.explainWave(L.wave(2, 3, 10)), /5 m/);
+  assert.match(L.explainLens(L.lens(15, 45, 6)), /22\.5 cm/);
+  assert.match(L.explainGas(L.gas(1, 300, 25)), /kPa/);
+});

@@ -107,11 +107,85 @@
       round(c.totalResistance, 1) + ' ohms, so the battery supplies ' + round(c.current, 2) + ' A in total.';
   }
 
+
+  // ---- Waves: v = f lambda, T = 1/f ----
+  function wave(frequency, amplitude, speed) {
+    frequency = clamp(+frequency || 1, 0.1, 20);
+    amplitude = clamp(+amplitude || 0, 0, 20);
+    speed = clamp(+speed || 1, 0.1, 100);
+    var wavelength = speed / frequency;
+    var period = 1 / frequency;
+    var angularFrequency = 2 * Math.PI * frequency;
+    var waveNumber = 2 * Math.PI / wavelength;
+    return { frequency: frequency, amplitude: amplitude, speed: speed,
+      wavelength: wavelength, period: period,
+      angularFrequency: angularFrequency, waveNumber: waveNumber,
+      // relative intensity scales with amplitude squared (arbitrary units)
+      intensity: amplitude * amplitude };
+  }
+  function wavePoint(w, x, t) {
+    return w.amplitude * Math.sin(w.waveNumber * x - w.angularFrequency * t);
+  }
+  function explainWave(w) {
+    return 'At ' + round(w.frequency, 2) + ' Hz the wave repeats every ' + round(w.period, 2) +
+      ' s. Travelling at ' + round(w.speed, 1) + ' m/s, each crest is ' + round(w.wavelength, 2) +
+      ' m from the next, because wavelength = speed / frequency. Bigger amplitude means more energy, but it does not change the speed.';
+  }
+
+  // ---- Optics: thin convex lens, 1/f = 1/do + 1/di, m = -di/do ----
+  function lens(focalLength, objectDistance, objectHeight) {
+    focalLength = clamp(+focalLength || 10, 1, 100);
+    objectDistance = clamp(+objectDistance || 30, 1, 300);
+    objectHeight = clamp(+objectHeight || 5, 0.1, 50);
+    var denom = objectDistance - focalLength;
+    var atFocus = Math.abs(denom) < 1e-9;
+    var imageDistance = atFocus ? Infinity : (focalLength * objectDistance) / denom;
+    var magnification = atFocus ? Infinity : -imageDistance / objectDistance;
+    var imageHeight = atFocus ? Infinity : magnification * objectHeight;
+    var real = !atFocus && imageDistance > 0;
+    return { focalLength: focalLength, objectDistance: objectDistance, objectHeight: objectHeight,
+      imageDistance: imageDistance, magnification: magnification, imageHeight: imageHeight,
+      real: real, virtual: !atFocus && imageDistance < 0, atFocus: atFocus,
+      inverted: !atFocus && magnification < 0,
+      powerDioptres: 100 / focalLength }; // f in cm -> dioptres
+  }
+  function explainLens(l) {
+    if (l.atFocus) return 'The object sits exactly at the focal point, so the rays leave the lens parallel and no image forms on a screen.';
+    if (l.virtual) return 'The object is inside the focal length, so the lens works like a magnifying glass: the image is virtual, upright and ' +
+      round(Math.abs(l.magnification), 2) + ' times taller, on the same side as the object.';
+    return 'The image forms ' + round(l.imageDistance, 1) + ' cm beyond the lens. It is real and inverted, ' +
+      round(Math.abs(l.magnification), 2) + ' times the object height, so a screen placed there catches it sharp.';
+  }
+
+  // ---- Thermodynamics: ideal gas PV = nRT ----
+  var GAS_R = 8.314; // J/(mol K)
+  function gas(moles, temperatureK, volumeLitres) {
+    moles = clamp(+moles || 0.1, 0.01, 10);
+    temperatureK = clamp(+temperatureK || 300, 1, 2000);
+    volumeLitres = clamp(+volumeLitres || 10, 0.1, 500);
+    var volumeM3 = volumeLitres / 1000;
+    var pressurePa = moles * GAS_R * temperatureK / volumeM3;
+    return { moles: moles, temperatureK: temperatureK, temperatureC: temperatureK - 273.15,
+      volumeLitres: volumeLitres, volumeM3: volumeM3,
+      pressurePa: pressurePa, pressureKPa: pressurePa / 1000,
+      pressureAtm: pressurePa / 101325,
+      // average kinetic energy per mole = 3/2 RT (joules)
+      avgKineticPerMole: 1.5 * GAS_R * temperatureK,
+      internalEnergy: 1.5 * moles * GAS_R * temperatureK }; // monatomic ideal gas
+  }
+  function explainGas(g) {
+    return 'With ' + round(g.moles, 2) + ' mol at ' + round(g.temperatureK) + ' K squeezed into ' +
+      round(g.volumeLitres, 1) + ' litres, PV = nRT gives a pressure of ' + round(g.pressureKPa, 1) +
+      ' kPa. Heat the gas and the particles move faster and hit the walls harder. Shrink the volume and the same hits land on less wall, so pressure rises either way.';
+  }
+
   var api = {
     GRAVITY: GRAVITY, clamp: clamp, round: round,
     projectile: projectile, projectilePoint: projectilePoint,
     bestAngle: bestAngle, challengeScore: challengeScore, newTarget: newTarget,
-    circuit: circuit, explainProjectile: explainProjectile, explainCircuit: explainCircuit
+    circuit: circuit, explainProjectile: explainProjectile, explainCircuit: explainCircuit,
+    wave: wave, wavePoint: wavePoint, explainWave: explainWave,
+    lens: lens, explainLens: explainLens, gas: gas, explainGas: explainGas, GAS_R: GAS_R
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.PhysicsLab = api;

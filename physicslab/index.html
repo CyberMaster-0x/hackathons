@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhysicsLab — see physics move</title>
-<meta name="description" content="PhysicsLab is a free interactive physics lab for students without a school laboratory. Launch projectiles, wire circuits, hit the target and learn the formulas by playing with them.">
+<meta name="description" content="PhysicsLab is a free interactive physics lab for students without a school laboratory. Launch projectiles, wire circuits, ride waves, bend light through a lens, squeeze a gas and learn the formulas by playing with them.">
 <meta name="theme-color" content="#fff6e9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23e4572e'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%23fff6e9'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='3.6' fill='none' stroke='%23fff6e9' stroke-width='1.6'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='3.6' fill='none' stroke='%23f2a900' stroke-width='1.6' transform='rotate(60 12 12)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -22,49 +22,86 @@
   <nav class="topnav" aria-label="Sections">
     <a href="#projectile">Projectile</a>
     <a href="#circuit">Circuit</a>
+    <a href="#waves">Waves</a>
+    <a href="#optics">Optics</a>
+    <a href="#thermo">Thermo</a>
     <a href="#formulas">Formulas</a>
   </nav>
-  <a class="top-cta" href="#lab">Start experimenting</a>
+  <a class="top-cta" href="#top">All topics</a>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="dot"></span> Free lab for students without a laboratory</p>
-      <h1>Do not just read physics.<br><span class="hl">Launch it. Wire it.</span><br>Watch it move.</h1>
-      <p class="lede">Many students learn formulas from a chalkboard and never see them happen. PhysicsLab puts a cannon and a circuit bench in your browser: change the angle, change the voltage, and the numbers, graphs and motion answer instantly.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projectile">Launch a projectile</a>
-        <a class="btn btn-ghost" href="#circuit">Wire a circuit</a>
+  <section class="dashboard" aria-label="PhysicsLab dashboard">
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Your physics dashboard</p>
+        <h1>Pick a topic.<br><span class="hl">Start experimenting.</span></h1>
+        <p class="lede">Five live benches, no sign up. Choose a topic below and the experiment opens underneath, ready to play with.</p>
       </div>
-      <ul class="hero-points">
-        <li><strong>2</strong> live simulators</li>
-        <li><strong>1</strong> target challenge</li>
-        <li><strong>0</strong> sign up, works offline after load</li>
-      </ul>
+      <div class="dash-progress-card">
+        <span class="dash-progress-label">Exploration</span>
+        <strong id="dashProgress">1 of 5 topics explored</strong>
+        <div class="dash-track"><div class="dash-bar" id="dashBar" style="width:20%"></div></div>
+        <small>Open every topic to complete the lab tour.</small>
+      </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="orbit-card">
-        <svg viewBox="0 0 320 240" class="hero-svg">
-          <path d="M20 205 Q160 -40 300 205" fill="none" stroke="#e4572e" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"/>
-          <circle cx="160" cy="72" r="15" fill="#f2a900" stroke="#2b2118" stroke-width="3"/>
-          <path d="M20 205 H300" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/>
-          <path d="M285 205 V168 M285 168 l26 8 -26 8" fill="#177e70" stroke="#2b2118" stroke-width="2.5" stroke-linejoin="round"/>
-          <g transform="rotate(-38 34 200)"><rect x="14" y="190" width="46" height="17" rx="8" fill="#2b2118"/></g>
-          <circle cx="34" cy="207" r="10" fill="#fff6e9" stroke="#2b2118" stroke-width="3"/>
-          <text x="160" y="34" text-anchor="middle" class="svg-label">peak height</text>
-          <text x="160" y="230" text-anchor="middle" class="svg-label">range</text>
-        </svg>
-        <div class="orbit-chip chip-a">45° flies farthest</div>
-        <div class="orbit-chip chip-b">V = I × R</div>
-      </div>
+
+    <div class="topic-grid" role="group" aria-label="Choose a physics topic">
+      <button type="button" class="topic-card is-active" data-topic="projectile" aria-pressed="true">
+        <span class="topic-icon terra"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 Q12 2 21 20" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="12" cy="8" r="2.6" fill="currentColor"/></svg></span>
+        <span class="topic-name">Projectile motion</span>
+        <span class="topic-desc">Launch a ball, change gravity, hit the target flag.</span>
+        <span class="topic-formula">R = v² sin(2θ) / g</span>
+        <span class="topic-meta">Mechanics · target challenge</span>
+        <span class="topic-open">Open bench →</span>
+      </button>
+      <button type="button" class="topic-card" data-topic="circuit" aria-pressed="false">
+        <span class="topic-icon amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="currentColor"/></svg></span>
+        <span class="topic-name">Electric circuits</span>
+        <span class="topic-desc">Wire bulbs in series or parallel and watch charge flow.</span>
+        <span class="topic-formula">V = I × R</span>
+        <span class="topic-meta">Electricity · live current</span>
+        <span class="topic-open">Open bench →</span>
+      </button>
+      <button type="button" class="topic-card" data-topic="waves" aria-pressed="false">
+        <span class="topic-icon teal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4.5 5-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="topic-name">Waves</span>
+        <span class="topic-desc">Stretch the wavelength, freeze the crests, ride the buoy.</span>
+        <span class="topic-formula">v = f × λ</span>
+        <span class="topic-meta">Waves · frequency and period</span>
+        <span class="topic-open">Open bench →</span>
+      </button>
+      <button type="button" class="topic-card" data-topic="optics" aria-pressed="false">
+        <span class="topic-icon terra"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 3.2 3 14.8 0 18-3-3.2-3-14.8 0-18z" stroke="currentColor" stroke-width="2"/><path d="M2 8h6M2 16h6M16 10l6-2M16 14l6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="topic-name">Optics, lens</span>
+        <span class="topic-desc">Bend light through a convex lens, camera to magnifier.</span>
+        <span class="topic-formula">1/f = 1/do + 1/di</span>
+        <span class="topic-meta">Light · real and virtual images</span>
+        <span class="topic-open">Open bench →</span>
+      </button>
+      <button type="button" class="topic-card" data-topic="thermo" aria-pressed="false">
+        <span class="topic-icon amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0V4z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="2.2" fill="currentColor"/></svg></span>
+        <span class="topic-name">Thermodynamics</span>
+        <span class="topic-desc">Heat and squeeze a gas, watch pressure answer.</span>
+        <span class="topic-formula">PV = nRT</span>
+        <span class="topic-meta">Heat and gases · piston bench</span>
+        <span class="topic-open">Open bench →</span>
+      </button>
+      <a class="topic-card topic-card-formulas" href="#formulas">
+        <span class="topic-icon teal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14M5 12h14M5 20h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="topic-name">Formula sheet</span>
+        <span class="topic-desc">Every formula used on the benches, in plain language.</span>
+        <span class="topic-formula">7 formulas</span>
+        <span class="topic-meta">Revision · honest limits included</span>
+        <span class="topic-open">Read formulas →</span>
+      </a>
     </div>
   </section>
 
   <section id="lab" class="lab">
     <div class="section-head">
       <p class="eyebrow"><span class="dot teal"></span> The bench</p>
-      <h2>Pick an experiment</h2>
+      <h2>Experiment bench</h2>
       <p>Every slider changes the real physics. Nothing here is a video, the maths runs live on your device.</p>
     </div>
 
@@ -76,6 +113,18 @@
       <button type="button" role="tab" id="tab-circuit" aria-controls="circuit" aria-selected="false" class="tab" data-tab="circuit">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="currentColor"/></svg>
         Electric circuit
+      </button>
+      <button type="button" role="tab" id="tab-waves" aria-controls="waves" aria-selected="false" class="tab" data-tab="waves">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4.5 5-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Waves
+      </button>
+      <button type="button" role="tab" id="tab-optics" aria-controls="optics" aria-selected="false" class="tab" data-tab="optics">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 3.2 3 14.8 0 18-3-3.2-3-14.8 0-18z" stroke="currentColor" stroke-width="2"/><path d="M2 8h6M2 16h6M16 10l6-2M16 14l6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Optics, lens
+      </button>
+      <button type="button" role="tab" id="tab-thermo" aria-controls="thermo" aria-selected="false" class="tab" data-tab="thermo">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0V4z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="2.2" fill="currentColor"/></svg>
+        Thermodynamics
       </button>
     </div>
 
@@ -191,6 +240,137 @@
 
       <p class="explain" id="circExplain"></p>
     </article>
+
+    <!-- ============ WAVES ============ -->
+    <article id="waves" class="panel" role="tabpanel" aria-labelledby="tab-waves" hidden>
+      <div class="stage-card">
+        <canvas id="waveCanvas" width="960" height="540" aria-label="Animated travelling wave with wavelength marker"></canvas>
+        <div class="stage-badge" id="waveBadge">Crests racing right</div>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="frequency">Frequency <output id="frequencyOut">2 Hz</output></label>
+          <input type="range" id="frequency" min="0.5" max="5" value="2" step="0.1">
+          <div class="scale"><span>0.5 Hz slow</span><span>5 Hz fast</span></div>
+        </div>
+        <div class="control">
+          <label for="amplitude">Amplitude <output id="amplitudeOut">3 cm</output></label>
+          <input type="range" id="amplitude" min="0.5" max="6" value="3" step="0.1">
+          <div class="scale"><span>gentle</span><span>tall</span></div>
+        </div>
+        <div class="control">
+          <label for="waveSpeed">Wave speed <output id="waveSpeedOut">10 m/s</output></label>
+          <input type="range" id="waveSpeed" min="2" max="30" value="10" step="0.5">
+          <div class="scale"><span>2 m/s</span><span>30 m/s</span></div>
+        </div>
+        <div class="control">
+          <span class="control-label" id="mediumLabel">Try a medium</span>
+          <div class="chips" role="group" aria-labelledby="mediumLabel">
+            <button type="button" class="chip" data-wave-preset="sound">Sound in air feel</button>
+            <button type="button" class="chip" data-wave-preset="ripple">Pond ripple</button>
+            <button type="button" class="chip" data-wave-preset="rope">Shaken rope</button>
+          </div>
+        </div>
+        <div class="control-actions">
+          <button type="button" class="btn btn-primary btn-big" id="wavePauseBtn" aria-pressed="false">Freeze the wave</button>
+          <button type="button" class="btn btn-ghost" id="waveSlowBtn" aria-pressed="false">Slow motion</button>
+        </div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat accent-terra"><span>Wavelength λ</span><strong id="statWavelength">—</strong><small>crest to crest</small></div>
+        <div class="stat accent-amber"><span>Period T</span><strong id="statPeriod">—</strong><small>one full cycle</small></div>
+        <div class="stat accent-teal"><span>Speed v = fλ</span><strong id="statWaveSpeed">—</strong><small>how fast crests travel</small></div>
+        <div class="stat accent-ink"><span>Energy feel</span><strong id="statIntensity">—</strong><small>grows with amplitude²</small></div>
+      </div>
+      <p class="explain" id="waveExplain"></p>
+    </article>
+
+    <!-- ============ OPTICS ============ -->
+    <article id="optics" class="panel" role="tabpanel" aria-labelledby="tab-optics" hidden>
+      <div class="stage-card">
+        <canvas id="lensCanvas" width="960" height="540" aria-label="Convex lens ray diagram with object and image"></canvas>
+        <div class="stage-badge teal" id="lensBadge">Real image on the screen</div>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="focal">Focal length <output id="focalOut">15 cm</output></label>
+          <input type="range" id="focal" min="8" max="30" value="15" step="1">
+          <div class="scale"><span>8 cm strong lens</span><span>30 cm weak</span></div>
+        </div>
+        <div class="control">
+          <label for="objectDist">Object distance <output id="objectDistOut">45 cm</output></label>
+          <input type="range" id="objectDist" min="6" max="90" value="45" step="1">
+          <div class="scale"><span>6 cm close</span><span>90 cm far</span></div>
+        </div>
+        <div class="control">
+          <label for="objectHeight">Object height <output id="objectHeightOut">6 cm</output></label>
+          <input type="range" id="objectHeight" min="2" max="12" value="6" step="0.5">
+          <div class="scale"><span>2 cm</span><span>12 cm</span></div>
+        </div>
+        <div class="control">
+          <span class="control-label" id="lensTryLabel">Try this</span>
+          <div class="chips" role="group" aria-labelledby="lensTryLabel">
+            <button type="button" class="chip" data-lens-preset="camera">Camera</button>
+            <button type="button" class="chip" data-lens-preset="magnifier">Magnifying glass</button>
+            <button type="button" class="chip" data-lens-preset="projector">Projector</button>
+          </div>
+        </div>
+        <div class="control-actions">
+          <button type="button" class="btn btn-teal btn-big" id="lensRaysBtn" aria-pressed="true">Rays: ON</button>
+        </div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat accent-terra"><span>Image distance</span><strong id="statImageDist">—</strong><small>beyond the lens</small></div>
+        <div class="stat accent-amber"><span>Magnification</span><strong id="statMagnification">—</strong><small>image ÷ object size</small></div>
+        <div class="stat accent-teal"><span>Image height</span><strong id="statImageHeight">—</strong><small>upright or inverted</small></div>
+        <div class="stat accent-ink"><span>Lens power</span><strong id="statDioptres">—</strong><small>dioptres, 1/f in metres</small></div>
+      </div>
+      <p class="explain" id="lensExplain"></p>
+    </article>
+
+    <!-- ============ THERMODYNAMICS ============ -->
+    <article id="thermo" class="panel" role="tabpanel" aria-labelledby="tab-thermo" hidden>
+      <div class="stage-card">
+        <canvas id="gasCanvas" width="960" height="540" aria-label="Gas particles bouncing inside a cylinder with a piston"></canvas>
+        <div class="stage-badge" id="gasBadge">Particles bouncing</div>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="temperature">Temperature <output id="temperatureOut">300 K</output></label>
+          <input type="range" id="temperature" min="100" max="900" value="300" step="10">
+          <div class="scale"><span>100 K freezing</span><span>900 K hot</span></div>
+        </div>
+        <div class="control">
+          <label for="volume">Volume <output id="volumeOut">25 L</output></label>
+          <input type="range" id="volume" min="5" max="60" value="25" step="1">
+          <div class="scale"><span>5 L squeezed</span><span>60 L roomy</span></div>
+        </div>
+        <div class="control">
+          <label for="moles">Amount of gas <output id="molesOut">1 mol</output></label>
+          <input type="range" id="moles" min="0.2" max="3" value="1" step="0.1">
+          <div class="scale"><span>0.2 mol</span><span>3 mol</span></div>
+        </div>
+        <div class="control">
+          <span class="control-label" id="gasTryLabel">Try this</span>
+          <div class="chips" role="group" aria-labelledby="gasTryLabel">
+            <button type="button" class="chip" data-gas-preset="room">Room air</button>
+            <button type="button" class="chip" data-gas-preset="tyre">Hot tyre</button>
+            <button type="button" class="chip" data-gas-preset="freezer">Freezer</button>
+          </div>
+        </div>
+        <div class="control-actions">
+          <button type="button" class="btn btn-primary btn-big" id="heatBtn">Heat it up +100 K</button>
+          <button type="button" class="btn btn-ghost" id="coolBtn">Cool it down</button>
+        </div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat accent-terra"><span>Pressure</span><strong id="statPressure">—</strong><small>push on the walls</small></div>
+        <div class="stat accent-amber"><span>In atmospheres</span><strong id="statAtm">—</strong><small>1 atm is room pressure</small></div>
+        <div class="stat accent-teal"><span>Particle energy</span><strong id="statKinetic">—</strong><small>average, per mole</small></div>
+        <div class="stat accent-ink"><span>Temperature</span><strong id="statTempC">—</strong><small>in Celsius</small></div>
+      </div>
+      <p class="explain" id="gasExplain"></p>
+    </article>
   </section>
 
   <section id="formulas" class="formulas">
@@ -216,6 +396,21 @@
         <p>Voltage pushes, resistance resists, current is what flows. Double the resistance and the current halves.</p>
       </div>
       <div class="formula-card">
+        <h3>Wave speed</h3>
+        <p class="formula">v = f × λ</p>
+        <p>Frequency says how often crests pass, wavelength says how far apart they are. Multiply them and you get how fast the wave travels.</p>
+      </div>
+      <div class="formula-card">
+        <h3>Lens equation</h3>
+        <p class="formula">1/f = 1/do + 1/di</p>
+        <p>Know the focal length and object distance, and the image distance is forced. Move the object inside f and the image turns virtual.</p>
+      </div>
+      <div class="formula-card">
+        <h3>Ideal gas law</h3>
+        <p class="formula">PV = nRT</p>
+        <p>Pressure, volume, amount and temperature are locked together. Heat it or squeeze it, and the pressure has to answer.</p>
+      </div>
+      <div class="formula-card">
         <h3>Electrical power</h3>
         <p class="formula">P = V × I</p>
         <p>Power is how fast energy is used. It is what makes the bulb glow and the resistor warm up.</p>
@@ -225,7 +420,7 @@
 
   <section class="honest">
     <h2>Honest limits</h2>
-    <p>PhysicsLab teaches the ideas, it does not replace a real laboratory. The projectile ignores air resistance, so a real ball lands a little shorter. The circuit uses ideal wires and a perfect battery. Use it to build intuition before you touch real equipment, and always follow your teacher's safety rules with real circuits.</p>
+    <p>PhysicsLab teaches the ideas, it does not replace a real laboratory. The projectile ignores air resistance, so a real ball lands a little shorter. The circuit uses ideal wires and a perfect battery. The wave is a perfect sine wave with no damping, the lens is thin with no distortion, and the gas is ideal, so real gases at very high pressure or very low temperature drift from PV = nRT. Use it to build intuition before you touch real equipment, and always follow your teacher's safety rules with real circuits.</p>
   </section>
 </main>
 
@@ -239,6 +434,9 @@
   <nav aria-label="Footer">
     <a href="#projectile">Projectile</a>
     <a href="#circuit">Circuit</a>
+    <a href="#waves">Waves</a>
+    <a href="#optics">Optics</a>
+    <a href="#thermo">Thermo</a>
     <a href="#formulas">Formulas</a>
     <a href="#top">Back to top</a>
   </nav>

@@ -170,3 +170,38 @@ input[type=range]::-moz-range-thumb{width:22px; height:22px; border-radius:50%; 
   .orbit-chip{animation:none}
   .btn,.formula-card{transition:none}
 }
+
+/* ---------- dashboard topic picker ---------- */
+.dashboard{max-width:1180px; margin:0 auto; padding:clamp(1.6rem,4vw,3rem) clamp(1rem,4vw,2.5rem) .5rem}
+.dash-head{display:grid; grid-template-columns:1.4fr .6fr; gap:2rem; align-items:end; margin-bottom:1.6rem}
+.dash-head h1{font-size:clamp(2.2rem,4.6vw,3.4rem); letter-spacing:-.01em}
+.dash-head h1 .hl{color:var(--terra)}
+.dash-head .lede{margin-bottom:0}
+.dash-progress-card{background:var(--paper); border:2px solid var(--line); border-radius:var(--radius);
+  padding:1.2rem 1.3rem; box-shadow:var(--shadow)}
+.dash-progress-label{display:block; text-transform:uppercase; letter-spacing:.12em; font-size:.74rem; font-weight:800; color:var(--muted)}
+.dash-progress-card strong{display:block; font-family:Georgia,serif; font-size:1.45rem; margin:.25rem 0 .7rem}
+.dash-track{height:12px; border-radius:999px; background:var(--peach); overflow:hidden; border:1.5px solid var(--line)}
+.dash-bar{height:100%; background:linear-gradient(90deg,var(--amber),var(--terra)); border-radius:999px; transition:width .45s ease}
+.dash-progress-card small{display:block; color:var(--muted); font-weight:600; margin-top:.6rem}
+.topic-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem}
+.topic-card{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; text-align:left;
+  background:var(--paper); border:2px solid var(--line); border-radius:var(--radius); padding:1.25rem 1.3rem 1.1rem;
+  box-shadow:0 10px 24px rgba(90,52,18,.08); text-decoration:none; color:var(--ink);
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease; font:inherit; cursor:pointer; width:100%}
+.topic-card:hover{transform:translateY(-4px); border-color:var(--amber); box-shadow:var(--shadow)}
+.topic-card.is-active{border-color:var(--ink); box-shadow:var(--shadow)}
+.topic-card.is-active::after{content:"Now open"; position:absolute; top:14px; right:14px; background:var(--ink);
+  color:var(--cream); font-size:.72rem; font-weight:800; letter-spacing:.06em; padding:.28rem .65rem; border-radius:999px}
+.topic-card.is-visited:not(.is-active)::after{content:"✓ explored"; position:absolute; top:14px; right:14px;
+  background:#e7f2ea; color:var(--teal-dark); font-size:.72rem; font-weight:800; padding:.28rem .65rem; border-radius:999px}
+.topic-icon{display:grid; place-items:center; width:48px; height:48px; border-radius:15px; color:#fff}
+.topic-icon svg{width:28px; height:28px}
+.topic-icon.terra{background:var(--terra)} .topic-icon.teal{background:var(--teal)} .topic-icon.amber{background:var(--amber); color:var(--ink)}
+.topic-name{font-family:Georgia,serif; font-size:1.35rem; font-weight:700; line-height:1.1}
+.topic-desc{color:var(--muted); font-weight:550}
+.topic-formula{font-family:Georgia,serif; font-weight:700; color:var(--terra-dark); background:#fff3da;
+  border:1.5px dashed var(--line); padding:.2rem .7rem; border-radius:999px}
+.topic-meta{font-size:.82rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+.topic-open{margin-top:auto; font-weight:800; color:var(--teal-dark)}
+@media (max-width:860px){ .dash-head{grid-template-columns:1fr} }
