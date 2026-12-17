@@ -205,3 +205,58 @@ input[type=range]::-moz-range-thumb{width:22px; height:22px; border-radius:50%; 
 .topic-meta{font-size:.82rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
 .topic-open{margin-top:auto; font-weight:800; color:var(--teal-dark)}
 @media (max-width:860px){ .dash-head{grid-template-columns:1fr} }
+
+/* ---------- app shell: sections like an app ---------- */
+.app-shell{display:grid; grid-template-columns:272px minmax(0,1fr); min-height:100vh}
+.sidebar{position:sticky; top:0; height:100vh; overflow-y:auto; padding:1.2rem 1rem 1.4rem;
+  background:rgba(255,253,247,.92); border-right:2px solid var(--line); display:flex; flex-direction:column; gap:.9rem}
+.side-tag{margin:-.5rem 0 0 3rem; color:var(--muted); font-weight:700; font-size:.9rem}
+.side-nav{display:grid; gap:.4rem}
+.side-link{display:flex; align-items:center; gap:.65rem; text-align:left; font-weight:800; padding:.75rem .9rem;
+  border-radius:14px; border:2px solid transparent; background:transparent; color:var(--muted)}
+.side-link span{font-size:1.15rem; width:1.4rem; text-align:center}
+.side-link:hover{border-color:var(--line); color:var(--ink)}
+.side-link.is-active{background:var(--ink); color:var(--cream); box-shadow:var(--shadow)}
+.side-progress{background:#fff3da; border:2px solid var(--line); border-radius:16px; padding:.85rem .95rem}
+.side-progress span{display:block; text-transform:uppercase; letter-spacing:.1em; font-size:.7rem; font-weight:800; color:var(--muted)}
+.side-progress strong{display:block; font-family:Georgia,serif; font-size:1.1rem; margin:.15rem 0 .55rem}
+.side-topics{display:grid; gap:.25rem}
+.side-cat{margin:.8rem 0 .25rem; text-transform:uppercase; letter-spacing:.1em; font-size:.68rem; font-weight:800; color:var(--terra-dark)}
+.side-topic{text-align:left; font-weight:700; padding:.5rem .75rem; border-radius:11px; border:1.5px solid transparent;
+  background:transparent; color:var(--muted)}
+.side-topic:hover{border-color:var(--amber); color:var(--ink)}
+.side-topic.is-active{background:var(--peach); border-color:var(--terra); color:var(--terra-dark)}
+.side-topic.is-visited::after{content:" ✓"; color:var(--teal); font-weight:800}
+.side-foot{margin-top:auto; color:var(--muted); font-weight:600; font-size:.88rem}
+.app-main{min-width:0; display:flex; flex-direction:column}
+.app-main main{flex:1}
+.topbar{justify-content:space-between}
+.top-brand{display:none}
+.top-section{font-family:Georgia,serif; font-size:1.25rem; font-weight:700}
+.top-count{font-weight:800; color:var(--terra-dark); background:#fff3da; border:1.5px dashed var(--line);
+  padding:.3rem .8rem; border-radius:999px}
+.view[hidden]{display:none}
+.cat-head{font-size:1.45rem; margin:1.7rem 0 .8rem; display:flex; align-items:center; gap:.7rem}
+.cat-head::after{content:""; flex:1; height:2px; background:var(--line); border-radius:2px}
+.formula-row{margin-top:1.7rem}
+.tabs{flex-wrap:nowrap; overflow-x:auto; padding-bottom:.45rem; scrollbar-width:thin}
+.tab{flex:0 0 auto; padding:.65rem 1.05rem; font-size:.95rem}
+.about-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin-top:1.4rem}
+.about-grid>div{background:#fff3da; border:2px dashed var(--line); border-radius:16px; padding:1.1rem 1.2rem}
+.about-grid h3{margin-bottom:.4rem}
+.bottom-nav{display:none}
+@media (max-width:900px){
+  .app-shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .top-brand{display:flex}
+  .top-section{display:none}
+  .app-main{padding-bottom:84px}
+  .bottom-nav{display:grid; grid-template-columns:repeat(4,1fr); position:fixed; left:0; right:0; bottom:0; z-index:60;
+    background:rgba(255,253,247,.96); backdrop-filter:blur(10px); border-top:2px solid var(--line);
+    padding:.45rem .5rem calc(.45rem + env(safe-area-inset-bottom))}
+  .bottom-link{display:grid; place-items:center; gap:.1rem; font-weight:800; font-size:.82rem; padding:.45rem .2rem;
+    border-radius:13px; border:2px solid transparent; background:transparent; color:var(--muted)}
+  .bottom-link span{font-size:1.25rem; line-height:1}
+  .bottom-link.is-active{background:var(--ink); color:var(--cream)}
+  .dashboard,.lab,.formulas,.honest{padding-left:1rem; padding-right:1rem}
+}

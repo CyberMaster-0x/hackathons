@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhysicsLab — see physics move</title>
-<meta name="description" content="PhysicsLab is a free interactive physics lab for students without a school laboratory. Launch projectiles, wire circuits, ride waves, bend light through a lens, squeeze a gas and learn the formulas by playing with them.">
+<meta name="description" content="PhysicsLab is a free interactive physics lab for students without a school laboratory. 11 live benches: mechanics, circuits, magnetism, waves, sound, optics, thermodynamics, fluids, relativity and quantum physics, learned by playing with them.">
 <meta name="theme-color" content="#fff6e9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23e4572e'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%23fff6e9'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='3.6' fill='none' stroke='%23fff6e9' stroke-width='1.6'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='3.6' fill='none' stroke='%23f2a900' stroke-width='1.6' transform='rotate(60 12 12)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -12,121 +12,162 @@
 <body>
 <a class="skip" href="#lab">Skip to the lab</a>
 
-<header class="topbar">
-  <a class="brand" href="#top" aria-label="PhysicsLab home">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" transform="rotate(120 12 12)"/></svg>
-    </span>
-    <span>Physics<em>Lab</em></span>
-  </a>
-  <nav class="topnav" aria-label="Sections">
-    <a href="#projectile">Projectile</a>
-    <a href="#circuit">Circuit</a>
-    <a href="#waves">Waves</a>
-    <a href="#optics">Optics</a>
-    <a href="#thermo">Thermo</a>
-    <a href="#formulas">Formulas</a>
+<div class="app-shell">
+<aside class="sidebar" aria-label="PhysicsLab app navigation">
+  <a class="brand" href="#home" data-view-link="home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" transform="rotate(120 12 12)"/></svg></span><span>Physics<em>Lab</em></span></a>
+  <p class="side-tag">See physics move.</p>
+  <nav class="side-nav" aria-label="App sections">
+    <button type="button" class="side-link is-active" data-view="home"><span aria-hidden="true">⌂</span> Home</button>
+    <button type="button" class="side-link" data-view="lab"><span aria-hidden="true">⚗</span> Lab benches</button>
+    <button type="button" class="side-link" data-view="formulas"><span aria-hidden="true">∑</span> Formulas</button>
+    <button type="button" class="side-link" data-view="about"><span aria-hidden="true">ⓘ</span> About and limits</button>
   </nav>
-  <a class="top-cta" href="#top">All topics</a>
+  <div class="side-progress">
+    <span>Exploration</span><strong id="sideProgress">1 of 11 topics</strong>
+    <div class="dash-track"><div class="dash-bar" id="sideBar" style="width:9%"></div></div>
+  </div>
+  <div class="side-topics" aria-label="All topics">
+<p class="side-cat">Mechanics</p>
+<button type="button" class="side-topic" data-topic="projectile">Projectile motion</button>
+<button type="button" class="side-topic" data-topic="mechanics">Forces and motion</button>
+<p class="side-cat">Electricity and magnetism</p>
+<button type="button" class="side-topic" data-topic="circuit">Electric circuits</button>
+<button type="button" class="side-topic" data-topic="magnetism">Magnetism</button>
+<p class="side-cat">Waves, sound and light</p>
+<button type="button" class="side-topic" data-topic="waves">Waves</button>
+<button type="button" class="side-topic" data-topic="sound">Sound</button>
+<button type="button" class="side-topic" data-topic="optics">Optics, lens</button>
+<p class="side-cat">Heat and fluids</p>
+<button type="button" class="side-topic" data-topic="thermo">Thermodynamics</button>
+<button type="button" class="side-topic" data-topic="fluids">Fluids and floating</button>
+<p class="side-cat">Modern physics</p>
+<button type="button" class="side-topic" data-topic="relativity">Relativity</button>
+<button type="button" class="side-topic" data-topic="quantum">Quantum physics</button>
+  </div>
+  <p class="side-foot">Free for every student.<br>No sign up.</p>
+</aside>
+<div class="app-main">
+<header class="topbar">
+  <a class="brand top-brand" href="#home" data-view-link="home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" transform="rotate(120 12 12)"/></svg></span><span>Physics<em>Lab</em></span></a>
+  <span class="top-section" id="topSection">Home</span>
+  <span class="top-count">11 benches</span>
 </header>
-
 <main id="top">
+  <div class="view is-active" id="view-home" data-view-panel="home">
   <section class="dashboard" aria-label="PhysicsLab dashboard">
     <div class="dash-head">
       <div>
         <p class="eyebrow"><span class="dot"></span> Your physics dashboard</p>
         <h1>Pick a topic.<br><span class="hl">Start experimenting.</span></h1>
-        <p class="lede">Five live benches, no sign up. Choose a topic below and the experiment opens underneath, ready to play with.</p>
+        <p class="lede">Eleven live benches in five sections, no sign up. Pick a topic and its bench opens in the Lab, ready to play with.</p>
       </div>
       <div class="dash-progress-card">
         <span class="dash-progress-label">Exploration</span>
-        <strong id="dashProgress">1 of 5 topics explored</strong>
-        <div class="dash-track"><div class="dash-bar" id="dashBar" style="width:20%"></div></div>
+        <strong id="dashProgress">1 of 11 topics explored</strong>
+        <div class="dash-track"><div class="dash-bar" id="dashBar" style="width:9%"></div></div>
         <small>Open every topic to complete the lab tour.</small>
       </div>
     </div>
 
-    <div class="topic-grid" role="group" aria-label="Choose a physics topic">
-      <button type="button" class="topic-card is-active" data-topic="projectile" aria-pressed="true">
+    <h2 class="cat-head">Mechanics</h2>
+<div class="topic-grid" role="group" aria-label="Mechanics topics">
+<button type="button" class="topic-card is-active" data-topic="projectile" aria-pressed="true">
         <span class="topic-icon terra"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 Q12 2 21 20" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="12" cy="8" r="2.6" fill="currentColor"/></svg></span>
-        <span class="topic-name">Projectile motion</span>
-        <span class="topic-desc">Launch a ball, change gravity, hit the target flag.</span>
-        <span class="topic-formula">R = v² sin(2θ) / g</span>
-        <span class="topic-meta">Mechanics · target challenge</span>
-        <span class="topic-open">Open bench →</span>
-      </button>
-      <button type="button" class="topic-card" data-topic="circuit" aria-pressed="false">
+        <span class="topic-name">Projectile motion</span><span class="topic-desc">Launch a ball, change gravity, hit the target flag.</span>
+        <span class="topic-formula">R = v² sin(2θ) / g</span><span class="topic-meta">Mechanics · target challenge</span>
+        <span class="topic-open">Open bench →</span></button>
+<button type="button" class="topic-card" data-topic="mechanics" aria-pressed="false">
+        <span class="topic-icon amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17h13M13 10l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="7" width="8" height="8" rx="2" fill="currentColor"/></svg></span>
+        <span class="topic-name">Forces and motion</span><span class="topic-desc">Push a cart, fight friction, feel F = ma.</span>
+        <span class="topic-formula">F = m × a</span><span class="topic-meta">Mechanics · Newton’s laws</span>
+        <span class="topic-open">Open bench →</span></button>
+</div>
+<h2 class="cat-head">Electricity and magnetism</h2>
+<div class="topic-grid" role="group" aria-label="Electricity and magnetism topics">
+<button type="button" class="topic-card" data-topic="circuit" aria-pressed="false">
         <span class="topic-icon amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="currentColor"/></svg></span>
-        <span class="topic-name">Electric circuits</span>
-        <span class="topic-desc">Wire bulbs in series or parallel and watch charge flow.</span>
-        <span class="topic-formula">V = I × R</span>
-        <span class="topic-meta">Electricity · live current</span>
-        <span class="topic-open">Open bench →</span>
-      </button>
-      <button type="button" class="topic-card" data-topic="waves" aria-pressed="false">
-        <span class="topic-icon teal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4.5 5-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span class="topic-name">Waves</span>
-        <span class="topic-desc">Stretch the wavelength, freeze the crests, ride the buoy.</span>
-        <span class="topic-formula">v = f × λ</span>
-        <span class="topic-meta">Waves · frequency and period</span>
-        <span class="topic-open">Open bench →</span>
-      </button>
-      <button type="button" class="topic-card" data-topic="optics" aria-pressed="false">
-        <span class="topic-icon terra"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 3.2 3 14.8 0 18-3-3.2-3-14.8 0-18z" stroke="currentColor" stroke-width="2"/><path d="M2 8h6M2 16h6M16 10l6-2M16 14l6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="topic-name">Optics, lens</span>
-        <span class="topic-desc">Bend light through a convex lens, camera to magnifier.</span>
-        <span class="topic-formula">1/f = 1/do + 1/di</span>
-        <span class="topic-meta">Light · real and virtual images</span>
-        <span class="topic-open">Open bench →</span>
-      </button>
-      <button type="button" class="topic-card" data-topic="thermo" aria-pressed="false">
-        <span class="topic-icon amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0V4z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="2.2" fill="currentColor"/></svg></span>
-        <span class="topic-name">Thermodynamics</span>
-        <span class="topic-desc">Heat and squeeze a gas, watch pressure answer.</span>
-        <span class="topic-formula">PV = nRT</span>
-        <span class="topic-meta">Heat and gases · piston bench</span>
-        <span class="topic-open">Open bench →</span>
-      </button>
-      <a class="topic-card topic-card-formulas" href="#formulas">
-        <span class="topic-icon teal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14M5 12h14M5 20h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-        <span class="topic-name">Formula sheet</span>
-        <span class="topic-desc">Every formula used on the benches, in plain language.</span>
-        <span class="topic-formula">7 formulas</span>
-        <span class="topic-meta">Revision · honest limits included</span>
-        <span class="topic-open">Read formulas →</span>
-      </a>
-    </div>
-  </section>
+        <span class="topic-name">Electric circuits</span><span class="topic-desc">Wire bulbs in series or parallel and watch charge flow.</span>
+        <span class="topic-formula">V = I × R</span><span class="topic-meta">Electricity · live current</span>
+        <span class="topic-open">Open bench →</span></button>
+<button type="button" class="topic-card" data-topic="magnetism" aria-pressed="false">
+        <span class="topic-icon teal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3h-5v8a1 1 0 0 1-2 0V3H6z" fill="currentColor"/><path d="M6 3h5v4H6zM13 3h5v4h-5z" fill="#fff6e9" opacity=".55"/></svg></span>
+        <span class="topic-name">Magnetism</span><span class="topic-desc">Wind a coil, switch on current, make an electromagnet.</span>
+        <span class="topic-formula">B = μ₀NI / L</span><span class="topic-meta">Magnetism · solenoid bench</span>
+        <span class="topic-open">Open bench →</span></button>
+</div>
+<h2 class="cat-head">Waves, sound and light</h2>
+<div class="topic-grid" role="group" aria-label="Waves, sound and light topics">
+<button type="button" class="topic-card" data-topic="waves" aria-pressed="false">
+        <span class="topic-icon teal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4.5 5-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></span>
+        <span class="topic-name">Waves</span><span class="topic-desc">Stretch the wavelength, freeze the crests, ride the buoy.</span>
+        <span class="topic-formula">v = f × λ</span><span class="topic-meta">Waves · frequency and period</span>
+        <span class="topic-open">Open bench →</span></button>
+<button type="button" class="topic-card" data-topic="sound" aria-pressed="false">
+        <span class="topic-icon terra"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="currentColor"/><path d="M15 9c1.6 1.8 1.6 4.2 0 6M18 6.5c3 3.4 3 7.6 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        <span class="topic-name">Sound</span><span class="topic-desc">Change pitch and distance, hear with your eyes.</span>
+        <span class="topic-formula">λ = v / f</span><span class="topic-meta">Sound · decibels and pitch</span>
+        <span class="topic-open">Open bench →</span></button>
+<button type="button" class="topic-card" data-topic="optics" aria-pressed="false">
+        <span class="topic-icon terra"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 3.2 3 14.8 0 18-3-3.2-3-14.8 0-18z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M2 8h6M2 16h6M16 10l6-2M16 14l6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="topic-name">Optics, lens</span><span class="topic-desc">Bend light through a convex lens, camera to magnifier.</span>
+        <span class="topic-formula">1/f = 1/do + 1/di</span><span class="topic-meta">Light · real and virtual images</span>
+        <span class="topic-open">Open bench →</span></button>
+</div>
+<h2 class="cat-head">Heat and fluids</h2>
+<div class="topic-grid" role="group" aria-label="Heat and fluids topics">
+<button type="button" class="topic-card" data-topic="thermo" aria-pressed="false">
+        <span class="topic-icon amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0V4z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="18" r="2.2" fill="currentColor"/></svg></span>
+        <span class="topic-name">Thermodynamics</span><span class="topic-desc">Heat and squeeze a gas, watch pressure answer.</span>
+        <span class="topic-formula">PV = nRT</span><span class="topic-meta">Heat and gases · piston bench</span>
+        <span class="topic-open">Open bench →</span></button>
+<button type="button" class="topic-card" data-topic="fluids" aria-pressed="false">
+        <span class="topic-icon teal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.4 6 10.2a6 6 0 1 1-12 0C6 10.4 8.5 7.2 12 3z" fill="currentColor"/><path d="M3 21c3-2 6-2 9 0s6 2 9 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        <span class="topic-name">Fluids and floating</span><span class="topic-desc">Dive deeper, float or sink, test Archimedes.</span>
+        <span class="topic-formula">F = ρVg</span><span class="topic-meta">Fluids · pressure and buoyancy</span>
+        <span class="topic-open">Open bench →</span></button>
+</div>
+<h2 class="cat-head">Modern physics</h2>
+<div class="topic-grid" role="group" aria-label="Modern physics topics">
+<button type="button" class="topic-card" data-topic="relativity" aria-pressed="false">
+        <span class="topic-icon terra"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="2" fill="none" transform="rotate(-18 12 12)"/><circle cx="20" cy="7" r="1.8" fill="currentColor"/></svg></span>
+        <span class="topic-name">Relativity</span><span class="topic-desc">Race near light speed and watch time slow down.</span>
+        <span class="topic-formula">γ = 1/√(1−v²/c²)</span><span class="topic-meta">Modern · Einstein bench</span>
+        <span class="topic-open">Open bench →</span></button>
+<button type="button" class="topic-card" data-topic="quantum" aria-pressed="false">
+        <span class="topic-icon amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.8" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.8" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.8" fill="none" transform="rotate(120 12 12)"/></svg></span>
+        <span class="topic-name">Quantum physics</span><span class="topic-desc">Fire photons at metal and free electrons, or fail.</span>
+        <span class="topic-formula">E = hf</span><span class="topic-meta">Modern · photoelectric effect</span>
+        <span class="topic-open">Open bench →</span></button>
+</div>
+<div class="topic-grid formula-row"><button type="button" class="topic-card topic-card-formulas" data-view="formulas">
+<span class="topic-icon teal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14M5 12h14M5 20h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+<span class="topic-name">Formula sheet</span><span class="topic-desc">Every formula used on the benches, in plain language.</span>
+<span class="topic-formula">13 formulas</span><span class="topic-meta">Revision · honest limits included</span>
+<span class="topic-open">Open formulas →</span></button></div>
+</section>
+  </div>
 
+  <div class="view" id="view-lab" data-view-panel="lab" hidden>
   <section id="lab" class="lab">
     <div class="section-head">
-      <p class="eyebrow"><span class="dot teal"></span> The bench</p>
-      <h2>Experiment bench</h2>
+      <p class="eyebrow"><span class="dot teal"></span> Lab section</p>
+      <h2 id="labTitle">Projectile motion</h2>
       <p>Every slider changes the real physics. Nothing here is a video, the maths runs live on your device.</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Experiments">
-      <button type="button" role="tab" id="tab-projectile" aria-controls="projectile" aria-selected="true" class="tab is-active" data-tab="projectile">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 Q12 2 21 20" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="12" cy="8" r="2.6" fill="currentColor"/></svg>
-        Projectile motion
-      </button>
-      <button type="button" role="tab" id="tab-circuit" aria-controls="circuit" aria-selected="false" class="tab" data-tab="circuit">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="currentColor"/></svg>
-        Electric circuit
-      </button>
-      <button type="button" role="tab" id="tab-waves" aria-controls="waves" aria-selected="false" class="tab" data-tab="waves">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4.5 5-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        Waves
-      </button>
-      <button type="button" role="tab" id="tab-optics" aria-controls="optics" aria-selected="false" class="tab" data-tab="optics">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 3.2 3 14.8 0 18-3-3.2-3-14.8 0-18z" stroke="currentColor" stroke-width="2"/><path d="M2 8h6M2 16h6M16 10l6-2M16 14l6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        Optics, lens
-      </button>
-      <button type="button" role="tab" id="tab-thermo" aria-controls="thermo" aria-selected="false" class="tab" data-tab="thermo">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0V4z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="2.2" fill="currentColor"/></svg>
-        Thermodynamics
-      </button>
-    </div>
+<button type="button" role="tab" id="tab-projectile" aria-controls="projectile" aria-selected="true" class="tab is-active" data-tab="projectile"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20 Q12 2 21 20" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="12" cy="8" r="2.6" fill="currentColor"/></svg>Projectile motion</button>
+<button type="button" role="tab" id="tab-mechanics" aria-controls="mechanics" aria-selected="false" class="tab" data-tab="mechanics"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17h13M13 10l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="7" width="8" height="8" rx="2" fill="currentColor"/></svg>Forces and motion</button>
+<button type="button" role="tab" id="tab-circuit" aria-controls="circuit" aria-selected="false" class="tab" data-tab="circuit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="currentColor"/></svg>Electric circuits</button>
+<button type="button" role="tab" id="tab-magnetism" aria-controls="magnetism" aria-selected="false" class="tab" data-tab="magnetism"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3h-5v8a1 1 0 0 1-2 0V3H6z" fill="currentColor"/><path d="M6 3h5v4H6zM13 3h5v4h-5z" fill="#fff6e9" opacity=".55"/></svg>Magnetism</button>
+<button type="button" role="tab" id="tab-waves" aria-controls="waves" aria-selected="false" class="tab" data-tab="waves"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4.5 5-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Waves</button>
+<button type="button" role="tab" id="tab-sound" aria-controls="sound" aria-selected="false" class="tab" data-tab="sound"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="currentColor"/><path d="M15 9c1.6 1.8 1.6 4.2 0 6M18 6.5c3 3.4 3 7.6 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Sound</button>
+<button type="button" role="tab" id="tab-optics" aria-controls="optics" aria-selected="false" class="tab" data-tab="optics"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3 3.2 3 14.8 0 18-3-3.2-3-14.8 0-18z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M2 8h6M2 16h6M16 10l6-2M16 14l6 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Optics, lens</button>
+<button type="button" role="tab" id="tab-thermo" aria-controls="thermo" aria-selected="false" class="tab" data-tab="thermo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0V4z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="18" r="2.2" fill="currentColor"/></svg>Thermodynamics</button>
+<button type="button" role="tab" id="tab-fluids" aria-controls="fluids" aria-selected="false" class="tab" data-tab="fluids"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.4 6 10.2a6 6 0 1 1-12 0C6 10.4 8.5 7.2 12 3z" fill="currentColor"/><path d="M3 21c3-2 6-2 9 0s6 2 9 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Fluids and floating</button>
+<button type="button" role="tab" id="tab-relativity" aria-controls="relativity" aria-selected="false" class="tab" data-tab="relativity"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="2" fill="none" transform="rotate(-18 12 12)"/><circle cx="20" cy="7" r="1.8" fill="currentColor"/></svg>Relativity</button>
+<button type="button" role="tab" id="tab-quantum" aria-controls="quantum" aria-selected="false" class="tab" data-tab="quantum"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.8" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.8" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="currentColor" stroke-width="1.8" fill="none" transform="rotate(120 12 12)"/></svg>Quantum physics</button>
+</div>
 
     <!-- ============ PROJECTILE ============ -->
     <article id="projectile" class="panel is-active" role="tabpanel" aria-labelledby="tab-projectile">
@@ -371,8 +412,67 @@
       </div>
       <p class="explain" id="gasExplain"></p>
     </article>
+    <article id="mechanics" class="panel" role="tabpanel" aria-labelledby="tab-mechanics" hidden>
+      <div class="stage-card"><canvas id="mechCanvas" width="960" height="540" aria-label="Cart pushed across a floor with friction arrows"></canvas>
+      <div class="stage-badge " id="mechanicsBadge">Push the cart</div></div>
+      <div class="controls"><div class="control"><label for="mass">Cart mass <output id="massOut">20 kg</output></label>
+<input type="range" id="mass" min="1" max="100" value="20" step="1"><div class="scale"><span>1 kg</span><span>100 kg</span></div></div><div class="control"><label for="push">Push force <output id="pushOut">160 N</output></label>
+<input type="range" id="push" min="0" max="600" value="160" step="5"><div class="scale"><span>no push</span><span>600 N</span></div></div><div class="control"><label for="friction">Floor friction μ <output id="frictionOut">0.25</output></label>
+<input type="range" id="friction" min="0" max="1" value="0.25" step="0.05"><div class="scale"><span>ice smooth</span><span>rough</span></div></div><div class="control"><label for="pushTime">Push for <output id="pushTimeOut">4 s</output></label>
+<input type="range" id="pushTime" min="1" max="10" value="4" step="0.5"><div class="scale"><span>1 s</span><span>10 s</span></div></div><div class="control"><span class="control-label">Try a floor</span><div class="chips"><button type="button" class="chip" data-preset="mech-ice">Ice</button><button type="button" class="chip" data-preset="mech-wood">Wood floor</button><button type="button" class="chip" data-preset="mech-sand">Sand</button></div></div><div class="control-actions"><button type="button" class="btn btn-primary btn-big" id="pushBtn">Push the cart</button></div></div>
+      <div class="stats" aria-live="polite"><div class="stat accent-terra"><span>Net force</span><strong id="statNet">—</strong><small>push minus friction</small></div><div class="stat accent-amber"><span>Acceleration</span><strong id="statAccel">—</strong><small>F = ma</small></div><div class="stat accent-teal"><span>Final speed</span><strong id="statMechSpeed">—</strong><small>after the push</small></div><div class="stat accent-ink"><span>Distance</span><strong id="statMechDist">—</strong><small>how far it travelled</small></div></div>
+      <p class="explain" id="mechExplain"></p></article>
+<article id="magnetism" class="panel" role="tabpanel" aria-labelledby="tab-magnetism" hidden>
+      <div class="stage-card"><canvas id="magCanvas" width="960" height="540" aria-label="Electromagnet coil with magnetic field lines and compass needles"></canvas>
+      <div class="stage-badge teal" id="magnetismBadge">Electromagnet on</div></div>
+      <div class="controls"><div class="control"><label for="coilCurrent">Current <output id="coilCurrentOut">3 A</output></label>
+<input type="range" id="coilCurrent" min="0" max="10" value="3" step="0.1"><div class="scale"><span>off</span><span>10 A</span></div></div><div class="control"><label for="turns">Coil turns <output id="turnsOut">300</output></label>
+<input type="range" id="turns" min="10" max="1000" value="300" step="10"><div class="scale"><span>10 turns</span><span>1000 turns</span></div></div><div class="control"><label for="coilLength">Coil length <output id="coilLengthOut">12 cm</output></label>
+<input type="range" id="coilLength" min="4" max="40" value="12" step="1"><div class="scale"><span>short coil</span><span>long coil</span></div></div><div class="control"><label for="wireAngle">Test wire angle <output id="wireAngleOut">90°</output></label>
+<input type="range" id="wireAngle" min="0" max="180" value="90" step="5"><div class="scale"><span>parallel</span><span>180°</span></div></div><div class="control"><span class="control-label">Try this</span><div class="chips"><button type="button" class="chip" data-preset="mag-weak">Weak magnet</button><button type="button" class="chip" data-preset="mag-strong">Strong magnet</button><button type="button" class="chip" data-preset="mag-off">Current off</button></div></div><div class="control-actions"><button type="button" class="btn btn-teal btn-big" id="flipBtn">Flip the battery</button></div></div>
+      <div class="stats" aria-live="polite"><div class="stat accent-terra"><span>Field inside coil</span><strong id="statField">—</strong><small>millitesla</small></div><div class="stat accent-amber"><span>Versus Earth</span><strong id="statEarthField">—</strong><small>times stronger</small></div><div class="stat accent-teal"><span>Force on test wire</span><strong id="statWireForce">—</strong><small>20 cm wire</small></div><div class="stat accent-ink"><span>Poles</span><strong id="statPoles">—</strong><small>north and south ends</small></div></div>
+      <p class="explain" id="magExplain"></p></article>
+<article id="sound" class="panel" role="tabpanel" aria-labelledby="tab-sound" hidden>
+      <div class="stage-card"><canvas id="soundCanvas" width="960" height="540" aria-label="Speaker sending sound waves to a listener"></canvas>
+      <div class="stage-badge " id="soundBadge">Sound travelling</div></div>
+      <div class="controls"><div class="control"><label for="pitch">Pitch frequency <output id="pitchOut">440 Hz</output></label>
+<input type="range" id="pitch" min="50" max="4000" value="440" step="10"><div class="scale"><span>50 Hz deep</span><span>4000 Hz high</span></div></div><div class="control"><label for="loudness">Loudness at 1 m <output id="loudnessOut">90 dB</output></label>
+<input type="range" id="loudness" min="30" max="120" value="90" step="1"><div class="scale"><span>whisper</span><span>very loud</span></div></div><div class="control"><label for="distance">Your distance <output id="distanceOut">4 m</output></label>
+<input type="range" id="distance" min="1" max="100" value="4" step="1"><div class="scale"><span>1 m</span><span>100 m</span></div></div><div class="control"><span class="control-label">Try a sound</span><div class="chips"><button type="button" class="chip" data-preset="sound-drum">Drum</button><button type="button" class="chip" data-preset="sound-voice">Voice</button><button type="button" class="chip" data-preset="sound-whistle">Whistle</button></div></div><div class="control-actions"><button type="button" class="btn btn-primary btn-big" id="toneBtn">Play the tone</button></div></div>
+      <div class="stats" aria-live="polite"><div class="stat accent-terra"><span>Wavelength</span><strong id="statSoundWave">—</strong><small>crest to crest</small></div><div class="stat accent-amber"><span>Level where you stand</span><strong id="statDb">—</strong><small>decibels</small></div><div class="stat accent-teal"><span>Pitch band</span><strong id="statBand">—</strong><small>what it feels like</small></div><div class="stat accent-ink"><span>Period</span><strong id="statSoundPeriod">—</strong><small>one vibration</small></div></div>
+      <p class="explain" id="soundExplain"></p></article>
+<article id="fluids" class="panel" role="tabpanel" aria-labelledby="tab-fluids" hidden>
+      <div class="stage-card"><canvas id="fluidCanvas" width="960" height="540" aria-label="Object floating or sinking in a tank of fluid"></canvas>
+      <div class="stage-badge teal" id="fluidsBadge">Float or sink?</div></div>
+      <div class="controls"><div class="control"><label for="fluidDensity">Fluid density <output id="fluidDensityOut">1000 kg/m³</output></label>
+<input type="range" id="fluidDensity" min="600" max="1400" value="1000" step="20"><div class="scale"><span>oil</span><span>salt water plus</span></div></div><div class="control"><label for="depth">Depth <output id="depthOut">5 m</output></label>
+<input type="range" id="depth" min="0" max="30" value="5" step="0.5"><div class="scale"><span>surface</span><span>30 m deep</span></div></div><div class="control"><label for="objectDensity">Object density <output id="objectDensityOut">600 kg/m³</output></label>
+<input type="range" id="objectDensity" min="100" max="3000" value="600" step="20"><div class="scale"><span>wood light</span><span>rock heavy</span></div></div><div class="control"><label for="objectVolume">Object volume <output id="objectVolumeOut">20 L</output></label>
+<input type="range" id="objectVolume" min="1" max="100" value="20" step="1"><div class="scale"><span>1 litre</span><span>100 litres</span></div></div><div class="control"><span class="control-label">Try an object</span><div class="chips"><button type="button" class="chip" data-preset="fluid-wood">Wood block</button><button type="button" class="chip" data-preset="fluid-ice">Iceberg</button><button type="button" class="chip" data-preset="fluid-rock">Rock</button></div></div><div class="control-actions"><button type="button" class="btn btn-teal btn-big" id="dropBtn">Drop it in</button></div></div>
+      <div class="stats" aria-live="polite"><div class="stat accent-terra"><span>Extra pressure</span><strong id="statFluidPressure">—</strong><small>from the fluid above</small></div><div class="stat accent-amber"><span>Buoyancy</span><strong id="statBuoyancy">—</strong><small>upward push</small></div><div class="stat accent-teal"><span>Weight</span><strong id="statFluidWeight">—</strong><small>downward pull</small></div><div class="stat accent-ink"><span>Verdict</span><strong id="statFloat">—</strong><small>float or sink</small></div></div>
+      <p class="explain" id="fluidExplain"></p></article>
+<article id="relativity" class="panel" role="tabpanel" aria-labelledby="tab-relativity" hidden>
+      <div class="stage-card"><canvas id="relCanvas" width="960" height="540" aria-label="Spaceship racing near light speed with two clocks"></canvas>
+      <div class="stage-badge " id="relativityBadge">Near light speed</div></div>
+      <div class="controls"><div class="control"><label for="beta">Speed <output id="betaOut">80% of c</output></label>
+<input type="range" id="beta" min="0" max="99" value="80" step="1"><div class="scale"><span>standing still</span><span>99% of light speed</span></div></div><div class="control"><label for="tripYears">Trip time for traveller <output id="tripYearsOut">10 years</output></label>
+<input type="range" id="tripYears" min="1" max="50" value="10" step="1"><div class="scale"><span>1 year</span><span>50 years</span></div></div><div class="control"><label for="shipLength">Ship length at rest <output id="shipLengthOut">100 m</output></label>
+<input type="range" id="shipLength" min="10" max="500" value="100" step="10"><div class="scale"><span>10 m</span><span>500 m</span></div></div><div class="control"><span class="control-label">Try a speed</span><div class="chips"><button type="button" class="chip" data-preset="rel-car">Fast car feel</button><button type="button" class="chip" data-preset="rel-half">Half light speed</button><button type="button" class="chip" data-preset="rel-near">Near light speed</button></div></div><div class="control-actions"><button type="button" class="btn btn-primary btn-big" id="raceBtn">Race the ship</button></div></div>
+      <div class="stats" aria-live="polite"><div class="stat accent-terra"><span>Gamma γ</span><strong id="statGamma">—</strong><small>time stretch factor</small></div><div class="stat accent-amber"><span>Years at home</span><strong id="statEarthYears">—</strong><small>while traveller ages less</small></div><div class="stat accent-teal"><span>Ship length seen</span><strong id="statContracted">—</strong><small>along motion</small></div><div class="stat accent-ink"><span>Speed</span><strong id="statRelSpeed">—</strong><small>kilometres per second</small></div></div>
+      <p class="explain" id="relExplain"></p></article>
+<article id="quantum" class="panel" role="tabpanel" aria-labelledby="tab-quantum" hidden>
+      <div class="stage-card"><canvas id="quantCanvas" width="960" height="540" aria-label="Photons hitting a metal plate and freeing electrons"></canvas>
+      <div class="stage-badge teal" id="quantumBadge">Photoelectric bench</div></div>
+      <div class="controls"><div class="control"><label for="wavelength">Light wavelength <output id="wavelengthOut">400 nm</output></label>
+<input type="range" id="wavelength" min="200" max="1200" value="400" step="10"><div class="scale"><span>200 nm ultraviolet</span><span>1200 nm infrared</span></div></div><div class="control"><label for="workFunction">Metal work function <output id="workFunctionOut">2.3 eV</output></label>
+<input type="range" id="workFunction" min="1" max="5" value="2.3" step="0.1"><div class="scale"><span>easy metal</span><span>stubborn metal</span></div></div><div class="control"><label for="intensity">Brightness <output id="intensityOut">50%</output></label>
+<input type="range" id="intensity" min="0" max="100" value="50" step="5"><div class="scale"><span>dim</span><span>bright</span></div></div><div class="control"><span class="control-label">Try a metal</span><div class="chips"><button type="button" class="chip" data-preset="quant-sodium">Sodium</button><button type="button" class="chip" data-preset="quant-zinc">Zinc</button><button type="button" class="chip" data-preset="quant-red">Red light test</button></div></div><div class="control-actions"><button type="button" class="btn btn-teal btn-big" id="photonBtn">Fire photons</button></div></div>
+      <div class="stats" aria-live="polite"><div class="stat accent-terra"><span>Photon energy</span><strong id="statPhoton">—</strong><small>each packet of light</small></div><div class="stat accent-amber"><span>Fastest electron</span><strong id="statElectron">—</strong><small>extra energy left</small></div><div class="stat accent-teal"><span>Electrons out</span><strong id="statEmission">—</strong><small>per second, scaled</small></div><div class="stat accent-ink"><span>Light region</span><strong id="statRegion">—</strong><small>where on spectrum</small></div></div>
+      <p class="explain" id="quantExplain"></p></article>
   </section>
+  </div>
 
+  <div class="view" id="view-formulas" data-view-panel="formulas" hidden>
   <section id="formulas" class="formulas">
     <div class="section-head">
       <p class="eyebrow"><span class="dot amber"></span> The maths behind the motion</p>
@@ -410,6 +510,12 @@
         <p class="formula">PV = nRT</p>
         <p>Pressure, volume, amount and temperature are locked together. Heat it or squeeze it, and the pressure has to answer.</p>
       </div>
+<div class="formula-card"><h3>Newton’s second law</h3><p class="formula">F = m × a</p><p>Net force divided by mass is acceleration. Friction is a force too, and it always fights the motion.</p></div>
+<div class="formula-card"><h3>Solenoid field</h3><p class="formula">B = μ₀NI / L</p><p>More turns and more current make a stronger electromagnet. That is how motors, relays and scrapyard cranes work.</p></div>
+<div class="formula-card"><h3>Sound wavelength</h3><p class="formula">λ = v / f</p><p>High pitch means short waves. Loudness falls about 6 decibels every time distance doubles.</p></div>
+<div class="formula-card"><h3>Buoyancy</h3><p class="formula">F = ρVg</p><p>The upward push equals the weight of fluid pushed aside. Less dense than the fluid, you float.</p></div>
+<div class="formula-card"><h3>Time dilation</h3><p class="formula">γ = 1/√(1−v²/c²)</p><p>Near light speed, moving clocks tick slower and lengths shrink along the motion. GPS satellites correct for this daily.</p></div>
+<div class="formula-card"><h3>Photon energy</h3><p class="formula">E = hf</p><p>Light comes in packets. One photon must carry enough energy alone to free an electron, brightness cannot gang up.</p></div>
       <div class="formula-card">
         <h3>Electrical power</h3>
         <p class="formula">P = V × I</p>
@@ -417,11 +523,18 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <section class="honest">
+  <div class="view" id="view-about" data-view-panel="about" hidden>
+  <section class="honest" id="about">
     <h2>Honest limits</h2>
-    <p>PhysicsLab teaches the ideas, it does not replace a real laboratory. The projectile ignores air resistance, so a real ball lands a little shorter. The circuit uses ideal wires and a perfect battery. The wave is a perfect sine wave with no damping, the lens is thin with no distortion, and the gas is ideal, so real gases at very high pressure or very low temperature drift from PV = nRT. Use it to build intuition before you touch real equipment, and always follow your teacher's safety rules with real circuits.</p>
+    <p>PhysicsLab teaches the ideas, it does not replace a real laboratory. The projectile ignores air resistance, so a real ball lands a little shorter. The circuit uses ideal wires and a perfect battery. The wave is a perfect sine wave with no damping, the lens is thin with no distortion, and the gas is ideal. The cart uses simple friction, the coil field is the ideal solenoid formula, sound spreads evenly with no walls, fluids are still and incompressible, relativity ignores gravity, and the quantum bench shows the photoelectric effect only. Use it to build intuition before you touch real equipment, and always follow your teacher's safety rules with real circuits and loud sounds.</p>
+    <div class="about-grid">
+      <div><h3>How to use the app</h3><p>Home holds the topic sections. Lab holds the eleven benches. Formulas collects the maths. This About section states the limits plainly. Your exploration progress fills as you open topics.</p></div>
+      <div><h3>Built for students</h3><p>Made by Joseph Olaniyi for STEM For Tomorrow, for students whose schools have no working laboratory. No sign up, no tracking, works offline after first load.</p></div>
+    </div>
   </section>
+  </div>
 </main>
 
 <footer class="footer">
@@ -432,17 +545,20 @@
     <div><strong>PhysicsLab</strong><p>See physics move.</p></div>
   </div>
   <nav aria-label="Footer">
-    <a href="#projectile">Projectile</a>
-    <a href="#circuit">Circuit</a>
-    <a href="#waves">Waves</a>
-    <a href="#optics">Optics</a>
-    <a href="#thermo">Thermo</a>
-    <a href="#formulas">Formulas</a>
-    <a href="#top">Back to top</a>
+    <a href="#home" data-view-link="home">Home</a><a href="#lab" data-view-link="lab">Lab</a>
+    <a href="#formulas" data-view-link="formulas">Formulas</a><a href="#about" data-view-link="about">About</a>
   </nav>
   <p class="footer-note">Built for STEM For Tomorrow by Joseph Olaniyi. Free for every student, no sign up.</p>
 </footer>
 
+</div>
+<nav class="bottom-nav" aria-label="App sections">
+  <button type="button" class="bottom-link is-active" data-view="home"><span aria-hidden="true">⌂</span>Home</button>
+  <button type="button" class="bottom-link" data-view="lab"><span aria-hidden="true">⚗</span>Lab</button>
+  <button type="button" class="bottom-link" data-view="formulas"><span aria-hidden="true">∑</span>Formulas</button>
+  <button type="button" class="bottom-link" data-view="about"><span aria-hidden="true">ⓘ</span>About</button>
+</nav>
+</div>
 <script src="logic.js"></script>
 <script src="app.js"></script>
 </body>

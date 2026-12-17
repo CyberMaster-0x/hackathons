@@ -211,3 +211,105 @@ test('new module explanations mention key numbers', () => {
   assert.match(L.explainLens(L.lens(15, 45, 6)), /22\.5 cm/);
   assert.match(L.explainGas(L.gas(1, 300, 25)), /kPa/);
 });
+
+test('mechanics: F = ma after friction, distance and energy', () => {
+  const m = L.mechanics(10, 100, 0.2, 4);
+  assert.ok(near(m.weight, 98.1, 0.01));
+  assert.ok(near(m.friction, 19.62, 0.01));
+  assert.ok(near(m.netForce, 80.38, 0.01));
+  assert.ok(near(m.acceleration, 8.038, 0.001));
+  assert.ok(near(m.velocity, 32.152, 0.01));
+  assert.ok(near(m.distance, 64.304, 0.01));
+  assert.ok(near(m.kineticEnergy, 0.5 * 10 * m.velocity ** 2, 0.1));
+  assert.ok(m.moving);
+});
+
+test('mechanics: weak push cannot beat static friction', () => {
+  const m = L.mechanics(50, 40, 0.4, 5);
+  assert.strictEqual(m.moving, false);
+  assert.strictEqual(m.acceleration, 0);
+  assert.strictEqual(m.distance, 0);
+  assert.match(L.explainMechanics(m), /stays put/);
+  // heavier cart, same push, slower acceleration
+  assert.ok(L.mechanics(20, 200, 0, 1).acceleration < L.mechanics(10, 200, 0, 1).acceleration);
+});
+
+test('magnetism: solenoid field scales with turns and current', () => {
+  const a = L.magnetism(2, 200, 10, 20, 90);
+  assert.ok(near(a.fieldT, L.MU0 * 200 * 2 / 0.1, 1e-9));
+  assert.ok(near(a.fieldMT, 5.03, 0.01));
+  assert.ok(near(L.magnetism(4, 200, 10, 20, 90).fieldT, a.fieldT * 2, 1e-9));
+  assert.ok(near(L.magnetism(2, 400, 10, 20, 90).fieldT, a.fieldT * 2, 1e-9));
+  assert.ok(a.earthFields > 90);
+});
+
+test('magnetism: wire force is max at 90 degrees, zero parallel', () => {
+  const max = L.magnetism(2, 200, 10, 20, 90);
+  assert.ok(near(max.forceN, max.fieldT * 2 * 0.2, 1e-9));
+  assert.ok(near(L.magnetism(2, 200, 10, 20, 0).forceN, 0, 1e-12));
+  assert.ok(L.magnetism(2, 200, 10, 20, 30).forceN < max.forceN);
+});
+
+test('sound: wavelength, period and inverse square decibels', () => {
+  const s = L.sound(343, 90, 1, 343);
+  assert.ok(near(s.wavelength, 1, 0.001));
+  assert.ok(near(s.levelDb, 90));
+  assert.ok(near(L.sound(343, 90, 2, 343).levelDb, 90 - 6.02, 0.01));
+  assert.ok(near(L.sound(343, 90, 10, 343).levelDb, 70, 0.01));
+  assert.strictEqual(L.sound(440, 80, 5, 343).band, 'midrange, where voices live');
+  assert.ok(L.sound(1000, 80, 5, 343).wavelength < L.sound(100, 80, 5, 343).wavelength);
+});
+
+test('fluids: pressure grows with depth, buoyancy decides floating', () => {
+  const f = L.fluids(1000, 10, 600, 2);
+  assert.ok(near(f.pressureKPa, 98.1, 0.1));
+  assert.ok(near(f.buoyancyN, 19.62, 0.01));
+  assert.ok(f.floats && near(f.submergedFraction, 0.6, 0.001));
+  const rock = L.fluids(1000, 10, 2700, 2);
+  assert.strictEqual(rock.floats, false);
+  assert.ok(rock.netForceN < 0);
+  assert.ok(near(L.fluids(1000, 20, 600, 2).pressureKPa, f.pressureKPa * 2, 0.1));
+  // same object floats higher in denser fluid
+  assert.ok(L.fluids(1200, 1, 600, 2).submergedFraction < f.submergedFraction);
+});
+
+test('relativity: gamma, time dilation and length contraction', () => {
+  const slow = L.relativity(0.1, 10, 100, 1);
+  assert.ok(near(slow.gamma, 1.005, 0.001));
+  const fast = L.relativity(0.8, 10, 100, 1);
+  assert.ok(near(fast.gamma, 5 / 3, 0.001));
+  assert.ok(near(fast.earthYears, 16.667, 0.01));
+  assert.ok(near(fast.contractedLengthM, 60, 0.01));
+  assert.ok(fast.kineticEnergyJ > slow.kineticEnergyJ * 50);
+  assert.ok(near(L.relativity(0, 10, 100, 1).gamma, 1));
+  assert.match(L.explainRelativity(fast), /gamma is 1\.67/);
+});
+
+test('quantum: photon energy E = hc/lambda in electronvolts', () => {
+  const q = L.quantum(500, 2.0, 5);
+  assert.ok(near(q.energyEv, 2.48, 0.01), q.energyEv);
+  assert.ok(q.emits && near(q.maxKineticEv, 0.48, 0.01));
+  assert.strictEqual(q.region, 'visible light');
+  assert.ok(L.quantum(250, 2.0, 5).energyEv > q.energyEv * 1.9);
+});
+
+test('quantum: below threshold no emission however bright', () => {
+  const dim = L.quantum(900, 2.3, 1);
+  const bright = L.quantum(900, 2.3, 100);
+  assert.strictEqual(dim.emits, false);
+  assert.strictEqual(bright.emits, false);
+  assert.strictEqual(bright.electronsPerSecond, 0);
+  assert.ok(dim.thresholdNm < 900 && dim.thresholdNm > 500);
+  assert.match(L.explainQuantum(bright), /too weak/);
+  // brighter above threshold: more electrons, same max energy
+  const a = L.quantum(400, 2.3, 2), b = L.quantum(400, 2.3, 20);
+  assert.ok(b.electronsPerSecond > a.electronsPerSecond);
+  assert.ok(near(a.maxKineticEv, b.maxKineticEv, 1e-9));
+});
+
+test('new topic explanations mention key numbers', () => {
+  assert.match(L.explainMechanics(L.mechanics(10, 100, 0.2, 4)), /net force/);
+  assert.match(L.explainMagnetism(L.magnetism(2, 200, 10, 20, 90)), /millitesla/);
+  assert.match(L.explainSound(L.sound(440, 90, 4, 343)), /decibels/);
+  assert.match(L.explainFluids(L.fluids(1000, 5, 600, 2)), /floats/);
+});
