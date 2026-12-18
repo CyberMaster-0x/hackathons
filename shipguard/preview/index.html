@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShipGuard — Release Risk Radar for Jira</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#eef1f5;color:#101828}
+header{background:#0b1f3a;color:#fff;padding:28px 5vw}header h1{margin:0;font-size:clamp(28px,4vw,44px)}header p{color:#d6e2f2;font-weight:600;max-width:760px;line-height:1.5}
+main{max-width:1100px;margin:auto;padding:24px 5vw 60px}.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #cfd8e3;border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(16,24,40,.07)}
+.score{font-size:72px;font-weight:900;line-height:1}.verdict{font-size:26px;font-weight:900;color:#c81e1e}.ok{color:#067647}.warn{color:#b54708}
+.risk{border-left:6px solid #c81e1e;padding:12px 14px;margin:12px 0;background:#fff7f7;border-radius:10px}.risk.med{border-color:#dc8a03;background:#fffaf0}
+.key{font-family:ui-monospace,monospace;font-weight:800}button{background:#c81e1e;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:800;cursor:pointer;width:100%}
+label{display:block;font-weight:700;margin:12px 0}select{width:100%;padding:10px;border-radius:8px;border:1px solid #98a2b3;font-weight:700}
+.small{color:#344054;font-weight:600;line-height:1.5}li{margin:8px 0;font-weight:600}
+</style></head><body>
+<header><h1>ShipGuard Release Risk Radar</h1><p>Inside Jira, ShipGuard answers one question before a release: what is most likely to block us, who owns it, and what happens next? Clear rules, real evidence, one click to a mitigation checklist. This preview uses sample data. The Forge app reads live Jira issues.</p></header>
+<main><div class="grid">
+<section class="card"><div class="small">FRIDAY RELEASE · SAMPLE PROJECT PAY</div><div class="score" id="score">38</div><div class="verdict" id="verdict">Do not ship yet</div>
+<p class="small" id="counts"></p>
+<label>Try a scenario<select id="scenario"><option value="risky">Friday as it stands</option><option value="fixed">After owners and fixes</option><option value="clean">Clean release</option></select></label>
+<button id="checklistBtn">Create mitigation checklist</button><ul id="checklist"></ul></section>
+<section class="card"><h2>What can block this release</h2><div id="risks"></div>
+<h2>Scoring rules your team controls</h2><p class="small">Critical bug with no owner −18 · Open incident −12 · Critical bug −10 · Blocked −8 · Overdue −7 · Stale over 5 days −5 · No acceptance criteria −4 · Done with no test notes −3. Caps stop one noisy rule burying the verdict. No paid AI key is needed for the verdict, and the Rovo agent uses the same engine, so its answer always matches this page.</p></section>
+</div></main>
+<script>
+const scenarios={
+risky:[['PAY-101','critical','Card payment fails at checkout','Unassigned','Highest priority bug, still open, and nobody owns it.','Assign an owner today and agree a fix or rollback plan.',-18],
+['PAY-98','high','Refund flow','Ada','Marked blocked by PAY-90.','Name who can unblock it and set a date.',-8],
+['PAY-87','high','Invoice export','Tunde','Blocked and no update for 8 days.','Ask for a status update or reassign it.',-13],
+['PAY-76','medium','New pricing page','Funmi','No acceptance criteria, so done cannot be checked.','Add acceptance criteria before counting it ready.',-4],
+['PAY-54','high','Tax report','Chidi','Due 3 days ago and still open.','Replan honestly or remove it from the release.',-7],
+['PAY-65','medium','Login fix','Ada','Marked done but has no test notes.','Add test evidence or reopen for verification.',-3],
+['PAY-44','medium','Email receipts','Unassigned','No update for 9 days.','Ask the owner for an update or reassign it.',-5]],
+fixed:[['PAY-98','high','Refund flow','Ada','Still blocked by PAY-90.','Name who can unblock it and set a date.',-8],['PAY-65','medium','Login fix','Ada','Done but no test notes yet.','Add test evidence.',-3]],
+clean:[]};
+function render(name){const risks=scenarios[name];const score=Math.max(0,100+risks.reduce((a,r)=>a+r[6],0));
+document.getElementById('score').textContent=score;
+const v=document.getElementById('verdict');v.textContent=score>=80?'Ship it':score>=55?'Ship with caution':'Do not ship yet';
+v.className='verdict '+(score>=80?'ok':score>=55?'warn':'');
+document.getElementById('counts').textContent=risks.length?`${risks.length} risks found · ${risks.filter(r=>r[1]==='critical').length} critical · every claim linked to an issue and owner.`:'No release risks found by the current rules.';
+document.getElementById('risks').innerHTML=risks.length?risks.map(r=>`<div class="risk ${r[1]==='medium'?'med':''}"><span class="key">${r[0]}</span> <strong>${r[2]}</strong> · Owner: ${r[3]} · ${r[6]} pts<br>${r[4]}<br><em>Next: ${r[5]}</em></div>`).join(''):'<p class="small">Everything is owned, tested, and moving. Ship it.</p>';
+document.getElementById('checklist').innerHTML='';}
+document.getElementById('scenario').addEventListener('change',e=>render(e.target.value));
+document.getElementById('checklistBtn').addEventListener('click',()=>{const risks=scenarios[document.getElementById('scenario').value];
+document.getElementById('checklist').innerHTML=risks.length?risks.map(r=>`<li>☐ ${r[0]} — ${r[5]}</li>`).join(''):'<li>Nothing to mitigate.</li>';});
+render('risky');
+</script></body></html>

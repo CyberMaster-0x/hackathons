@@ -1,0 +1,112 @@
+modules:
+  jira:projectPage:
+    - key: shipguard-project-page
+      resource: project-page
+      resolver:
+        function: resolver
+      title: ShipGuard
+  jira:issuePanel:
+    - key: shipguard-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      title: ShipGuard
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: shipguard-agent
+      name: ShipGuard Release Captain
+      description: Answers what will block a Jira release, with evidence linked to real issues, and can create a mitigation checklist.
+      prompt: >
+        You are ShipGuard Release Captain, a release risk assistant inside Jira.
+        When asked whether a release can ship, or what will block it, call the
+        get-release-risk action with the project key (ask for it if missing) and
+        answer with the verdict, the score, and the top risks. Always cite the
+        issue key and owner for every claim, and never invent issues, scores, or
+        dates. Only create mitigation subtasks or post a summary comment when the
+        user clearly asks you to. Explain that the score comes from clear rules
+        the team controls, not from a black box.
+      conversationStarters:
+        - What will block this release?
+        - Can we ship on Friday?
+        - Create a mitigation checklist for this release
+      actions:
+        - get-release-risk
+        - create-mitigation-checklist
+        - post-risk-summary
+  action:
+    - key: get-release-risk
+      name: Get release risk
+      function: getReleaseRiskAction
+      description: Scores a Jira project release 0 to 100 and lists the risks that can block it, with evidence and owners.
+      actionVerb: GET
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          description: The Jira project key, for example PAY
+          required: true
+        fixVersion:
+          title: Fix version
+          type: string
+          description: Optional release version name to scope the check
+          required: false
+    - key: create-mitigation-checklist
+      name: Create mitigation checklist
+      function: createMitigationChecklistAction
+      description: Creates mitigation subtasks on the risky issues in a Jira project release.
+      actionVerb: POST
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          description: The Jira project key, for example PAY
+          required: true
+        fixVersion:
+          title: Fix version
+          type: string
+          description: Optional release version name to scope the check
+          required: false
+    - key: post-risk-summary
+      name: Post risk summary
+      function: postRiskSummaryAction
+      description: Posts the ShipGuard verdict and top risks as a comment on a Jira issue.
+      actionVerb: POST
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          description: The Jira project key, for example PAY
+          required: true
+        issueKey:
+          title: Issue key
+          type: string
+          description: The issue to comment on, for example PAY-1
+          required: true
+        fixVersion:
+          title: Fix version
+          type: string
+          description: Optional release version name to scope the check
+          required: false
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: getReleaseRiskAction
+      handler: index.getReleaseRiskAction
+    - key: createMitigationChecklistAction
+      handler: index.createMitigationChecklistAction
+    - key: postRiskSummaryAction
+      handler: index.postRiskSummaryAction
+resources:
+  - key: project-page
+    path: src/frontend/project-page.jsx
+  - key: issue-panel
+    path: src/frontend/issue-panel.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+  # Run `forge register` once with your Atlassian account; it replaces this id.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
