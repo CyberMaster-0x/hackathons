@@ -6,6 +6,8 @@
 
   var state = {
     selection: { tv: 1, fan: 1 },
+    overrides: {},       // id -> { watts, hours } entered by the user
+    custom: [],          // gadgets the user added themselves
     mode: 'custom',
     region: 'middle',
     charge: 82,
@@ -24,27 +26,42 @@
   } catch (e) { /* fresh start */ }
 
   function persist() {
-    try { localStorage.setItem('solarsizer', JSON.stringify(state)); } catch (e) {}
+    try {
+      var copy = Object.assign({}, state); delete copy._last;
+      localStorage.setItem('solarsizer', JSON.stringify(copy));
+    } catch (e) {}
   }
 
-  // ---- Appliance picker ----
+  // ---- Gadget picker: quantity, watts each and hours a day are all
+  // editable per gadget, because no two homes have the same TV or fan.
   var appsBox = $('apps');
-  S.APPLIANCES.forEach(function (a) {
-    var div = document.createElement('div');
-    div.className = 'app';
-    div.id = 'app-' + a.id;
-    div.innerHTML =
-      '<span class="ic">' + a.icon + '</span>' +
-      '<span><b>' + a.name + '</b><span class="w">' + a.watts + 'W · about ' + a.hours + ' hrs a day</span></span>' +
-      '<span class="qty"><button aria-label="Remove one ' + a.name + '">−</button>' +
-      '<span class="n">0</span>' +
-      '<button class="plus" aria-label="Add one ' + a.name + '">+</button></span>';
-    var btns = div.querySelectorAll('button');
-    btns[0].onclick = function () { setQty(a.id, (state.selection[a.id] || 0) - 1); };
-    btns[1].onclick = function () { setQty(a.id, (state.selection[a.id] || 0) + 1); };
-    appsBox.appendChild(div);
-  });
+  var cardEls = {};
 
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function figures(def) {
+    var ov = state.overrides[def.id] || {};
+    return {
+      watts: ov.watts != null ? ov.watts : def.watts,
+      hours: ov.hours != null ? ov.hours : def.hours
+    };
+  }
+  function setFigure(id, key, value) {
+    var def = S.allDefinitions(state.custom).filter(function (d) { return d.id === id; })[0];
+    if (!def) return;
+    var clean = key === 'watts'
+      ? S.clamp(Math.round(+value) || def.watts, 1, 10000)
+      : S.clamp(Math.round((+value || 0) * 2) / 2, 0, 24);
+    state.overrides[id] = state.overrides[id] || {};
+    state.overrides[id][key] = clean;
+    // Editing watts or hours on a gadget you have none of means you want it.
+    if (!state.selection[id]) state.selection[id] = 1;
+    state.mode = 'custom';
+    render();
+  }
   function setQty(id, qty) {
     qty = S.clamp(Math.round(qty), 0, 20);
     if (qty) state.selection[id] = qty; else delete state.selection[id];
@@ -52,13 +69,92 @@
     render();
   }
 
+  function buildCards() {
+    appsBox.innerHTML = '';
+    cardEls = {};
+    S.allDefinitions(state.custom).forEach(function (a) {
+      var div = document.createElement('article');
+      div.className = 'gadget';
+      div.id = 'app-' + a.id;
+      div.innerHTML =
+        '<div class="app-top">' +
+          '<span class="ic" aria-hidden="true">' + a.icon + '</span>' +
+          '<span class="app-name"><b>' + esc(a.name) + '</b>' +
+          '<span class="typical">Typical ' + a.watts + 'W · ' + esc(a.range || '') +
+          (a.custom ? ' · added by you' : '') + '</span></span>' +
+          '<span class="editedtag" hidden>Your figures</span>' +
+        '</div>' +
+        '<div class="app-fields">' +
+          '<div class="field qtyfield"><span>How many</span>' +
+            '<span class="qty"><button type="button" data-act="minus" aria-label="Remove one ' + esc(a.name) + '">−</button>' +
+            '<span class="n">0</span>' +
+            '<button type="button" class="plus" data-act="plus" aria-label="Add one ' + esc(a.name) + '">+</button></span></div>' +
+          '<label class="field"><span>Watts each</span>' +
+            '<span class="numwrap"><input class="watts-in" type="number" min="1" max="10000" step="1" inputmode="numeric" aria-label="Watts each for ' + esc(a.name) + '"><i>W</i></span></label>' +
+          '<label class="field"><span>Hours a day</span>' +
+            '<span class="numwrap"><input class="hours-in" type="number" min="0" max="24" step="0.5" inputmode="decimal" aria-label="Hours a day for ' + esc(a.name) + '"><i>hrs</i></span></label>' +
+        '</div>' +
+        '<div class="app-foot"><span class="linetotal"></span>' +
+          (a.custom
+            ? '<button type="button" class="minibtn danger" data-act="remove">Remove gadget</button>'
+            : '<button type="button" class="minibtn" data-act="reset" hidden>Back to typical</button>') +
+        '</div>';
+      div.querySelector('[data-act="minus"]').onclick = function () { setQty(a.id, (state.selection[a.id] || 0) - 1); };
+      div.querySelector('[data-act="plus"]').onclick = function () { setQty(a.id, (state.selection[a.id] || 0) + 1); };
+      var wIn = div.querySelector('.watts-in'), hIn = div.querySelector('.hours-in');
+      wIn.addEventListener('input', function () { if (wIn.value !== '') setFigure(a.id, 'watts', wIn.value); });
+      hIn.addEventListener('input', function () { if (hIn.value !== '') setFigure(a.id, 'hours', hIn.value); });
+      wIn.addEventListener('change', function () { render(); });
+      hIn.addEventListener('change', function () { render(); });
+      var reset = div.querySelector('[data-act="reset"]');
+      if (reset) reset.onclick = function () { delete state.overrides[a.id]; render(); };
+      var remove = div.querySelector('[data-act="remove"]');
+      if (remove) remove.onclick = function () {
+        state.custom = state.custom.filter(function (c) { return c.id !== a.id; });
+        delete state.selection[a.id]; delete state.overrides[a.id];
+        buildCards(); render();
+      };
+      appsBox.appendChild(div);
+      cardEls[a.id] = div;
+    });
+  }
+  buildCards();
+
   var modeBtns = document.querySelectorAll('#modes button');
   modeBtns.forEach(function (b) {
     b.onclick = function () {
       state.mode = b.dataset.mode;
+      // Presets set quantities only. The user's own watts and hours stay.
       state.selection = Object.assign({}, S.MODES[state.mode]);
       render();
     };
+  });
+
+  $('resetFigures').onclick = function () {
+    state.overrides = {};
+    render();
+  };
+
+  $('addGadget').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = $('customName').value.trim();
+    var watts = Math.round(+$('customWatts').value);
+    var qty = S.clamp(Math.round(+$('customQty').value) || 1, 1, 20);
+    var hours = S.clamp(Math.round((+$('customHours').value || 0) * 2) / 2, 0, 24);
+    if (!name || !watts) {
+      $('customMsg').textContent = 'Please give the gadget a name and its watts, for example Microwave and 1200.';
+      return;
+    }
+    var id = 'custom-' + Date.now().toString(36);
+    state.custom.push({ id: id, name: name, icon: '🔌', watts: S.clamp(watts, 1, 10000), hours: hours, motor: $('customMotor').checked });
+    state.selection[id] = qty;
+    state.mode = 'custom';
+    $('customName').value = ''; $('customWatts').value = '';
+    $('customQty').value = 1; $('customHours').value = 1; $('customMotor').checked = false;
+    $('customMsg').textContent = name + ' added at ' + watts + 'W each. It is in your load now.';
+    buildCards(); render();
+    var card = cardEls[id];
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   // ---- Battery size tester ----
@@ -131,7 +227,8 @@
   function render() {
     var region = S.REGIONS[state.region] || S.REGIONS.middle;
     var r = S.sizeSystem({
-      selection: state.selection, sunHours: region.sunHours,
+      selection: state.selection, overrides: state.overrides, custom: state.custom,
+      sunHours: region.sunHours,
       backupHours: state.backup, nepaHours: state.nepa
     });
     var hours = S.runtimeHours(r.loadW, state.batteryTest, state.charge);
@@ -139,12 +236,27 @@
       genHoursPerDay: state.genHours, fuelPricePerLitre: state.fuelPrice, costMid: r.costMid
     });
 
-    // Picker state
-    S.APPLIANCES.forEach(function (a) {
-      var div = $('app-' + a.id);
+    // Picker state. Never rewrite an input the user is typing in.
+    S.allDefinitions(state.custom).forEach(function (a) {
+      var div = cardEls[a.id];
+      if (!div) return;
       var qty = state.selection[a.id] || 0;
+      var fig = figures(a);
+      var edited = fig.watts !== a.watts || fig.hours !== a.hours;
       div.classList.toggle('off', !qty);
+      div.classList.toggle('edited', edited);
       div.querySelector('.n').textContent = qty;
+      var wIn = div.querySelector('.watts-in'), hIn = div.querySelector('.hours-in');
+      if (document.activeElement !== wIn) wIn.value = fig.watts;
+      if (document.activeElement !== hIn) hIn.value = fig.hours;
+      div.querySelector('.editedtag').hidden = !edited;
+      var reset = div.querySelector('[data-act="reset"]');
+      if (reset) reset.hidden = !edited;
+      var totalW = qty * fig.watts;
+      div.querySelector('.linetotal').textContent = qty
+        ? qty + ' × ' + fig.watts + 'W = ' + totalW + 'W · ' +
+          (totalW * fig.hours / 1000).toFixed(2) + ' kWh a day'
+        : 'Not in your load. Tap + to add it.';
     });
     modeBtns.forEach(function (b) { b.classList.toggle('on', b.dataset.mode === state.mode); });
     battBox.querySelectorAll('button').forEach(function (b) {
@@ -162,6 +274,11 @@
     $('hours').textContent = fmtHours(hours);
     $('meter').style.width = state.charge + '%';
     $('load').textContent = r.loadW + 'W';
+    $('loadLine').textContent = r.items.length
+      ? r.items.map(function (it) {
+          return it.name + ' ' + it.qty + ' × ' + it.unitWatts + 'W';
+        }).join(', ') + ', at the watts you entered.'
+      : 'Pick a gadget and enter its real watts to see your hours.';
     $('battLabel').textContent = state.batteryTest + ' kWh lithium';
     $('panelsLabel').textContent = r.panels ? r.panels + ' × 550W' : '—';
     $('inverterLabel').textContent = r.inverterKva ? r.inverterKva + ' kVA' : '—';
@@ -195,10 +312,10 @@
     var maxDaily = r.items.length ? r.items[0].dailyWh : 1;
     $('breakdown').innerHTML = r.items.map(function (it) {
       return '<tr><td>' + it.icon + ' ' + it.name + (it.qty > 1 ? ' ×' + it.qty : '') + '</td>' +
-        '<td class="r">' + it.watts + 'W</td><td class="r">' + it.hours + '</td>' +
+        '<td class="r">' + it.unitWatts + 'W × ' + it.qty + ' = ' + it.watts + 'W</td><td class="r">' + it.hours + '</td>' +
         '<td class="r">' + (it.dailyWh / 1000).toFixed(2) + '</td>' +
         '<td><div class="bar"><i style="width:' + Math.round(it.dailyWh / maxDaily * 100) + '%"></i></div></td></tr>';
-    }).join('') || '<tr><td colspan="5">Nothing picked yet. Tap plus on an item above.</td></tr>';
+    }).join('') || '<tr><td colspan="5">Nothing picked yet. Tap plus on a gadget in the Size section.</td></tr>';
     $('planSummary').innerHTML = r.loadW
       ? '<b>Your plan:</b> ' + r.panels + ' × 550W panels, ' + r.batteryKwh + ' kWh lithium battery, ' +
         r.inverterKva + ' kVA hybrid inverter. Daily need about ' + r.dailyKwh.toFixed(1) +
@@ -253,8 +370,9 @@
       '',
       'What I want to power:',
       r.items.map(function (it) {
-        return '- ' + it.name + ' x' + it.qty + ' (' + it.watts + 'W, about ' +
-          (it.dailyWh / 1000).toFixed(2) + ' kWh a day)';
+        return '- ' + it.name + ' x' + it.qty + ' at ' + it.unitWatts + 'W each = ' +
+          it.watts + 'W, ' + it.hours + ' hours a day, about ' +
+          (it.dailyWh / 1000).toFixed(2) + ' kWh a day';
       }).join('\n'),
       '',
       'Load right now: ' + r.loadW + 'W',

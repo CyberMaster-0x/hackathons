@@ -9,16 +9,16 @@
   // Nigerian home appliances: typical watts, typical hours used per day,
   // motor = pulls extra power when it starts (surge), mode = preset group.
   var APPLIANCES = [
-    { id: 'tv',      icon: '📺', name: 'TV and decoder',      watts: 72,  hours: 8,  motor: false, mode: 'essential' },
-    { id: 'fan',     icon: '🌀', name: 'Standing fan',        watts: 60,  hours: 12, motor: true,  mode: 'essential' },
-    { id: 'lights',  icon: '💡', name: 'LED bulbs (set of 8)', watts: 72, hours: 8,  motor: false, mode: 'essential' },
-    { id: 'laptop',  icon: '💻', name: 'Laptop and phones',   watts: 80,  hours: 8,  motor: false, mode: 'essential' },
-    { id: 'fridge',  icon: '🧊', name: 'Fridge',              watts: 150, hours: 14, motor: true,  mode: 'comfort' },
-    { id: 'freezer', icon: '❄️', name: 'Deep freezer',        watts: 200, hours: 14, motor: true,  mode: 'comfort' },
-    { id: 'washer',  icon: '👕', name: 'Washing machine',     watts: 500, hours: 1,  motor: true,  mode: 'comfort' },
-    { id: 'blender', icon: '🥤', name: 'Blender',             watts: 400, hours: 0.5, motor: true, mode: 'comfort' },
-    { id: 'pump',    icon: '💧', name: 'Pumping machine',     watts: 650, hours: 1,  motor: true,  mode: 'full' },
-    { id: 'ac',      icon: '🌡️', name: 'Air conditioner 1hp', watts: 900, hours: 6,  motor: true,  mode: 'full' }
+    { id: 'tv',      icon: '📺', name: 'TV and decoder',      watts: 72,  hours: 8,  range: '30–180W', motor: false, mode: 'essential' },
+    { id: 'fan',     icon: '🌀', name: 'Standing fan',        watts: 60,  hours: 12, range: '25–100W', motor: true,  mode: 'essential' },
+    { id: 'lights',  icon: '💡', name: 'LED bulbs (set of 8)', watts: 72, hours: 8,  range: '40–120W per set', motor: false, mode: 'essential' },
+    { id: 'laptop',  icon: '💻', name: 'Laptop and phones',   watts: 80,  hours: 8,  range: '40–150W', motor: false, mode: 'essential' },
+    { id: 'fridge',  icon: '🧊', name: 'Fridge',              watts: 150, hours: 14, range: '80–300W', motor: true,  mode: 'comfort' },
+    { id: 'freezer', icon: '❄️', name: 'Deep freezer',        watts: 200, hours: 14, range: '100–400W', motor: true,  mode: 'comfort' },
+    { id: 'washer',  icon: '👕', name: 'Washing machine',     watts: 500, hours: 1,  range: '300–2,000W', motor: true,  mode: 'comfort' },
+    { id: 'blender', icon: '🥤', name: 'Blender',             watts: 400, hours: 0.5, range: '200–1,500W', motor: true, mode: 'comfort' },
+    { id: 'pump',    icon: '💧', name: 'Pumping machine',     watts: 650, hours: 1,  range: '370–1,500W', motor: true,  mode: 'full' },
+    { id: 'ac',      icon: '🌡️', name: 'Air conditioner 1hp', watts: 900, hours: 6,  range: '700–1,500W', motor: true,  mode: 'full' }
   ];
 
   var MODES = {
@@ -56,26 +56,66 @@
     return null;
   }
 
-  // selection: { applianceId: quantity }. Returns load, daily energy, surge.
-  function loadSummary(selection) {
+  // A gadget can be entered three ways, and all three must agree:
+  //   selection: { tv: 1 }                                  quantity only
+  //   selection: { tv: { qty: 2, watts: 120, hours: 5 } }   your own figures
+  //   loadSummary({ tv: 1 }, { tv: { watts: 120 } })        overrides map
+  // Custom gadgets (not in APPLIANCES) arrive as definitions in the third
+  // argument: [{ id, name, icon, watts, hours, motor }], selected by id.
+  // Watts are per gadget, never a fixed total: two 120W TVs are 240W.
+  function normaliseEntry(raw, override, def) {
+    var entry = (raw && typeof raw === 'object') ? raw : { qty: raw };
+    var ov = override || {};
+    function pick(key, fallback) {
+      if (ov[key] != null && ov[key] !== '') return ov[key];
+      if (entry[key] != null && entry[key] !== '') return entry[key];
+      return fallback;
+    }
+    return {
+      qty: clamp(Math.round(+pick('qty', 0)) || 0, 0, 20),
+      watts: clamp(Math.round(+pick('watts', def.watts)) || def.watts, 1, 10000),
+      hours: clamp(Math.round((+pick('hours', def.hours) || 0) * 2) / 2, 0, 24)
+    };
+  }
+
+  function allDefinitions(custom) {
+    var defs = APPLIANCES.slice();
+    (custom || []).forEach(function (c) {
+      if (!c || !c.id || appliance(c.id)) return;
+      defs.push({
+        id: String(c.id), icon: c.icon || '🔌',
+        name: String(c.name || 'My gadget').slice(0, 48),
+        watts: clamp(Math.round(+c.watts) || 100, 1, 10000),
+        hours: clamp(+c.hours || 0, 0, 24),
+        range: 'your gadget', motor: !!c.motor, custom: true
+      });
+    });
+    return defs;
+  }
+
+  // Returns load, daily energy, surge and per item detail using the
+  // wattage and hours the user actually entered for each gadget.
+  function loadSummary(selection, overrides, custom) {
     var loadW = 0, dailyWh = 0, biggestMotorW = 0, items = [];
-    APPLIANCES.forEach(function (a) {
-      var qty = clamp(Math.round(+((selection || {})[a.id]) || 0), 0, 20);
-      if (!qty) return;
-      var w = a.watts * qty;
-      loadW += w;
-      dailyWh += w * a.hours;
+    allDefinitions(custom).forEach(function (a) {
+      var e = normaliseEntry((selection || {})[a.id], (overrides || {})[a.id], a);
+      if (!e.qty) return;
+      var totalW = e.watts * e.qty;
+      loadW += totalW;
+      dailyWh += totalW * e.hours;
       // Motors do not all start in the same second. The inverter must
       // survive the single biggest motor starting on top of the load.
-      if (a.motor) biggestMotorW = Math.max(biggestMotorW, a.watts);
+      // That is one gadget at the user's own wattage, not the quantity.
+      if (a.motor) biggestMotorW = Math.max(biggestMotorW, e.watts);
+      items.push({
+        id: a.id, name: a.name, icon: a.icon, qty: e.qty,
+        unitWatts: e.watts, watts: totalW, hours: e.hours,
+        dailyWh: totalW * e.hours, custom: !!a.custom,
+        typicalWatts: a.watts, typicalHours: a.hours,
+        edited: e.watts !== a.watts || e.hours !== a.hours
+      });
     });
     var surgeW = loadW + biggestMotorW * (SURGE_FACTOR - 1);
-    APPLIANCES.forEach(function (a) {
-      var qty = clamp(Math.round(+((selection || {})[a.id]) || 0), 0, 20);
-      if (!qty) return;
-      var w = a.watts * qty;
-      items.push({ id: a.id, name: a.name, icon: a.icon, qty: qty, watts: w, hours: a.hours, dailyWh: w * a.hours });
-    });
     items.sort(function (x, y) { return y.dailyWh - x.dailyWh; });
     return { loadW: loadW, dailyWh: dailyWh, dailyKwh: dailyWh / 1000, surgeW: surgeW, items: items };
   }
@@ -100,7 +140,7 @@
   // Full sizing: panels, battery, inverter, cost range.
   function sizeSystem(opts) {
     opts = opts || {};
-    var sum = loadSummary(opts.selection);
+    var sum = loadSummary(opts.selection, opts.overrides, opts.custom);
     var sunHours = clamp(+opts.sunHours || 5.2, 2, 8);
     var backupHours = clamp(+opts.backupHours || 8, 1, 24);
     var nepaHours = clamp(+opts.nepaHours == null ? 6 : +opts.nepaHours, 0, 24);
@@ -175,6 +215,7 @@
     PANEL_WATTS: PANEL_WATTS, BATTERY_SIZES_KWH: BATTERY_SIZES_KWH,
     INVERTER_SIZES_KVA: INVERTER_SIZES_KVA,
     clamp: clamp, round: round, appliance: appliance,
+    normaliseEntry: normaliseEntry, allDefinitions: allDefinitions,
     loadSummary: loadSummary, runtimeHours: runtimeHours,
     sizeSystem: sizeSystem, savings: savings, sunFraction: sunFraction,
     formatNaira: formatNaira, formatNairaFull: formatNairaFull

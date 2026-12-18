@@ -9,11 +9,15 @@ numbers yourself first.
 
 ## What it does
 
-Pick what you want to power, with quantities, from Nigerian home appliances
-with typical wattages filled in: TV and decoder, standing fan, LED bulbs,
-fridge, deep freezer, pumping machine, air conditioner, washing machine,
-blender, laptop and phones. Essential, Comfort and Full house presets set a
-starting point.
+Pick what you want to power from Nigerian home appliances: TV and decoder,
+standing fan, LED bulbs, fridge, deep freezer, pumping machine, air
+conditioner, washing machine, blender, laptop and phones. Nothing is fixed.
+For every gadget you set how many you have, the watts written on your own
+gadget, and how many hours a day you use it, because a small TV can be 45W
+and a big one 150W. Typical figures are only a starting point, each card
+shows the usual range, and you can add your own gadget with its real watts.
+Essential, Comfort and Full house presets set quantities only, and your own
+watts and hours stay.
 
 The battery runtime tracker is the heart of it. Turn things on and off and
 the hours update at once, the way a real power station display does. TV and
@@ -50,8 +54,9 @@ Pure sizing maths lives in `logic.js`, shared between the browser and Node.
 node tests/logic.test.js
 ```
 
-20 tests cover the runtime tracker examples, load and surge maths, panel,
-battery and inverter sizing, cost ranges, generator savings and payback.
+29 tests cover the runtime tracker examples, load and surge maths, panel,
+battery and inverter sizing, editable wattage, quantity and hours per
+gadget, custom gadgets, cost ranges, generator savings and payback.
 
 ## Honest limits
 

@@ -87,40 +87,81 @@
 </div>
 </section>
 <section class="page" data-page="size">
-<h2 class="sec" style="margin-top:6px">Size my system</h2>
-<div class="grid" id="size">
-  <section class="card">
-    <h2>What do you want to power?</h2>
-    <p class="sub">Tap plus and minus on each item. The battery hours, panels and price update at once, the way a real power station display does. TV and fan together last far longer than TV, three fans and lights, and you will see it happen.</p>
-    <div class="mode" id="modes">
-      <button data-mode="essential" class="on">Essential</button>
-      <button data-mode="comfort">Comfort</button>
-      <button data-mode="full">Full house</button>
+<div class="sizehead">
+  <div>
+    <span class="kicker">✎ Your gadgets, your real watts</span>
+    <h2 class="sec">Size my system</h2>
+    <p class="sub">No two homes have the same gadgets. A small TV can be 45W and a big one 150W, so nothing here is fixed. For every gadget, set how many you have, the watts written on <b>your own</b> gadget, and how many hours a day you use it. The battery hours, panels and price follow your figures at once.</p>
+  </div>
+  <div class="labeltip" role="note">
+    <b>Where do I find the watts?</b>
+    <span>Check the sticker at the back of the gadget, or its carton. It says something like <b>120W</b>. Type that number in. If you do not know it, leave the typical figure and adjust it later.</span>
+  </div>
+</div>
+
+<div class="modebar">
+  <div>
+    <b>Start from a preset, then make it yours</b>
+    <span>Presets only set quantities. Your own watts and hours stay.</span>
+  </div>
+  <div class="mode" id="modes">
+    <button data-mode="essential">Essential</button>
+    <button data-mode="comfort">Comfort</button>
+    <button data-mode="full">Full house</button>
+  </div>
+  <button class="ghostbtn" id="resetFigures" type="button">Reset watts and hours</button>
+</div>
+
+<div class="grid sizegrid" id="size">
+  <section class="card sizecard">
+    <div class="cardhead">
+      <h2>What do you want to power?</h2>
+      <p class="sub">Each card is one gadget. Quantity, watts each and hours a day are all yours to change.</p>
     </div>
     <div class="apps" id="apps"></div>
-    <label for="region">Where do you live? Sun is stronger in the North.</label>
-    <select id="region">
-      <option value="south">South (Lagos, Port Harcourt, Ibadan)</option>
-      <option value="middle" selected>Middle Belt (Abuja, Jos, Ilorin)</option>
-      <option value="north">North (Kano, Kaduna, Maiduguri)</option>
-    </select>
-    <label>Battery charge right now: <span id="chargeVal">82%</span></label>
-    <input type="range" id="charge" min="10" max="100" value="82">
-    <label>Hours of backup you want each day: <span id="backupVal">8 hours</span></label>
-    <input type="range" id="backup" min="4" max="24" value="8">
-    <label>Hours NEPA usually gives you each day: <span id="nepaVal">6 hours</span></label>
-    <input type="range" id="nepa" min="0" max="20" value="6">
+
+    <form class="addgadget" id="addGadget">
+      <h3>＋ Add your own gadget</h3>
+      <p>Not on the list? Add it with its real watts, for example a 350W freezer, a 1,200W microwave or a 25W rechargeable fan.</p>
+      <div class="addgrid">
+        <label>Gadget name<input id="customName" type="text" maxlength="48" placeholder="e.g. Microwave" autocomplete="off"></label>
+        <label>Watts each<input id="customWatts" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="1200"></label>
+        <label>How many<input id="customQty" type="number" min="1" max="20" step="1" inputmode="numeric" value="1"></label>
+        <label>Hours a day<input id="customHours" type="number" min="0" max="24" step="0.5" inputmode="decimal" value="1"></label>
+      </div>
+      <label class="motorcheck"><input id="customMotor" type="checkbox"> It has a motor and pulls extra power when it starts, like a freezer or pumping machine</label>
+      <button class="cta addbtn" type="submit">Add this gadget</button>
+      <p class="formmsg" id="customMsg" aria-live="polite"></p>
+    </form>
+
+    <div class="settings">
+      <h3>Your home and sun</h3>
+      <label for="region">Where do you live? Sun is stronger in the North.</label>
+      <select id="region">
+        <option value="south">South (Lagos, Port Harcourt, Ibadan)</option>
+        <option value="middle" selected>Middle Belt (Abuja, Jos, Ilorin)</option>
+        <option value="north">North (Kano, Kaduna, Maiduguri)</option>
+      </select>
+      <label>Battery charge right now: <span id="chargeVal">82%</span></label>
+      <input type="range" id="charge" min="10" max="100" value="82">
+      <label>Hours of backup you want each day: <span id="backupVal">8 hours</span></label>
+      <input type="range" id="backup" min="4" max="24" value="8">
+      <label>Hours NEPA usually gives you each day: <span id="nepaVal">6 hours</span></label>
+      <input type="range" id="nepa" min="0" max="20" value="6">
+    </div>
   </section>
 
-  <aside class="dark" aria-live="polite">
+  <aside class="dark summary" aria-live="polite">
+    <span class="kicker darkkicker">Live, from your figures</span>
     <h2>Your battery will carry this load for</h2>
     <div class="hours"><span id="hours">25.7</span> <small>hours</small></div>
     <div class="meter"><i id="meter"></i></div>
+    <p class="loadline" id="loadLine">TV and decoder and standing fan, at the watts you entered.</p>
     <div class="row"><span>Load right now</span><b id="load">132W</b></div>
+    <div class="row"><span>Energy a day</span><b id="dailyLabel">3.6 kWh</b></div>
     <div class="row"><span>Battery in this test</span><b id="battLabel">5 kWh lithium</b></div>
     <div class="row"><span>Panels you need</span><b id="panelsLabel">6 × 550W</b></div>
     <div class="row"><span>Inverter you need</span><b id="inverterLabel">3.5 kVA</b></div>
-    <div class="row"><span>Daily need</span><b id="dailyLabel">3.6 kWh</b></div>
     <div class="row"><span>Estimated cost</span><b id="costLabel">₦2.4m to ₦2.9m</b></div>
     <div class="battpick" id="battpick"><span class="lbl">Test a different battery size:</span></div>
     <button class="cta" data-goto="plan">See my full plan</button>
@@ -131,12 +172,12 @@
 </section>
 <section class="page" data-page="plan">
 <h2 class="sec" id="plan" style="margin-top:6px">Your solar plan, explained simply</h2>
-<p class="sub" style="max-width:820px">Every number below comes from the items you picked above. Change anything and the plan changes with it.</p>
+<p class="sub" style="max-width:820px">Every number below comes from the gadgets, watts and hours you entered yourself. Change anything and the plan changes with it.</p>
 <div class="grid">
   <section class="card">
     <h2>Where your power goes each day</h2>
     <p class="sub">The biggest eaters are at the top. If the price is too high, this table shows you what to reduce first.</p>
-    <table><thead><tr><th>Item</th><th class="r">Watts</th><th class="r">Hours a day</th><th class="r">kWh a day</th><th></th></tr></thead>
+    <table><thead><tr><th>Item</th><th class="r">Your watts</th><th class="r">Hours a day</th><th class="r">kWh a day</th><th></th></tr></thead>
     <tbody id="breakdown"></tbody></table>
     <p class="sub" id="planSummary" style="margin-top:16px"></p>
     <button class="cta" id="downloadPlan" style="border:3px solid var(--ink)">Download my plan for an installer</button>

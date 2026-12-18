@@ -100,4 +100,62 @@ test('naira formatting', () => {
   assert.strictEqual(S.formatNairaFull(1234567), '₦1,234,567');
 });
 
+// Editable wattage, quantity and hours per gadget. People own different
+// wattages of the same gadget, so no figure may stay fixed.
+test('user wattage replaces the typical wattage', () => {
+  const s = S.loadSummary({ tv: 1, fan: 1 }, { tv: { watts: 150 }, fan: { watts: 35 } });
+  assert.strictEqual(s.loadW, 185);
+  assert.strictEqual(s.items.find(i => i.id === 'tv').unitWatts, 150);
+});
+test('watts are per gadget, quantity multiplies them', () => {
+  const s = S.loadSummary({ tv: { qty: 2, watts: 120, hours: 5 } });
+  assert.strictEqual(s.loadW, 240);
+  near(s.dailyKwh, 1.2, 0.001, 'two tv daily');
+});
+test('user hours change daily energy, not the instant load', () => {
+  const a = S.loadSummary({ fan: 1 }, { fan: { hours: 12 } });
+  const b = S.loadSummary({ fan: 1 }, { fan: { hours: 4 } });
+  assert.strictEqual(a.loadW, b.loadW);
+  near(a.dailyWh, b.dailyWh * 3, 0.01, 'hours scale energy');
+});
+test('a bigger TV shortens battery runtime', () => {
+  const small = S.loadSummary({ tv: 1 }, { tv: { watts: 45 } });
+  const big = S.loadSummary({ tv: 1 }, { tv: { watts: 180 } });
+  assert.ok(S.runtimeHours(small.loadW, 5, 100) > S.runtimeHours(big.loadW, 5, 100) * 3);
+});
+test('motor surge uses one gadget at the user wattage', () => {
+  const s = S.loadSummary({ pump: 2 }, { pump: { watts: 1000 } });
+  assert.strictEqual(s.loadW, 2000);
+  near(s.surgeW, 2000 + 1000 * 1.5, 0.01, 'surge one motor');
+});
+test('custom gadget joins load, energy and surge', () => {
+  const custom = [{ id: 'custom-1', name: 'Microwave', watts: 1200, hours: 0.5, motor: false }];
+  const s = S.loadSummary({ 'custom-1': 1, tv: 1 }, {}, custom);
+  assert.strictEqual(s.loadW, 1272);
+  near(s.dailyWh, 1200 * 0.5 + 72 * 8, 0.01, 'custom daily');
+  assert.strictEqual(s.items[0].name, 'Microwave');
+});
+test('custom gadget figures stay editable after adding', () => {
+  const custom = [{ id: 'custom-1', name: 'Big freezer', watts: 350, hours: 12, motor: true }];
+  const s = S.loadSummary({ 'custom-1': 2 }, { 'custom-1': { watts: 280, hours: 10 } }, custom);
+  assert.strictEqual(s.loadW, 560);
+  near(s.dailyKwh, 5.6, 0.001, 'edited custom daily');
+});
+test('silly entered figures are clamped, never NaN', () => {
+  const s = S.loadSummary({ tv: { qty: 99, watts: 999999, hours: 99 } });
+  assert.strictEqual(s.loadW, 20 * 10000);
+  assert.ok(s.items[0].hours <= 24 && isFinite(s.dailyWh));
+  const z = S.loadSummary({ tv: { qty: 1, watts: 'abc', hours: 'x' } });
+  assert.strictEqual(z.loadW, 72);
+});
+test('edited figures flow through full sizing', () => {
+  const base = S.sizeSystem({ selection: S.MODES.essential, sunHours: 5.2, backupHours: 8, nepaHours: 6 });
+  const heavy = S.sizeSystem({
+    selection: S.MODES.essential, sunHours: 5.2, backupHours: 8, nepaHours: 6,
+    overrides: { tv: { watts: 200, hours: 14 }, fridge: { watts: 300 } }
+  });
+  assert.ok(heavy.loadW > base.loadW && heavy.dailyKwh > base.dailyKwh);
+  assert.ok(heavy.panels >= base.panels);
+});
+
 console.log(`\n${passed} tests passed`);
