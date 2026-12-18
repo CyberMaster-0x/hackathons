@@ -87,17 +87,38 @@ main>h1.big{font-size:46px;letter-spacing:-1.5px}main>.sub{font-size:20px;color:
 .hero,.issue-grid,.rovo-grid{grid-template-columns:1fr}.verdict{flex-direction:column;align-items:flex-start}.ring{margin:0}
 .brand h1{font-size:34px}.verdict h2{font-size:42px}.release{min-width:0;width:100%}.head{flex-direction:column}
 table th:nth-child(3),table td:nth-child(3){display:none}.evidence,.agent-actions{margin-left:0}}
+
+.topbar nav button{background:none;border:0;color:#dbe7f5;font:inherit;font-weight:800;cursor:pointer;padding:6px 2px}
+.topbar nav button:hover{color:#fff;text-decoration:underline}
+.search input{background:transparent;border:0;outline:0;color:#fff;font:inherit;font-weight:700;width:100%}
+.search input::placeholder{color:#a9bdd3}
+button.avatar{border:0;color:#fff;cursor:pointer;font:inherit}
+button.avatar:hover{outline:3px solid #8ec5ff}
+.create:hover{background:#b42318}
+:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+.menu{position:fixed;top:60px;right:18px;width:320px;background:#fff;border:2px solid #b9c6d6;border-radius:16px;box-shadow:0 18px 44px rgba(8,20,38,.28);padding:20px;z-index:80;display:none}
+.menu.on{display:block}.menu h3{font-size:20px}.menu p{color:#344054;font-weight:700;margin:4px 0 14px;word-break:break-all}
+.menu a,.menu button{display:block;width:100%;text-align:left;background:#eef4fb;border:0;border-radius:10px;padding:12px 14px;margin:8px 0;font-weight:900;color:#0a1628;text-decoration:none;cursor:pointer;font-size:15px}
+.menu a:hover,.menu button:hover{background:#e8f2fe}
+.modal{position:fixed;inset:0;background:rgba(8,20,38,.62);z-index:90;display:none;place-items:center;padding:18px}
+.modal.on{display:grid}
+.dialog{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:30px;box-shadow:0 24px 60px rgba(8,20,38,.4)}
+.dialog h2{font-size:28px;margin-bottom:6px}.dialog p{color:#344054;font-weight:700;margin-bottom:18px;line-height:1.45}
+.dialog label{display:block;font-weight:900;margin:14px 0 6px}
+.dialog input,.dialog select{width:100%;padding:13px 14px;border:2px solid #98a2b3;border-radius:10px;font:inherit;font-weight:700;background:#fff;color:#0a1628}
+.dialog .row{display:flex;gap:12px;margin-top:24px}.dialog .row .redbtn{margin-top:0;flex:1}
+.dialog .row .ghost{flex:0 0 auto}
 </style></head><body>
 <header class="topbar"><div class="grid-icon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="jira">Jira</div>
-<nav><span>Projects</span><span>Filters</span><span>Dashboards</span></nav><div class="sp"></div>
-<div class="search">Search issues</div><button class="create">Create</button><div class="avatar">JO</div></header>
+<nav><button type="button" data-nav="Projects">Projects</button><button type="button" data-nav="Filters">Filters</button><button type="button" data-nav="Dashboards">Dashboards</button></nav><div class="sp"></div>
+<div class="search"><input id="searchBox" type="search" placeholder="Search issues" aria-label="Search issues"></div><button type="button" class="create" id="createBtn">Create</button><button type="button" class="avatar" id="profileBtn" aria-label="Joseph Olaniyi profile menu" aria-haspopup="true">JO</button></header>
 <div class="shell">
 <aside class="side">
   <div class="proj"><div class="p">P</div><div><b>Payments Platform</b><span>Software project</span></div></div>
-  <button data-goto="issue">Board</button><div class="item">Backlog</div><div class="item">Releases</div><div class="item">Reports</div>
+  <button type="button" data-goto="issue">Board</button><button type="button" data-nav="Backlog">Backlog</button><button type="button" data-nav="Releases">Releases</button><button type="button" data-nav="Reports">Reports</button>
   <button data-goto="radar" class="on">ShipGuard</button>
   <button data-goto="rovo">Ask ShipGuard in Rovo</button>
-  <div class="item">Project settings</div>
+  <button type="button" data-nav="Project settings">Project settings</button>
   <div class="foot"><b>Forge app</b><span>Runs inside Jira</span></div>
 </aside>
 <main>
@@ -185,6 +206,27 @@ table th:nth-child(3),table td:nth-child(3){display:none}.evidence,.agent-action
 <button data-goto="radar" class="on"><span>🛡</span>Radar</button>
 <button data-goto="issue"><span>▤</span>Issue panel</button>
 <button data-goto="rovo"><span>✦</span>Rovo agent</button></nav>
+
+<div class="menu" id="profileMenu" role="menu" aria-label="Profile menu">
+  <h3>Joseph Olaniyi</h3><p>joolaniyi1@gmail.com</p>
+  <a href="https://joolaniyi1.atlassian.net" target="_blank" rel="noopener">Open my live Jira site</a>
+  <button type="button" id="connBtn">Jira connection status</button>
+  <button type="button" data-goto="radar">Open ShipGuard radar</button>
+</div>
+<div class="modal" id="createModal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+  <form class="dialog" id="createForm">
+    <h2 id="createTitle">Create issue</h2>
+    <p>This preview creates the issue in the sample Payments Platform project below, so you can see ShipGuard pick it up. In live Jira, the same button creates a real issue.</p>
+    <label for="newSummary">Summary</label>
+    <input id="newSummary" required maxlength="120" placeholder="Example: Checkout fails on bank transfer">
+    <label for="newType">Type</label>
+    <select id="newType"><option>Bug</option><option>Task</option><option>Story</option></select>
+    <label for="newPriority">Priority</label>
+    <select id="newPriority"><option>Highest</option><option selected>High</option><option>Medium</option><option>Low</option></select>
+    <div class="row"><button type="submit" class="redbtn">Create issue</button>
+    <button type="button" class="ghost" id="createCancel">Cancel</button></div>
+  </form>
+</div>
 <div class="toast" id="toast">Summary posted and subtasks created in this preview.</div>
 <script>
 var pages=[].slice.call(document.querySelectorAll('.page')),btns=[].slice.call(document.querySelectorAll('[data-goto]'));
@@ -195,4 +237,36 @@ btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.goto
 addEventListener('hashchange',function(){go(location.hash.slice(1)||'radar')});
 if(location.hash)go(location.hash.slice(1));
 document.getElementById('postBtn').addEventListener('click',function(){var t=document.getElementById('toast');t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3200)});
+
+var toastEl=document.getElementById('toast'),toastTimer;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('on')},3600)}
+var profileMenu=document.getElementById('profileMenu');
+document.getElementById('profileBtn').addEventListener('click',function(e){e.stopPropagation();profileMenu.classList.toggle('on')});
+document.addEventListener('click',function(e){if(!profileMenu.contains(e.target))profileMenu.classList.remove('on')});
+document.getElementById('connBtn').addEventListener('click',function(){profileMenu.classList.remove('on');toast('Your Jira site joolaniyi1.atlassian.net exists. ShipGuard install status is in the update from Muse.')});
+var createModal=document.getElementById('createModal'),nextKey=483;
+function openCreate(){createModal.classList.add('on');document.getElementById('newSummary').focus()}
+function closeCreate(){createModal.classList.remove('on')}
+document.getElementById('createBtn').addEventListener('click',openCreate);
+document.getElementById('createCancel').addEventListener('click',closeCreate);
+createModal.addEventListener('click',function(e){if(e.target===createModal)closeCreate()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCreate();profileMenu.classList.remove('on')}});
+document.getElementById('createForm').addEventListener('submit',function(e){e.preventDefault();
+var summary=document.getElementById('newSummary').value.trim();if(!summary)return;
+var type=document.getElementById('newType').value,pri=document.getElementById('newPriority').value;
+var key='PAY-'+(nextKey++);
+var crit=(type==='Bug'&&(pri==='Highest'||pri==='High'));
+var tr=document.createElement('tr');
+tr.innerHTML='<td><span class="key"></span><b></b></td><td><span class="pill '+(crit?'crit':'warn')+'">'+(crit?'CRITICAL':'WARNING')+'</span></td><td></td><td class="owner">Joseph Olaniyi</td>';
+tr.querySelector('.key').textContent=key;tr.querySelector('b').textContent=summary;
+tr.cells[2].textContent=type+', '+pri+' priority, just created';
+var tbody=document.querySelector('.tablecard tbody');tbody.insertBefore(tr,tbody.firstChild);
+closeCreate();e.target.reset();go('radar');
+toast(key+' created in this preview and added to the radar.')});
+document.querySelectorAll('[data-nav]').forEach(function(b){b.addEventListener('click',function(){
+toast(b.dataset.nav+' opens in live Jira. This preview shows the ShipGuard screens.');go('radar')})});
+document.getElementById('searchBox').addEventListener('input',function(e){
+var q=e.target.value.trim().toLowerCase();go('radar');
+document.querySelectorAll('.tablecard tbody tr').forEach(function(tr){
+tr.style.display=(!q||tr.textContent.toLowerCase().indexOf(q)>-1)?'':'none'})});
 </script></body></html>

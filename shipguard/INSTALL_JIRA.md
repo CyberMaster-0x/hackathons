@@ -1,19 +1,18 @@
 # ShipGuard live Jira install steps
 
-Master, ShipGuard is built and the preview now matches the approved design.
-It is not installed on a real Jira site yet. That step needs your Atlassian
-account, because Atlassian must know who owns the app. Nothing here is paid.
+Master, ShipGuard is built and the preview buttons now work.
+Your free Jira site already exists: https://joolaniyi1.atlassian.net
+ShipGuard is not installed inside that Jira site yet. The one missing piece
+is an Atlassian API token, because the Forge command line tool signs in with
+an email plus API token, not with your account password. Nothing here is paid.
 
 ## What only you can do
 
-1. Create or confirm your free Atlassian Cloud developer site at
-   https://developer.atlassian.com/cloud-dev/ using your normal email,
-   joolaniyi1@gmail.com. Do not use the school email.
-2. Create an Atlassian API token at
+1. Create an Atlassian API token at
    https://id.atlassian.com/manage-profile/security/api-tokens
    Give it to Muse only through the secure entry card, never in chat.
-3. Tell Muse your developer site name, for example
-   yourname.atlassian.net. That name is not a secret.
+   Muse can also open that page in the browser and create the token with
+   your saved login, if you approve.
 
 ## What Muse does next, with your approval
 
@@ -37,7 +36,7 @@ account, because Atlassian must know who owns the app. Nothing here is paid.
 
    ```sh
    forge deploy
-   forge install --site yourname.atlassian.net --product jira
+   forge install --site joolaniyi1.atlassian.net --product jira
    ```
 
    The app asks for two permissions only: read Jira work, so it can score
