@@ -1,6 +1,12 @@
-import Resolver from '@forge/resolver';
+import ResolverModule from '@forge/resolver';
 import { assessRelease, assessIssue, riskSummaryText, toAdf, RULES } from './lib/scoring.js';
 import { fetchReleaseIssues, fetchIssue, createSubtask, postComment } from './lib/jira.js';
+
+// @forge/resolver is CommonJS. Under ESM ("type": "module") the default
+// import is the whole namespace object ({ default: Resolver, makeResolver }),
+// so `new Resolver()` throws "out_namespaceObject is not a constructor"
+// in the deployed bundle. Unwrap the real class either way.
+const Resolver = ResolverModule.default ?? ResolverModule;
 
 const resolver = new Resolver();
 
