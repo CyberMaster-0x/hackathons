@@ -113,3 +113,94 @@ test('Rovo project key is normalised and validated', () => {
   assert.equal(normaliseProjectKey('KAN-4'), null);
   assert.equal(normaliseProjectKey(undefined), null);
 });
+
+import { normaliseRuleConfig, configuredRules } from '../src/lib/scoring.js';
+import {
+  buildReleaseJql, escapeJqlString, normaliseIssueKey, validateMitigationItems,
+} from '../src/lib/validation.js';
+
+test('fixVersion scope flags issues outside the selected release', () => {
+  const risks = assessIssue({ ...base, fixVersions: ['v1.0'] }, NOW, { fixVersion: 'v2.0' });
+  assert.ok(risks.some((r) => r.ruleId === 'no-fix-version'));
+  const ok = assessIssue({ ...base, fixVersions: ['v2.0'] }, NOW, { fixVersion: 'v2.0' });
+  assert.equal(ok.some((r) => r.ruleId === 'no-fix-version'), false);
+});
+
+test('rule config can disable rules and adjust points safely', () => {
+  const config = normaliseRuleConfig({
+    disabled: ['blocked', 'not-a-rule'],
+    points: { stale: -99, overdue: 10, 'no-acceptance': -2.4 },
+  });
+  assert.deepEqual(config.disabled, ['blocked']);
+  assert.equal(config.points.stale, -30);
+  assert.equal(config.points.overdue, 0);
+  assert.equal(config.points['no-acceptance'], -2);
+  const risks = assessIssue({ ...base, blocked: true, updatedAt: '2026-12-01T12:00:00Z' }, NOW, { ruleConfig: config });
+  assert.equal(risks.some((r) => r.ruleId === 'blocked'), false);
+  assert.equal(risks.find((r) => r.ruleId === 'stale').points, -30);
+  assert.equal(configuredRules(config).find((r) => r.id === 'blocked').enabled, false);
+});
+
+test('broader evidence signals fire with source and confidence', () => {
+  const issue = normaliseIssue({
+    key: 'KAN-6',
+    fields: {
+      summary: 'Release notes not approved',
+      issuetype: { name: 'Task' }, priority: { name: 'Medium' },
+      status: { statusCategory: { key: 'new' } }, assignee: null,
+      updated: '2026-12-17T00:00:00.000Z', labels: [], fixVersions: [{ name: 'v2.0' }],
+      description: { content: [{ content: [{ text: 'Load test evidence missing. Deployment Friday.' }] }] },
+    },
+  });
+  const ids = assessIssue(issue, NOW, { fixVersion: 'v2.0' }).map((r) => r.ruleId);
+  assert.ok(ids.includes('release-notes'));
+  assert.ok(ids.includes('missing-test-evidence'));
+  assert.ok(ids.includes('missing-rollback'));
+  assert.ok(ids.includes('unassigned-open'));
+  const risk = assessIssue(issue, NOW)[0];
+  assert.ok(risk.source && risk.confidence && risk.owner);
+});
+
+test('evidence can come from comments labels and subtasks', () => {
+  const issue = normaliseIssue({
+    key: 'KAN-7',
+    fields: {
+      summary: 'Checkout', issuetype: { name: 'Story' }, priority: { name: 'Medium' },
+      status: { statusCategory: { key: 'done' } },
+      assignee: { displayName: 'Ada' }, updated: '2026-12-17T00:00:00.000Z',
+      labels: ['qa-passed'],
+      comment: { comments: [{ body: 'Given a card, when paying, then receipt shows.' }] },
+      subtasks: [{ fields: { summary: 'Rollback plan checked' } }],
+    },
+  });
+  assert.equal(issue.hasAcceptanceCriteria, true);
+  assert.equal(issue.hasTestNotes, true);
+  assert.equal(issue.hasRollbackPlan, true);
+});
+
+test('JQL building escapes fixVersion and validates project', () => {
+  assert.equal(escapeJqlString('v"2\\x'), 'v\\"2\\\\x');
+  assert.match(buildReleaseJql('kan', 'v"2'), /project = "KAN" AND fixVersion = "v\\"2"/);
+  assert.throws(() => buildReleaseJql('KAN-1', null), /valid Jira project key/);
+});
+
+test('mitigation validation rejects bad items, dedupes, and caps batch', () => {
+  const items = [
+    { issueKey: 'kan-6', title: 'Add acceptance criteria to KAN-6' },
+    { issueKey: 'KAN-6', title: 'Add acceptance criteria to KAN-6' },
+    { issueKey: 'bad', title: 'Nope nope nope' },
+    { issueKey: 'KAN-7', title: 'short' },
+    ...Array.from({ length: 12 }, (_, i) => ({ issueKey: `KAN-${i + 10}`, title: `Mitigation action number ${i}` })),
+  ];
+  const { valid, rejected } = validateMitigationItems(items, 10);
+  assert.equal(valid.length, 7);
+  assert.ok(rejected.length >= 3);
+  assert.equal(normaliseIssueKey(' kan-6 '), 'KAN-6');
+  assert.equal(normaliseIssueKey('KAN'), null);
+});
+
+test('score breakdown explains deductions', () => {
+  const r = assessRelease([{ ...base, blocked: true, assignee: null }], NOW);
+  assert.ok(r.breakdown.some((b) => b.id === 'blocked' && b.appliedPoints === -8));
+  assert.match(riskSummaryText(r, 'v2.0'), /Score breakdown/);
+});

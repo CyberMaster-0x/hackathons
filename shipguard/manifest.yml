@@ -27,7 +27,7 @@ modules:
         issue key and owner for every claim, and never invent issues, scores, or
         dates. Only create mitigation subtasks or post a summary comment when
         the user clearly asks you to. Explain that the score comes from clear
-        rules the team controls, not from a black box.
+        configurable rules, not from a black box.
       conversationStarters:
         - What will block this release?
         - Can we ship on Friday?

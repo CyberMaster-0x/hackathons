@@ -1,69 +1,33 @@
-# ShipGuard live Jira install steps
+# ShipGuard live Jira status
 
-Master, ShipGuard is built and the preview buttons now work.
-Your free Jira site already exists: https://joolaniyi1.atlassian.net
-ShipGuard is not installed inside that Jira site yet. The one missing piece
-is an Atlassian API token, because the Forge command line tool signs in with
-an email plus API token, not with your account password. Nothing here is paid.
+ShipGuard is deployed and installed live. This file is the current status,
+not the old pre-install plan.
 
-## What only you can do
+- Jira site: https://joolaniyi1.atlassian.net
+- Project checked live: KAN, My Software Team
+- Release Radar verified live: 88/100, verdict Ship it
+- App ID: 161acfea-8089-43f1-b55d-760b822ea130
+- Judge installation link: created with Sharing with anyone. The link is
+  held for the Devpost submission and must not be regenerated.
+- Privacy policy: https://cybermaster-0x.github.io/hackathons/shipguard/privacy/
+- Demo video: video/ShipGuard_Demo_v2.mp4, 2 minutes. Upload to YouTube as
+  Public before submitting.
 
-1. Create an Atlassian API token at
-   https://id.atlassian.com/manage-profile/security/api-tokens
-   Give it to Muse only through the secure entry card, never in chat.
-   Muse can also open that page in the browser and create the token with
-   your saved login, if you approve.
+## Remaining live proof after each deploy
 
-## What Muse does next, with your approval
-
-4. Install the Forge CLI and sign in with your email and the secure token:
-
-   ```sh
-   npm install -g @forge/cli
-   forge login
-   ```
-
-5. Register the app once. This replaces the placeholder app id in
-   `manifest.yml` with your real app id:
-
-   ```sh
-   cd shipguard
-   forge register
-   forge lint
-   ```
-
-6. Deploy and install it on your developer Jira site:
-
-   ```sh
-   forge deploy
-   forge install --site joolaniyi1.atlassian.net --product jira
-   ```
-
-   The app asks for two permissions only: read Jira work, so it can score
-   the release, and write Jira work, so it can create mitigation subtasks
-   and post the summary comment when you click.
-
-7. Seed a test project, for example Payments Platform with key PAY, and
-   create the risky issues from the design: a critical unassigned payment
-   bug due today, a blocked webhook issue, a Done story with no test
-   notes, and an overdue refund task. Then open ShipGuard in the project
-   sidebar and check the verdict, the issue panel, and the Rovo agent
-   against the preview.
-
-8. Create the judge installation link from the Forge sharing settings
-   (Start sharing your app), so Codegeist judges can install ShipGuard
-   on their own Jira site. Put that link, setup instructions, and the
-   public demo video under five minutes into the Devpost submission.
-
-## Submission time
-
-Codegeist closes on Tuesday 22 December 2026. The Devpost page shows
-3:00pm Eastern, which is 9:00pm Lagos time. Submit well before that,
-ideally on Monday 21 December, after the live install and demo video
-are checked.
+1. Open KAN and select ShipGuard. Confirm Release Radar loads with verdict,
+   score, breakdown, and no error.
+2. Choose a fixVersion if one exists, then return to all open work.
+3. Open a flagged issue, add the ShipGuard panel if needed, and confirm the
+   evidence, source, confidence, owner, and next action show.
+4. Create mitigation subtasks once, confirm real subtask keys are shown, then
+   click again and confirm existing subtasks are reused without duplicates.
+5. Enable ShipGuard Release Captain in Rovo if the site allows it, ask what
+   will block KAN, and confirm the answer cites real issue keys and owners.
+6. Only after live proof, revoke and delete the Atlassian API token.
 
 ## Honest limits
 
-Until step 6 is done, ShipGuard has only been tested with sample data
-and unit tests. The Rovo agent, subtask creation, and comment posting
-must be verified on the real Jira site before we claim they work live.
+ShipGuard reads Jira evidence available to the signed in user. It does not
+invent CI, pull request, or deployment results. Rovo must be enabled on the
+site before the agent can be invoked there.

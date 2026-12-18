@@ -1,6 +1,6 @@
 // ShipGuard scoring engine. Pure rules, no network, no AI key needed.
-// Every deduction carries evidence and a concrete next action, so the
-// verdict is never a black box.
+// Every deduction carries evidence, source, confidence, owner, and a concrete
+// next action, so the verdict is never a black box.
 
 export const RULES = [
   { id: 'critical-bug-unassigned', points: -18, label: 'Critical bug open with no owner' },
@@ -8,37 +8,79 @@ export const RULES = [
   { id: 'incident-open', points: -12, label: 'Incident still open' },
   { id: 'blocked', points: -8, label: 'Issue is blocked (max -24)' },
   { id: 'overdue', points: -7, label: 'Issue is overdue (max -21)' },
+  { id: 'missing-rollback', points: -6, label: 'Release work has no rollback plan (max -12)' },
+  { id: 'release-notes', points: -5, label: 'Release notes not approved or missing (max -10)' },
   { id: 'stale', points: -5, label: 'No update for over 5 days (max -15)' },
+  { id: 'missing-test-evidence', points: -4, label: 'Test evidence missing (max -12)' },
   { id: 'no-acceptance', points: -4, label: 'No acceptance criteria (max -12)' },
+  { id: 'no-fix-version', points: -4, label: 'Issue is not in the selected fixVersion (max -12)' },
+  { id: 'unassigned-open', points: -3, label: 'Open work has no owner (max -9)' },
   { id: 'no-test-notes', points: -3, label: 'Done but no test notes (max -9)' },
 ];
 
-const CAPS = { blocked: -24, overdue: -21, stale: -15, 'no-acceptance': -12, 'no-test-notes': -9 };
+const CAPS = {
+  blocked: -24, overdue: -21, stale: -15, 'no-acceptance': -12,
+  'no-test-notes': -9, 'missing-test-evidence': -12,
+  'missing-rollback': -12, 'release-notes': -10,
+  'unassigned-open': -9, 'no-fix-version': -12,
+};
 const CRITICAL = new Set(['highest', 'critical', 'blocker']);
+
+export function normaliseRuleConfig(config = {}) {
+  const disabled = new Set(Array.isArray(config.disabled) ? config.disabled : []);
+  const points = {};
+  for (const rule of RULES) {
+    const raw = config.points?.[rule.id];
+    const value = Number(raw);
+    points[rule.id] = Number.isFinite(value)
+      ? Math.max(-30, Math.min(0, Math.round(value)))
+      : rule.points;
+  }
+  return {
+    disabled: RULES.filter((r) => disabled.has(r.id)).map((r) => r.id),
+    points,
+  };
+}
+
+export function configuredRules(config = {}) {
+  const clean = normaliseRuleConfig(config);
+  return RULES.map((rule) => ({
+    ...rule,
+    points: clean.points[rule.id],
+    enabled: !clean.disabled.includes(rule.id),
+  }));
+}
 
 function isOpen(issue) {
   return (issue.statusCategory || 'new') !== 'done';
 }
 
-export function assessIssue(issue, now = Date.now()) {
+export function assessIssue(issue, now = Date.now(), options = {}) {
+  const rules = configuredRules(options.ruleConfig);
+  const byId = Object.fromEntries(rules.map((r) => [r.id, r]));
   const risks = [];
   const open = isOpen(issue);
   const priority = String(issue.priority || '').toLowerCase();
   const type = String(issue.type || '').toLowerCase();
+  const labels = (issue.labels || []).map((l) => String(l).toLowerCase());
+  const text = `${issue.summary || ''} ${issue.evidenceText || ''}`.toLowerCase();
   const updatedDays = issue.updatedAt
     ? Math.floor((now - new Date(issue.updatedAt).getTime()) / 86400000)
     : (issue.updatedDaysAgo ?? 0);
   const overdueDays = issue.dueDate
     ? Math.floor((now - new Date(issue.dueDate).getTime()) / 86400000)
     : 0;
+  const releaseLike = labels.some((l) => /release|deploy|launch/.test(l))
+    || /\b(release|deploy|deployment|launch|go live)\b/.test(text);
 
-  const add = (ruleId, severity, evidence, action) => {
-    const rule = RULES.find((r) => r.id === ruleId);
+  const add = (ruleId, severity, evidence, action, source = 'Jira fields', confidence = 'high') => {
+    const rule = byId[ruleId];
+    if (!rule?.enabled || rule.points === 0) return;
     risks.push({
       ruleId, severity, points: rule.points,
       issueKey: issue.key, summary: issue.summary || '',
       owner: issue.assignee || 'Unassigned',
-      evidence, action,
+      evidence, action, source, confidence,
     });
   };
 
@@ -53,7 +95,7 @@ export function assessIssue(issue, now = Date.now()) {
         `Confirm the fix plan and test evidence for ${issue.key} before release.`);
     }
   }
-  if (open && (type === 'incident' || (issue.labels || []).includes('incident'))) {
+  if (open && (type === 'incident' || labels.includes('incident'))) {
     add('incident-open', 'critical',
       `${issue.key} is an open incident linked to this release.`,
       `Close or formally accept the risk on ${issue.key} with the incident lead.`);
@@ -61,34 +103,68 @@ export function assessIssue(issue, now = Date.now()) {
   if (open && issue.blocked) {
     add('blocked', 'high',
       `${issue.key} is marked blocked${issue.blockedBy ? ` by ${issue.blockedBy}` : ''}.`,
-      `Name who can unblock ${issue.key} and set a date, or remove it from the release.`);
+      `Name who can unblock ${issue.key} and set a date, or remove it from the release.`,
+      issue.blockedBy ? 'Jira issue links' : 'Jira labels');
   }
   if (open && overdueDays > 0) {
     add('overdue', 'high',
       `${issue.key} was due ${overdueDays} day${overdueDays === 1 ? '' : 's'} ago and is still open.`,
       `Replan ${issue.key} honestly: new date, smaller scope, or out of the release.`);
   }
+  if (open && releaseLike && issue.hasRollbackPlan === false) {
+    add('missing-rollback', 'high',
+      `${issue.key} looks like release work, but no rollback plan was found in its summary, description, comments, or labels.`,
+      `Add a rollback plan to ${issue.key}: trigger, owner, steps, and data safety check.`,
+      'Summary, description, comments, and labels', 'medium');
+  }
+  if (open && (/release notes/.test(text) || labels.includes('release-notes')) && issue.hasReleaseNotesApproved === false) {
+    add('release-notes', 'medium',
+      `${issue.key} mentions release notes, but approval was not found.`,
+      `Get release notes for ${issue.key} approved and link the approved version.`,
+      'Summary, description, comments, and labels', 'medium');
+  }
   if (open && updatedDays > 5) {
     add('stale', 'medium',
       `${issue.key} has had no update for ${updatedDays} days.`,
       `Ask the owner of ${issue.key} for a status update or reassign it.`);
   }
+  if (open && issue.hasTestNotes === false
+    && (/\b(load test|test evidence|qa|regression|verification)\b/.test(text) || labels.some((l) => /test|qa/.test(l)))) {
+    add('missing-test-evidence', 'medium',
+      `${issue.key} needs test evidence, but none was found in its summary, description, comments, labels, or subtasks.`,
+      `Attach test evidence to ${issue.key} or state clearly what is still untested.`,
+      'Summary, description, comments, labels, and subtasks', 'medium');
+  }
   if (open && ['story', 'task'].includes(type) && issue.hasAcceptanceCriteria === false) {
     add('no-acceptance', 'medium',
-      `${issue.key} has no acceptance criteria, so done cannot be checked.`,
-      `Add acceptance criteria to ${issue.key} before it is counted as ready.`);
+      `${issue.key} has no acceptance criteria found, so done cannot be checked.`,
+      `Add acceptance criteria to ${issue.key} before it is counted as ready.`,
+      issue.acceptanceEvidence?.source || 'Summary, description, comments, labels, and subtasks',
+      issue.acceptanceEvidence?.confidence || 'medium');
+  }
+  if (options.fixVersion && Array.isArray(issue.fixVersions)
+    && !issue.fixVersions.includes(options.fixVersion)) {
+    add('no-fix-version', 'medium',
+      `${issue.key} is not in selected fixVersion ${options.fixVersion}.`,
+      `Add ${issue.key} to ${options.fixVersion} or remove it from this release check.`);
+  }
+  if (open && !issue.assignee && !(type === 'bug' && CRITICAL.has(priority))) {
+    add('unassigned-open', 'medium',
+      `${issue.key} is open with no owner.`,
+      `Assign an owner to ${issue.key} or remove it from the release.`);
   }
   if (!open && issue.hasTestNotes === false) {
     add('no-test-notes', 'medium',
-      `${issue.key} is marked done but has no test notes.`,
-      `Add test evidence to ${issue.key} or reopen it for verification.`);
+      `${issue.key} is marked done but has no test notes found.`,
+      `Add test evidence to ${issue.key} or reopen it for verification.`,
+      issue.testEvidence?.source || 'Description, comments, labels, and subtasks',
+      issue.testEvidence?.confidence || 'medium');
   }
   return risks;
 }
 
-export function assessRelease(issues, now = Date.now()) {
-  const allRisks = issues.flatMap((i) => assessIssue(i, now));
-  // Apply per-rule caps so one noisy rule cannot bury the verdict.
+export function assessRelease(issues, now = Date.now(), options = {}) {
+  const allRisks = issues.flatMap((i) => assessIssue(i, now, options));
   const usedByRule = {};
   let score = 100;
   for (const risk of [...allRisks].sort((a, b) => a.points - b.points)) {
@@ -104,8 +180,16 @@ export function assessRelease(issues, now = Date.now()) {
   score = Math.max(0, Math.min(100, score));
   const verdict = score >= 80 ? 'Ship it' : score >= 55 ? 'Ship with caution' : 'Do not ship yet';
   const risks = allRisks.sort((a, b) => a.appliedPoints - b.appliedPoints);
+  const breakdown = configuredRules(options.ruleConfig).map((rule) => {
+    const ruleRisks = risks.filter((r) => r.ruleId === rule.id);
+    return {
+      ...rule,
+      count: ruleRisks.length,
+      appliedPoints: ruleRisks.reduce((sum, r) => sum + r.appliedPoints, 0),
+    };
+  }).filter((r) => r.count > 0 || !r.enabled);
   return {
-    score, verdict, risks,
+    score, verdict, risks, breakdown,
     counts: {
       issues: issues.length,
       open: issues.filter(isOpen).length,
@@ -123,7 +207,10 @@ export function buildChecklist(risks) {
   for (const risk of risks) {
     if (seen.has(risk.action)) continue;
     seen.add(risk.action);
-    items.push({ issueKey: risk.issueKey, title: risk.action, severity: risk.severity });
+    items.push({
+      issueKey: risk.issueKey, title: risk.action,
+      severity: risk.severity, owner: risk.owner,
+    });
   }
   return items;
 }
@@ -131,10 +218,16 @@ export function buildChecklist(risks) {
 export function riskSummaryText(result, releaseName = 'this release') {
   const lines = [
     `ShipGuard verdict for ${releaseName}: ${result.verdict} (${result.score}/100).`,
-    `${result.counts.open} open issues, ${result.counts.critical} critical risks, ${result.counts.blocked} blocked.`,
+    `${result.counts.open} open issues, ${result.counts.critical} critical risks, ${result.counts.blocked} blocked, ${result.counts.unassigned} unassigned.`,
   ];
+  if (result.breakdown?.length) {
+    lines.push('Score breakdown: ' + result.breakdown
+      .filter((b) => b.appliedPoints < 0)
+      .map((b) => `${b.label} ${b.appliedPoints}`)
+      .join('; ') + '.');
+  }
   for (const risk of result.risks.slice(0, 5)) {
-    lines.push(`- ${risk.evidence} Next: ${risk.action}`);
+    lines.push(`- ${risk.evidence} Owner: ${risk.owner}. Next: ${risk.action}`);
   }
   if (result.risks.length === 0) lines.push('No release risks found by the current rules.');
   return lines.join('\n');
@@ -150,14 +243,54 @@ export function toAdf(text) {
   };
 }
 
+function evidenceFrom(parts, patterns, negativePatterns = []) {
+  for (const [source, text] of parts) {
+    if (negativePatterns.some((pattern) => pattern.test(text))) continue;
+    if (patterns.some((pattern) => pattern.test(text))) {
+      return { found: true, source, confidence: source === 'Labels' ? 'medium' : 'high' };
+    }
+  }
+  return { found: false, source: parts.map(([source]) => source).join(', '), confidence: 'medium' };
+}
+
 // Normalise a raw Jira REST issue into the shape the engine uses.
 export function normaliseIssue(raw) {
   const f = raw.fields || {};
+  const summary = f.summary || '';
   const description = JSON.stringify(f.description || '').toLowerCase();
   const comments = JSON.stringify(f.comment?.comments || []).toLowerCase();
+  const labels = (f.labels || []).map((l) => String(l).toLowerCase());
+  const subtasks = JSON.stringify(f.subtasks || []).toLowerCase();
+  const links = JSON.stringify(f.issuelinks || []).toLowerCase();
+  const parts = [
+    ['Summary', summary.toLowerCase()],
+    ['Description', description],
+    ['Comments', comments],
+    ['Labels', labels.join(' ')],
+    ['Subtasks', subtasks],
+    ['Linked issues', links],
+  ];
+  const acceptanceEvidence = evidenceFrom(parts, [
+    /acceptance criteria/, /\bac\s*:/, /given\b.*\bwhen\b.*\bthen\b/,
+    /definition of done/, /done when/, /should be able to/, /user can\b/,
+  ], [/acceptance criteria (missing|not|none)/, /no acceptance criteria/]);
+  const testEvidence = evidenceFrom(parts, [
+    /test(ed|ing)?\s+(notes|evidence|result|report)/, /qa passed/, /verified/,
+    /regression (passed|complete)/, /load test (passed|complete|result)/,
+    /screenshot/, /screen recording/, /test-evidence/, /qa-passed/,
+  ], [/(test|load test) evidence missing/, /no test (evidence|notes)/, /not tested/, /qa not/]);
+  const rollbackEvidence = evidenceFrom(parts, [
+    /rollback plan/, /roll back/, /revert plan/, /rollback-plan/,
+  ], [/rollback (plan )?(missing|not|none)/, /no rollback/]);
+  const releaseNotesEvidence = evidenceFrom(parts, [
+    /release notes approved/, /approved release notes/, /release-notes-approved/,
+  ]);
+  const blockedLink = (f.issuelinks || []).find(
+    (l) => /block/i.test(l.type?.inward || '') && l.inwardIssue,
+  );
   return {
     key: raw.key,
-    summary: f.summary || '',
+    summary,
     type: f.issuetype?.name || '',
     priority: f.priority?.name || '',
     statusCategory: f.status?.statusCategory?.key || 'new',
@@ -165,10 +298,17 @@ export function normaliseIssue(raw) {
     updatedAt: f.updated || null,
     dueDate: f.duedate || null,
     labels: f.labels || [],
-    blocked: (f.labels || []).includes('blocked')
-      || (f.issuelinks || []).some((l) => /block/i.test(l.type?.inward || '') && l.inwardIssue),
-    blockedBy: (f.issuelinks || []).find((l) => l.inwardIssue)?.inwardIssue?.key || null,
-    hasAcceptanceCriteria: /acceptance criteria|given .* when .* then/.test(description),
-    hasTestNotes: /test(ed|ing)? (notes|evidence|result)|verified|qa passed/.test(description + comments),
+    fixVersions: (f.fixVersions || []).map((v) => v.name).filter(Boolean),
+    blocked: labels.includes('blocked') || Boolean(blockedLink),
+    blockedBy: blockedLink?.inwardIssue?.key || null,
+    hasAcceptanceCriteria: acceptanceEvidence.found,
+    acceptanceEvidence,
+    hasTestNotes: testEvidence.found,
+    testEvidence,
+    hasRollbackPlan: rollbackEvidence.found,
+    rollbackEvidence,
+    hasReleaseNotesApproved: releaseNotesEvidence.found,
+    releaseNotesEvidence,
+    evidenceText: parts.map(([, text]) => text).join(' ').slice(0, 4000),
   };
 }

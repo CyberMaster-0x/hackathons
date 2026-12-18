@@ -14,13 +14,14 @@ Most release dashboards show counts. ShipGuard shows accountability. Every
 deduction names the issue, the owner, and the fix, and the mitigation
 checklist is created as real subtasks on the risky issues, so the warning
 becomes tracked work instead of a paragraph nobody opens again. The score
-comes from clear rules the team controls, not a black box, and no paid AI
-key is needed for the verdict.
+comes from clear rules the user can turn off or reweight for a check, not a
+black box, and no paid AI key is needed for the verdict.
 
 ## Surfaces
 
-- **Jira project page** (`jira:projectPage`): verdict, score, radar counts,
-  risk table sorted by impact, scoring rules, and the checklist button.
+- **Jira project page** (`jira:projectPage`): fixVersion release selector,
+  verdict, score, score breakdown, evidence sorted by impact with source and
+  confidence, configurable scoring rules, and a confirmed checklist button.
 - **Jira issue panel** (`jira:issuePanel`): why this issue is flagged and
   its mitigation subtasks.
 - **Rovo agent** (`rovo:agent`): ShipGuard Release Captain. Ask "What will
@@ -31,10 +32,13 @@ key is needed for the verdict.
 ## Scoring rules
 
 Starting at 100: critical bug with no owner −18, open incident −12,
-critical bug −10, blocked −8, overdue −7, no update for over 5 days −5, no
-acceptance criteria −4, done with no test notes −3. Per-rule caps stop one
-noisy rule burying the verdict. 80 and above ships, 55 to 79 ships with
-caution, below 55 does not ship yet.
+critical bug −10, blocked −8, overdue −7, missing rollback plan −6, release
+notes not approved −5, stale work −5, missing test evidence −4, no
+acceptance criteria −4, issue outside the selected fixVersion −4, unassigned
+open work −3, and done with no test notes −3. Rules can be disabled or
+reweighted for a check, with backend validation. Per-rule caps stop one noisy
+rule burying the verdict. 80 and above ships, 55 to 79 ships with caution,
+below 55 does not ship yet.
 
 ## Preview without Jira
 
@@ -55,15 +59,22 @@ forge deploy
 forge install    # choose your Jira Cloud site
 ```
 
-Then open a Jira project, go to Apps, and open ShipGuard. Seed a few risky
-issues first, for example a highest priority bug with no assignee, a blocked
-issue, and a done issue with no test notes, so the radar has evidence to
-show. For judges, use `forge install` sharing to create the installation
-link, and include the setup steps above in the submission.
+Then open a Jira project and select ShipGuard in project navigation. Choose
+a fixVersion or assess all open work. Seed a few risky issues first, for
+example a highest priority bug with no assignee, a blocked issue, and a done
+issue with no test notes, so the radar has evidence to show.
 
-Honest limits: ShipGuard reads the issues it can see with your permissions,
-acceptance criteria and test notes are detected from issue text, and the
-rules are a starting set a team should tune. It advises; humans decide.
+Live status, 18 December 2026: ShipGuard is deployed to production and
+development and installed live at https://joolaniyi1.atlassian.net. The
+Release Radar was verified inside real Jira at 88/100, verdict Ship it. The
+judge installation link has been created with Sharing with anyone and is held
+for the Devpost submission. Do not regenerate it.
+
+Honest limits: ShipGuard reads Jira evidence available to the signed in user,
+including summary, description, comments, labels, linked issues, subtasks, and
+fixVersions. It does not invent CI, pull request, or deployment results.
+Missing evidence is reported as missing, never as a pass. It advises; humans
+decide.
 
 ## Tests
 
@@ -71,8 +82,9 @@ rules are a starting set a team should tune. It advises; humans decide.
 npm test
 ```
 
-The scoring engine is pure and unit tested, including the sample Friday
-release, the per-rule caps, and raw Jira issue normalisation.
+The scoring engine is pure and unit tested, including fixVersion scope,
+configurable rules, evidence sources, JQL escaping, mitigation validation,
+per-rule caps, and raw Jira issue normalisation.
 
 ## Licence
 

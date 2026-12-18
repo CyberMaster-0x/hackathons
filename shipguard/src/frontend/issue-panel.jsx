@@ -8,36 +8,57 @@ const App = () => {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [confirmCreate, setConfirmCreate] = useState(false);
 
   useEffect(() => {
-    invoke('getIssueRisk')
-      .then(setData)
-      .catch((e) => setError(String(e.message || e)));
+    invoke('getIssueRisk').then(setData).catch((e) => setError(String(e.message || e)));
   }, []);
 
   if (error) return <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage>;
   if (!data) return <Inline space="space.100"><Spinner /><Text>Checking this issue…</Text></Inline>;
 
   const createChecklist = async () => {
-    const items = data.risks.map((r) => ({ issueKey: r.issueKey, title: r.action }));
-    const res = await invoke('createChecklist', { items });
-    setNotice(`Created ${res.created.length} subtasks${res.failed.length ? `, ${res.failed.length} failed` : ''}.`);
+    if (!confirmCreate) { setConfirmCreate(true); return; }
+    setBusy(true); setConfirmCreate(false);
+    try {
+      const res = await invoke('createChecklist', { items: data.checklist });
+      const parts = [];
+      if (res.created.length) parts.push(`Created: ${res.created.map((c) => c.key).join(', ')}`);
+      if (res.existing.length) parts.push(`Already existed: ${res.existing.map((c) => c.key).join(', ')}`);
+      if (res.failed.length) parts.push(`Failed: ${res.failed.map((f) => `${f.parent} (${f.error})`).join('; ')}`);
+      setNotice({
+        appearance: res.failed.length ? 'warning' : 'success',
+        text: parts.join('. ') || 'No mitigation subtasks were needed.',
+      });
+    } catch (e) {
+      setNotice({ appearance: 'error', text: `Could not create subtasks: ${e.message || e}` });
+    } finally { setBusy(false); }
   };
 
   return (
     <Stack space="space.200">
       <Heading size="medium">ShipGuard</Heading>
-      {notice && <SectionMessage appearance="success"><Text>{notice}</Text></SectionMessage>}
+      <Text>{`${data.issue.key} · Owner: ${data.issue.assignee || 'Unassigned'}`}</Text>
+      {notice && <SectionMessage appearance={notice.appearance}><Text>{notice.text}</Text></SectionMessage>}
       {data.risks.length === 0 && <Text>No release risk on this issue. It looks ready.</Text>}
       {data.risks.map((risk, i) => (
         <Stack key={i} space="space.050">
           <Lozenge appearance={risk.severity === 'critical' ? 'removed' : 'moved'}>{risk.severity}</Lozenge>
           <Text>{risk.evidence}</Text>
+          <Text>{`Evidence source: ${risk.source}. Confidence: ${risk.confidence}.`}</Text>
           <Text><Em>{`Next: ${risk.action}`}</Em></Text>
         </Stack>
       ))}
+      {confirmCreate && (
+        <SectionMessage appearance="warning">
+          <Text>This will create real Jira subtasks. Existing identical subtasks will be reused. Select the button again to confirm.</Text>
+        </SectionMessage>
+      )}
       {data.risks.length > 0 && (
-        <Button appearance="primary" onClick={createChecklist}>Create mitigation subtasks</Button>
+        <Button appearance="primary" isDisabled={busy} onClick={createChecklist}>
+          {busy ? 'Working…' : confirmCreate ? 'Confirm create mitigation subtasks' : 'Create mitigation subtasks'}
+        </Button>
       )}
     </Stack>
   );

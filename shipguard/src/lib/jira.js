@@ -1,16 +1,15 @@
 import api, { route } from '@forge/api';
 import { normaliseIssue } from './scoring.js';
 import { pickSubtaskType } from './subtask.js';
+import { buildReleaseJql, normaliseIssueKey, normaliseProjectKeyStrict } from './validation.js';
 
 const FIELDS = [
   'summary', 'issuetype', 'priority', 'status', 'assignee', 'updated',
-  'duedate', 'labels', 'issuelinks', 'description', 'comment', 'fixVersions',
+  'duedate', 'labels', 'issuelinks', 'description', 'comment', 'fixVersions', 'subtasks',
 ];
 
 export async function fetchReleaseIssues(projectKey, fixVersion) {
-  const jql = fixVersion
-    ? `project = "${projectKey}" AND fixVersion = "${fixVersion}" ORDER BY priority DESC`
-    : `project = "${projectKey}" AND (statusCategory != Done OR updated >= -14d) ORDER BY priority DESC`;
+  const jql = buildReleaseJql(projectKey, fixVersion);
   const issues = [];
   let nextPageToken;
   do {
@@ -27,9 +26,23 @@ export async function fetchReleaseIssues(projectKey, fixVersion) {
   return issues;
 }
 
+export async function fetchProjectVersions(projectKey) {
+  const project = normaliseProjectKeyStrict(projectKey);
+  if (!project) throw new Error('A valid Jira project key is required, for example KAN.');
+  const res = await api.asUser().requestJira(route`/rest/api/3/project/${project}/versions`);
+  if (!res.ok) return [];
+  const versions = await res.json();
+  return (Array.isArray(versions) ? versions : [])
+    .map((v) => ({ id: String(v.id), name: v.name, released: Boolean(v.released), archived: Boolean(v.archived) }))
+    .filter((v) => v.name && !v.archived)
+    .sort((a, b) => Number(a.released) - Number(b.released) || a.name.localeCompare(b.name));
+}
+
 export async function fetchIssue(issueKey) {
+  const key = normaliseIssueKey(issueKey);
+  if (!key) throw new Error('A valid Jira issue key is required, for example KAN-1.');
   const res = await api.asUser().requestJira(
-    route`/rest/api/3/issue/${issueKey}?fields=${FIELDS.join(',')}`,
+    route`/rest/api/3/issue/${key}?fields=${FIELDS.join(',')}`,
   );
   if (!res.ok) throw new Error(`Jira issue fetch failed (${res.status})`);
   return normaliseIssue(await res.json());
@@ -70,11 +83,14 @@ async function existingSubtaskKey(parentKey, summary) {
 }
 
 export async function createSubtask(parentKey, title) {
+  const parent = normaliseIssueKey(parentKey);
+  if (!parent) throw new Error('A valid parent issue key is required, for example KAN-1.');
+  parentKey = parent;
   const projectKey = parentKey.split('-')[0];
   const summary = title.slice(0, 240).trim();
   // Idempotent: repeated clicks / agent calls must not duplicate subtasks.
   const existing = await existingSubtaskKey(parentKey, summary);
-  if (existing) return existing;
+  if (existing) return { key: existing, existing: true };
 
   const type = await subtaskTypeFor(projectKey);
   // Prefer the discovered type id. If createmeta was unavailable, try both
@@ -98,7 +114,7 @@ export async function createSubtask(parentKey, title) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fields }),
       });
-      if (res.ok) return (await res.json()).key;
+      if (res.ok) return { key: (await res.json()).key, existing: false };
       lastError = `${res.status}: ${await res.text()}`;
       // Only retry without labels when labels were the problem.
       if (!/label/i.test(lastError)) break;
@@ -108,11 +124,13 @@ export async function createSubtask(parentKey, title) {
 }
 
 export async function postComment(issueKey, adf) {
-  const res = await api.asUser().requestJira(route`/rest/api/3/issue/${issueKey}/comment`, {
+  const key = normaliseIssueKey(issueKey);
+  if (!key) throw new Error('A valid Jira issue key is required, for example KAN-1.');
+  const res = await api.asUser().requestJira(route`/rest/api/3/issue/${key}/comment`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ body: adf }),
   });
-  if (!res.ok) throw new Error(`Comment failed on ${issueKey} (${res.status})`);
+  if (!res.ok) throw new Error(`Comment failed on ${key} (${res.status})`);
   return true;
 }
