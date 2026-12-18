@@ -9,16 +9,22 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-<header>
+<div class="app">
+<aside class="sidebar">
   <div class="brand"><div class="logo">⚡</div><div>SolarSizer<small>NIGERIA</small></div></div>
-  <nav>
-    <a href="#size">Size my system</a>
-    <a href="#plan">My plan</a>
-    <a href="#savings">Savings</a>
-    <a href="#about">About</a>
+  <nav class="sidenav" aria-label="SolarSizer sections">
+    <button data-goto="home" class="on"><span>⌂</span>Home</button>
+    <button data-goto="size"><span>▦</span>Size my system</button>
+    <button data-goto="plan"><span>▤</span>My plan</button>
+    <button data-goto="savings"><span>₦</span>Savings</button>
+    <button data-goto="about"><span>ⓘ</span>About</button>
   </nav>
-</header>
+  <div class="side-note"><b id="sideHours">25.7 hours</b><span id="sideLoad">on your current load</span><button data-goto="size">Change my load →</button></div>
+  <p class="side-foot">Free for every home.<br>No sign up. No tracking.</p>
+</aside>
+<main class="wrap">
+<header class="mobilehead"><div class="brand"><div class="logo">⚡</div><div>SolarSizer<small>NIGERIA</small></div></div></header>
+<section class="page on" data-page="home">
 
 <section class="carousel" id="carousel" aria-label="SolarSizer highlights">
   <div class="bars"><i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
@@ -71,6 +77,17 @@
   </div>
 </section>
 
+<h2 class="sec">Pick a section</h2>
+<p class="sub" style="max-width:820px">SolarSizer is an app with sections, like PhysicsLab. Start at Size, then check your Plan and your Savings.</p>
+<div class="sectioncards">
+  <button data-goto="size"><i>▦</i><b>Size my system</b><span>Pick appliances and watch battery hours change live.</span></button>
+  <button data-goto="plan"><i>▤</i><b>My plan</b><span>Panels, battery, inverter, roof map and installer plan.</span></button>
+  <button data-goto="savings"><i>₦</i><b>Savings</b><span>Fuel money saved and payback time in months.</span></button>
+  <button data-goto="about"><i>ⓘ</i><b>About</b><span>Why it exists, how it works and honest limits.</span></button>
+</div>
+</section>
+<section class="page" data-page="size">
+<h2 class="sec" style="margin-top:6px">Size my system</h2>
 <div class="grid" id="size">
   <section class="card">
     <h2>What do you want to power?</h2>
@@ -106,12 +123,14 @@
     <div class="row"><span>Daily need</span><b id="dailyLabel">3.6 kWh</b></div>
     <div class="row"><span>Estimated cost</span><b id="costLabel">₦2.4m to ₦2.9m</b></div>
     <div class="battpick" id="battpick"><span class="lbl">Test a different battery size:</span></div>
-    <a class="cta" href="#plan">See my full plan</a>
+    <button class="cta" data-goto="plan">See my full plan</button>
     <p class="note">Prices are a guide from Nigerian market ranges, not a quote from one seller. Hours are an estimate with inverter losses included. A fridge switches on and off, and battery age and heat also matter.</p>
   </aside>
 </div>
 
-<h2 class="sec" id="plan">Your solar plan, explained simply</h2>
+</section>
+<section class="page" data-page="plan">
+<h2 class="sec" id="plan" style="margin-top:6px">Your solar plan, explained simply</h2>
 <p class="sub" style="max-width:820px">Every number below comes from the items you picked above. Change anything and the plan changes with it.</p>
 <div class="grid">
   <section class="card">
@@ -139,7 +158,9 @@
   </section>
 </div>
 
-<h2 class="sec" id="savings">What it saves you</h2>
+</section>
+<section class="page" data-page="savings">
+<h2 class="sec" id="savings" style="margin-top:6px">What it saves you</h2>
 <div class="card" style="margin-top:14px">
   <label style="margin-top:0">Generator hours you run each day: <span id="genVal">5 hours</span></label>
   <input type="range" id="genHours" min="0" max="16" value="5">
@@ -152,7 +173,9 @@
   <div class="card"><b id="payback">23 months</b><span>Payback time before the system has paid for itself, at the middle of the cost range.</span></div>
 </section>
 
-<h2 class="sec" id="about">About SolarSizer</h2>
+</section>
+<section class="page" data-page="about">
+<h2 class="sec" id="about" style="margin-top:6px">About SolarSizer</h2>
 <section class="card" style="margin-top:14px">
   <p class="sub">Many Nigerian homes buy solar by guesswork. A seller names a price, and the family only learns months later that the battery dies by midnight or the inverter trips when the pumping machine starts.</p>
   <p class="sub">SolarSizer exists so you can check the numbers yourself first. Pick what you power, see how many hours the battery will really carry it, how many panels refill it, and what a fair price range looks like, before you talk to any installer.</p>
@@ -162,6 +185,15 @@
 </section>
 
 <footer>SolarSizer NG. Free for every home, no sign up. Layout patterns were studied from real solar apps, then redrawn in original colours, icons and words for Nigeria.</footer>
+</section>
+</main>
+<nav class="bottomnav" aria-label="SolarSizer sections">
+  <button data-goto="home" class="on"><span>⌂</span>Home</button>
+  <button data-goto="size"><span>▦</span>Size</button>
+  <button data-goto="plan"><span>▤</span>Plan</button>
+  <button data-goto="savings"><span>₦</span>Savings</button>
+  <button data-goto="about"><span>ⓘ</span>About</button>
+</nav>
 </div>
 <script src="logic.js"></script>
 <script src="app.js"></script>

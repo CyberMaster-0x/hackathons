@@ -287,3 +287,21 @@
 
   render();
 })();
+
+/* App section navigation */
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var btns=[].slice.call(document.querySelectorAll('[data-goto]'));
+  function go(name, push){
+    if(!pages.some(function(p){return p.dataset.page===name;})) name='home';
+    pages.forEach(function(p){p.classList.toggle('on',p.dataset.page===name);});
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.goto===name);});
+    if(push!==false && location.hash!=='#'+name) history.pushState(null,'','#'+name);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.goto);});});
+  window.addEventListener('hashchange',function(){go(location.hash.slice(1)||'home',false);});
+  go(location.hash.slice(1)||'home',false);
+  var h=document.getElementById('hours'), sh=document.getElementById('sideHours'), sl=document.getElementById('sideLoad'), ld=document.getElementById('load');
+  if(h&&sh){new MutationObserver(function(){sh.textContent=h.textContent+' hours'; if(ld) sl.textContent='on '+ld.textContent+' load right now';}).observe(h,{childList:true,characterData:true,subtree:true});}
+})();
