@@ -3,18 +3,23 @@
 **Answer your hottest buyers first.** LeadRescue is a mobile first web app for
 Nigerian small businesses losing buyers in crowded WhatsApp and Instagram DMs.
 
-The seller connects their WhatsApp Business number once, and every new
-customer message enters LeadRescue on its own through the WhatsApp Business
-API. No copying message by message, no exporting 100 chats for 100 customers.
+The seller creates a free account, gets a seller code and a customer link,
+and shares the link. Buyers tap it and message the shared LeadRescue
+WhatsApp number; their first message carries the seller code, so every
+enquiry routes to the right seller inbox on its own. No copying message by
+message, no exporting 100 chats, and no technical setup for the seller, ever.
 Messages from the same buyer merge into one lead, pure greetings are ignored,
 and name, product, budget, location, phone number and urgency are pulled out
 as they write. Buyers rank hottest first with a ready reply.
 
-This build is a working demo of that flow: incoming messages are a clearly
-labelled simulation replayed through the same ingest path a WhatsApp Business
-API webhook would feed. No WhatsApp account is connected here. Importing an
-old chat export or pasting enquiries remains as a small fallback for messages
-from before connecting.
+LeadRescue is live and free at
+https://leadrescue-production-c23fd205.up.railway.app with real seller
+signup, a shared WhatsApp number, a ranked inbox and replies sent back on
+WhatsApp from inside the app. This folder is the public example page:
+incoming messages are a clearly labelled simulation replayed through the
+same ranking path, so judges can see the inbox in seconds, then create a
+real account. Importing an old chat export or pasting enquiries remains as
+a small fallback.
 
 Built for Dev Winter of Creativity, deadline 17 December 2026, 11:00pm Lagos.
 
@@ -60,13 +65,11 @@ reply and follow up wording, and the dashboard summary.
 - Replies and follow ups are drafts. The owner copies, edits and sends.
   Negotiation, inspection and payment stay with the owner.
 - Leads and business name save in localStorage on the device only.
-- App shell with a prominent green Connect WhatsApp button in the header,
-  hero, inbox card, settings and navigation. Tapping it opens a four step
-  connect wizard: business name and WhatsApp number, how the real Meta
-  WhatsApp Business API connection works, a clearly labelled demo
-  verification code, then a demo connected state that starts the live inbox.
+- App shell with a prominent green Create free account button in the header,
+  hero, inbox card, settings and navigation, linking to the live product.
+  There is no connect wizard and no technical phase for sellers.
   Sidebar navigation on desktop, bottom tab bar on phone: Inbox, Reply
-  next, Leads, Connect, Settings.
+  next, Leads, Sign up free, Settings.
 - Live demo simulation: 8 incoming messages from 6 buyers arrive on a timer,
   a greeting is ignored, one buyer messages twice and climbs the ranking,
   and Reply next ends on the hottest buyer. Open the live link with ?demo=1.
@@ -75,13 +78,12 @@ reply and follow up wording, and the dashboard summary.
 
 - Rules can miss unusual wording. The original message stays one tap away on
   every lead so the owner can check.
-- It does not connect to WhatsApp yet. The live inbox on this page is a
-  simulation, labelled as such, because connecting a real number needs Meta
-  WhatsApp Business API setup and a webhook backend. The wizard is a demo
-  connection and says so at every step.
-- Next step: connect the WhatsApp Business API webhook to the same ingest
-  path the simulation uses, so real customer messages stream in, get ranked,
-  and the owner approves replies before anything is promised.
+- The inbox on this page is an example simulation, labelled as such. The
+  live product runs the real flow: free signup, customer link, shared
+  WhatsApp number, ranked inbox, reply from inside the app.
+- Early access runs on a WhatsApp test number while the permanent business
+  number is approved, so a customer sends one short join message the first
+  time. Accounts, codes and leads carry over.
 
 ## Tech
 
