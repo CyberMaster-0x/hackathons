@@ -11,9 +11,9 @@
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="logo">⚡</div><div>SolarSizer<small>NIGERIA</small></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><div>SolarSizer<small>NIGERIA</small></div></div>
   <nav class="sidenav" aria-label="SolarSizer sections">
-    <button data-goto="home" class="on"><span>⌂</span>Home</button>
+    <button data-goto="home" class="on"><span aria-hidden="true">⌂</span>Home</button>
     <button data-goto="size"><span>▦</span>Size my system</button>
     <button data-goto="plan"><span>▤</span>My plan</button>
     <button data-goto="savings"><span>₦</span>Savings</button>
@@ -23,7 +23,7 @@
   <p class="side-foot">Free for every home.<br>No sign up. No tracking.</p>
 </aside>
 <main class="wrap">
-<header class="mobilehead"><div class="brand"><div class="logo">⚡</div><div>SolarSizer<small>NIGERIA</small></div></div></header>
+<header class="mobilehead"><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><div>SolarSizer<small>NIGERIA</small></div></div></header>
 <section class="page on" data-page="home">
 
 <section class="carousel" id="carousel" aria-label="SolarSizer highlights">
@@ -31,13 +31,13 @@
   <div class="slide on">
     <div class="scene"><div class="sun"></div><div class="roof"></div>
       <div class="panels-art"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <span class="chip"><i>☀</i> Panels, sized for your roof</span>
+    <span class="chip">Panels, sized for your roof</span>
     <h1>Sunlight in.<br>Power out.</h1>
     <p>Tell SolarSizer what you run. It works out how many panels refill your battery on a normal sunny day in Nigeria.</p>
   </div>
   <div class="slide">
     <div class="scene"></div>
-    <span class="chip"><i>▭</i> Battery hours, live</span>
+    <span class="chip">Battery hours, live</span>
     <h1>Know how long<br>it will last.</h1>
     <p id="slideRuntimeText">Turn things on and off below, and watch the hours change at once.</p>
     <div class="bigstat"><div class="ring" id="ring"><i id="ringPct">82%</i></div>
@@ -45,14 +45,14 @@
   </div>
   <div class="slide">
     <div class="scene"><div class="sun"></div></div>
-    <span class="chip"><i>⚡</i> Inverter, surge ready</span>
+    <span class="chip">Inverter, surge ready</span>
     <h1>Strong enough<br>for the surge.</h1>
     <p>Fridge, pumping machine and freezer pull extra power when they start. SolarSizer sizes the inverter for that first hard pull, not only the steady load.</p>
     <div class="bigstat"><b id="slideInverter">3.5</b><span>kVA inverter recommended</span></div>
   </div>
   <div class="slide">
     <div class="scene"></div>
-    <span class="chip"><i>₦</i> Savings, in naira</span>
+    <span class="chip">Savings, in naira</span>
     <h1>Stop feeding<br>the generator.</h1>
     <p>See fuel money saved every month, and how many months before the system pays for itself.</p>
     <div class="bigstat"><b id="slideSaving">₦114k</b><span>saved every month, your figures</span></div>
@@ -67,18 +67,18 @@
 
 <section class="card flow">
   <h2>Watch your power move</h2>
-  <p class="sub">The same live energy flow the big solar apps show, explained for a Nigerian home. Sun, panels, inverter, battery and your load, all in one picture, all updating as you choose.</p>
+  <p class="sub">Your sun, panels, inverter, battery and home load in one line. The figures update as you change your gadgets.</p>
   <div class="flowline">
-    <div class="node"><div class="ic">☀️</div><b>Sun</b><span id="flowSun">5.2 sun hours</span></div><div class="wire"><i></i></div>
+    <div class="node"><div class="ic" aria-hidden="true">☀</div><b>Sun</b><span id="flowSun">5.2 sun hours</span></div><div class="wire"><i></i></div>
     <div class="node"><div class="ic">▦</div><b id="flowPanels">6 panels</b><span id="flowPeak">3.3 kW peak</span></div><div class="wire"><i></i></div>
     <div class="node"><div class="ic">⚡</div><b>Inverter</b><span id="flowInverter">3.5 kVA</span></div><div class="wire"><i></i></div>
-    <div class="node"><div class="ic">🔋</div><b>Battery</b><span id="flowBattery">5 kWh · 82%</span></div><div class="wire"><i></i></div>
-    <div class="node"><div class="ic">🏠</div><b>Your home</b><span id="flowLoad">132W now</span></div>
+    <div class="node"><div class="ic" aria-hidden="true">▭</div><b>Battery</b><span id="flowBattery">5 kWh · 82%</span></div><div class="wire"><i></i></div>
+    <div class="node"><div class="ic" aria-hidden="true">⌂</div><b>Your home</b><span id="flowLoad">132W now</span></div>
   </div>
 </section>
 
 <h2 class="sec">Pick a section</h2>
-<p class="sub" style="max-width:820px">SolarSizer is an app with sections, like PhysicsLab. Start at Size, then check your Plan and your Savings.</p>
+<p class="sub narrow">Start with your gadgets, then check the plan and what it saves.</p>
 <div class="sectioncards">
   <button data-goto="size"><i>▦</i><b>Size my system</b><span>Pick appliances and watch battery hours change live.</span></button>
   <button data-goto="plan"><i>▤</i><b>My plan</b><span>Panels, battery, inverter, roof map and installer plan.</span></button>
@@ -89,7 +89,6 @@
 <section class="page" data-page="size">
 <div class="sizehead">
   <div>
-    <span class="kicker">✎ Your gadgets, your real watts</span>
     <h2 class="sec">Size my system</h2>
     <p class="sub">No two homes have the same gadgets. A small TV can be 45W and a big one 150W, so nothing here is fixed. For every gadget, set how many you have, the watts written on <b>your own</b> gadget, and how many hours a day you use it. The battery hours, panels and price follow your figures at once.</p>
   </div>
@@ -112,7 +111,7 @@
   <button class="ghostbtn" id="resetFigures" type="button">Reset watts and hours</button>
 </div>
 
-<div class="grid sizegrid" id="size">
+<div class="grid sizegrid">
   <section class="card sizecard">
     <div class="cardhead">
       <h2>What do you want to power?</h2>
@@ -121,7 +120,7 @@
     <div class="apps" id="apps"></div>
 
     <form class="addgadget" id="addGadget">
-      <h3>＋ Add your own gadget</h3>
+      <h3>Add your own gadget</h3>
       <p>Not on the list? Add it with its real watts, for example a 350W freezer, a 1,200W microwave or a 25W rechargeable fan.</p>
       <div class="addgrid">
         <label>Gadget name<input id="customName" type="text" maxlength="48" placeholder="e.g. Microwave" autocomplete="off"></label>
@@ -152,7 +151,7 @@
   </section>
 
   <aside class="dark summary" aria-live="polite">
-    <span class="kicker darkkicker">Live, from your figures</span>
+    <p class="summary-label">Live from your figures</p>
     <h2>Your battery will carry this load for</h2>
     <div class="hours"><span id="hours">25.7</span> <small>hours</small></div>
     <div class="meter"><i id="meter"></i></div>
@@ -163,6 +162,7 @@
     <div class="row"><span>Panels you need</span><b id="panelsLabel">6 × 550W</b></div>
     <div class="row"><span>Inverter you need</span><b id="inverterLabel">3.5 kVA</b></div>
     <div class="row"><span>Estimated cost</span><b id="costLabel">₦2.4m to ₦2.9m</b></div>
+    <div class="feasible" id="feasible" aria-live="polite"></div>
     <div class="battpick" id="battpick"><span class="lbl">Test a different battery size:</span></div>
     <button class="cta" data-goto="plan">See my full plan</button>
     <p class="note">Prices are a guide from Nigerian market ranges, not a quote from one seller. Hours are an estimate with inverter losses included. A fridge switches on and off, and battery age and heat also matter.</p>
@@ -171,23 +171,23 @@
 
 </section>
 <section class="page" data-page="plan">
-<h2 class="sec" id="plan" style="margin-top:6px">Your solar plan, explained simply</h2>
-<p class="sub" style="max-width:820px">Every number below comes from the gadgets, watts and hours you entered yourself. Change anything and the plan changes with it.</p>
+<h2 class="sec">Your solar plan, explained simply</h2>
+<p class="sub narrow">Every number below comes from the gadgets, watts and hours you entered yourself. Change anything and the plan changes with it.</p>
 <div class="grid">
   <section class="card">
     <h2>Where your power goes each day</h2>
     <p class="sub">The biggest eaters are at the top. If the price is too high, this table shows you what to reduce first.</p>
-    <table><thead><tr><th>Item</th><th class="r">Your watts</th><th class="r">Hours a day</th><th class="r">kWh a day</th><th></th></tr></thead>
-    <tbody id="breakdown"></tbody></table>
-    <p class="sub" id="planSummary" style="margin-top:16px"></p>
-    <button class="cta" id="downloadPlan" style="border:3px solid var(--ink)">Download my plan for an installer</button>
+    <div class="tablewrap"><table><thead><tr><th>Item</th><th class="r">Your watts</th><th class="r">Hours a day</th><th class="r">kWh a day</th><th></th></tr></thead>
+    <tbody id="breakdown"></tbody></table></div>
+    <p class="sub" id="planSummary"></p><div class="feasible light" id="planFeasible"></div>
+    <button class="cta" id="downloadPlan" >Download my plan for an installer</button>
   </section>
   <section class="card">
     <h2>Your roof, panel by panel</h2>
     <p class="sub">Each tile is one panel, like the panel maps in the big solar apps. Tap a tile to mark shade and see what it costs you.</p>
     <div class="tiles" id="tiles"></div>
-    <p class="sub" id="panelHealth" style="margin-top:16px"></p>
-    <h2 style="margin-top:10px">Sun through your day</h2>
+    <p class="sub" id="panelHealth"></p>
+    <h2>Sun through your day</h2>
     <p class="sub">Power rises to midday and falls by evening. SolarSizer plans charging around your real sun hours, not a perfect day.</p>
     <svg class="curve" viewBox="0 0 600 190" role="img" aria-label="Sun power curve through the day">
       <path id="sunPath" d="" fill="rgba(183,240,74,.45)" stroke="#07110b" stroke-width="5"/>
@@ -201,9 +201,9 @@
 
 </section>
 <section class="page" data-page="savings">
-<h2 class="sec" id="savings" style="margin-top:6px">What it saves you</h2>
-<div class="card" style="margin-top:14px">
-  <label style="margin-top:0">Generator hours you run each day: <span id="genVal">5 hours</span></label>
+<h2 class="sec">What it saves you</h2>
+<div class="card">
+  <label>Generator hours you run each day: <span id="genVal">5 hours</span></label>
   <input type="range" id="genHours" min="0" max="16" value="5">
   <label>Petrol price per litre: <span id="fuelVal">₦950</span></label>
   <input type="range" id="fuelPrice" min="600" max="1600" step="10" value="950">
@@ -216,8 +216,8 @@
 
 </section>
 <section class="page" data-page="about">
-<h2 class="sec" id="about" style="margin-top:6px">About SolarSizer</h2>
-<section class="card" style="margin-top:14px">
+<h2 class="sec">About SolarSizer</h2>
+<section class="card">
   <p class="sub">Many Nigerian homes buy solar by guesswork. A seller names a price, and the family only learns months later that the battery dies by midnight or the inverter trips when the pumping machine starts.</p>
   <p class="sub">SolarSizer exists so you can check the numbers yourself first. Pick what you power, see how many hours the battery will really carry it, how many panels refill it, and what a fair price range looks like, before you talk to any installer.</p>
   <p class="sub">Everything runs on your phone or computer. No sign up, no tracking, and it works offline after the first load.</p>
@@ -229,7 +229,7 @@
 </section>
 </main>
 <nav class="bottomnav" aria-label="SolarSizer sections">
-  <button data-goto="home" class="on"><span>⌂</span>Home</button>
+  <button data-goto="home" class="on"><span aria-hidden="true">⌂</span>Home</button>
   <button data-goto="size"><span>▦</span>Size</button>
   <button data-goto="plan"><span>▤</span>Plan</button>
   <button data-goto="savings"><span>₦</span>Savings</button>

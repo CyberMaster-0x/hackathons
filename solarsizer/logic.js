@@ -164,9 +164,34 @@
     var costLow = partsLow * (1 + PRICES.installShare.low);
     var costHigh = partsHigh * (1 + PRICES.installShare.high);
 
+    var panelDailyKwh = panels * PANEL_WATTS * sunHours * PANEL_DERATE / 1000;
+    var batteryUsableKwh = batteryKwh * LITHIUM_DOD * INVERTER_EFF;
+    var warnings = [];
+    if (sum.loadW && batteryNeedKwh > BATTERY_SIZES_KWH[BATTERY_SIZES_KWH.length - 1]) {
+      warnings.push('This load needs more battery than the largest size shown. Reduce what runs during backup, or plan a bigger battery bank with an installer.');
+    }
+    if (sum.loadW && inverterNeedKva > INVERTER_SIZES_KVA[INVERTER_SIZES_KVA.length - 1]) {
+      warnings.push('The starting surge is above the largest inverter shown. Do not start the biggest motors together.');
+    }
+    if (sum.loadW >= 3000) {
+      warnings.push('This is a heavy load to run all at once. The hours assume everything selected is on together, so stagger the pumping machine, freezer and air conditioner.');
+    }
+    if (nepaHours >= 8 && sum.dailyWh) {
+      warnings.push('This plan leans on NEPA for part of the day. If NEPA drops, the panels and battery will feel smaller than shown.');
+    }
+    if (sum.dailyKwh >= 15) {
+      warnings.push('Daily use is high for a home system. Check the biggest items first before paying for more panels.');
+    }
+    var verdict = !sum.loadW ? 'Add a gadget to check the plan.'
+      : warnings.length ? 'Possible, with care.'
+      : 'This plan looks workable.';
     return {
       loadW: sum.loadW, dailyWh: sum.dailyWh, dailyKwh: sum.dailyKwh,
       surgeW: sum.surgeW, items: sum.items,
+      panelDailyKwh: round(panelDailyKwh, 2),
+      batteryUsableKwh: round(batteryUsableKwh, 2),
+      inverterNeedKva: round(inverterNeedKva, 2),
+      warnings: warnings, verdict: verdict,
       sunHours: sunHours, backupHours: backupHours, nepaHours: nepaHours,
       panels: panels, panelWatts: panels * PANEL_WATTS,
       batteryKwh: batteryKwh, batteryNeedKwh: round(batteryNeedKwh, 2),

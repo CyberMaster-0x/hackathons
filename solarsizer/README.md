@@ -35,6 +35,12 @@ panel map where you can mark shade, a sun through the day curve, generator
 fuel money saved every month, payback time, and a one page plan you can
 download and take to any installer.
 
+The plan also checks itself in plain language. It reports how much energy
+the panels should make on a normal sunny day, how much battery is usable
+after losses, and warns when the load is heavy to run all at once, when the
+plan leans too much on NEPA, or when the battery or inverter needed is above
+the largest size shown.
+
 Everything runs on the device. No sign up, no tracking, works offline after
 the first load. Your choices are remembered on your own phone or computer.
 
@@ -54,9 +60,9 @@ Pure sizing maths lives in `logic.js`, shared between the browser and Node.
 node tests/logic.test.js
 ```
 
-29 tests cover the runtime tracker examples, load and surge maths, panel,
+32 tests cover the runtime tracker examples, load and surge maths, panel,
 battery and inverter sizing, editable wattage, quantity and hours per
-gadget, custom gadgets, cost ranges, generator savings and payback.
+gadget, custom gadgets, feasibility warnings, cost ranges, generator savings and payback.
 
 ## Honest limits
 

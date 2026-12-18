@@ -37,6 +37,22 @@
   var appsBox = $('apps');
   var cardEls = {};
 
+  function iconSvg(id) {
+    var paths = {
+      tv: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 21h6"/>',
+      fan: '<circle cx="12" cy="12" r="1.6"/><path d="M12 10V4a2 2 0 0 1 4 2c0 2-2 4-4 4zM14 12h6a2 2 0 0 1-2 4c-2 0-4-2-4-4zM12 14v6a2 2 0 0 1-4-2c0-2 2-4 4-4zM10 12H4a2 2 0 0 1 2-4c2 0 4 2 4 4zM12 21v-3"/>',
+      lights: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3 11c-.7.5-1 1-1 2h-4c0-1-.3-1.5-1-2a6 6 0 0 1 3-11z"/>',
+      laptop: '<rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/>',
+      fridge: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 7v1M9 13v2"/>',
+      freezer: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M4 11h16M9 15h6"/>',
+      washer: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 7h.01M11 7h5"/>',
+      blender: '<path d="M7 3h10l-2 11H9L7 3zM9 14h6v4H9zM8 21h8"/>',
+      pump: '<path d="M12 3c4 5 6 8 6 11a6 6 0 1 1-12 0c0-3 2-6 6-11z"/>',
+      ac: '<rect x="3" y="5" width="18" height="7" rx="2"/><path d="M7 16c0 2-1 2-1 4M12 16v5M17 16c0 2 1 2 1 4"/>'
+    };
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      (paths[id] || '<path d="M9 3v6M15 3v6M7 9h10v3a5 5 0 0 1-10 0V9zM12 17v4"/>') + '</svg>';
+  }
   function esc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -78,7 +94,7 @@
       div.id = 'app-' + a.id;
       div.innerHTML =
         '<div class="app-top">' +
-          '<span class="ic" aria-hidden="true">' + a.icon + '</span>' +
+          '<span class="ic" aria-hidden="true">' + iconSvg(a.id) + '</span>' +
           '<span class="app-name"><b>' + esc(a.name) + '</b>' +
           '<span class="typical">Typical ' + a.watts + 'W · ' + esc(a.range || '') +
           (a.custom ? ' · added by you' : '') + '</span></span>' +
@@ -146,7 +162,7 @@
       return;
     }
     var id = 'custom-' + Date.now().toString(36);
-    state.custom.push({ id: id, name: name, icon: '🔌', watts: S.clamp(watts, 1, 10000), hours: hours, motor: $('customMotor').checked });
+    state.custom.push({ id: id, name: name, icon: 'plug', watts: S.clamp(watts, 1, 10000), hours: hours, motor: $('customMotor').checked });
     state.selection[id] = qty;
     state.mode = 'custom';
     $('customName').value = ''; $('customWatts').value = '';
@@ -286,6 +302,13 @@
     $('costLabel').textContent = r.costMid
       ? S.formatNaira(r.costLow) + ' to ' + S.formatNaira(r.costHigh) : '—';
 
+    var feasHtml = '<b>' + esc(r.verdict) + '</b>' +
+      (r.loadW ? '<span>Panels make about ' + r.panelDailyKwh.toFixed(1) + ' kWh on a normal sunny day. The recommended battery gives about ' +
+        r.batteryUsableKwh.toFixed(1) + ' kWh after losses.</span>' : '') +
+      r.warnings.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('');
+    $('feasible').innerHTML = feasHtml;
+    $('planFeasible').innerHTML = feasHtml;
+
     // Carousel live values
     $('slideHours').textContent = fmtHours(hours);
     $('ringPct').textContent = state.charge + '%';
@@ -297,7 +320,7 @@
       : 'Pick what you power below, and watch the hours change at once.';
     $('slideInverter').textContent = r.inverterKva || '—';
     $('slideSaving').textContent = save.monthlySaving ? S.formatNaira(save.monthlySaving) : '₦0';
-    $('railPanels').textContent = r.panels ? r.panels + ' panels for your roof' : 'Sunlight in';
+    $('railPanels').textContent = r.panels ? r.panels + (r.panels === 1 ? ' panel for your roof' : ' panels for your roof') : 'Sunlight in';
     $('railHours').textContent = fmtHours(hours) + ' hours live';
 
     // Energy flow
@@ -311,7 +334,7 @@
     // Breakdown table
     var maxDaily = r.items.length ? r.items[0].dailyWh : 1;
     $('breakdown').innerHTML = r.items.map(function (it) {
-      return '<tr><td>' + it.icon + ' ' + it.name + (it.qty > 1 ? ' ×' + it.qty : '') + '</td>' +
+      return '<tr><td>' + esc(it.name) + (it.qty > 1 ? ' ×' + it.qty : '') + '</td>' +
         '<td class="r">' + it.unitWatts + 'W × ' + it.qty + ' = ' + it.watts + 'W</td><td class="r">' + it.hours + '</td>' +
         '<td class="r">' + (it.dailyWh / 1000).toFixed(2) + '</td>' +
         '<td><div class="bar"><i style="width:' + Math.round(it.dailyWh / maxDaily * 100) + '%"></i></div></td></tr>';

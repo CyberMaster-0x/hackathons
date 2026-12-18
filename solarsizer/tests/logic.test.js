@@ -158,4 +158,20 @@ test('edited figures flow through full sizing', () => {
   assert.ok(heavy.panels >= base.panels);
 });
 
+test('feasibility verdict and panel energy are reported', () => {
+  const r = S.sizeSystem({ selection: S.MODES.essential, sunHours: 5.2, backupHours: 8, nepaHours: 6 });
+  assert.ok(r.panelDailyKwh > 0 && r.batteryUsableKwh > 0);
+  assert.ok(/workable|care/.test(r.verdict));
+  assert.ok(Array.isArray(r.warnings));
+});
+test('heavy simultaneous load gets a plain warning', () => {
+  const r = S.sizeSystem({ selection: { ac: 3, pump: 1, freezer: 1 }, sunHours: 5.2, backupHours: 8, nepaHours: 6 });
+  assert.ok(r.loadW >= 3000);
+  assert.ok(r.warnings.some(w => /heavy load|stagger/.test(w)));
+});
+test('plan leaning on NEPA is flagged', () => {
+  const r = S.sizeSystem({ selection: S.MODES.comfort, sunHours: 4.5, backupHours: 8, nepaHours: 12 });
+  assert.ok(r.warnings.some(w => /NEPA/.test(w)));
+});
+
 console.log(`\n${passed} tests passed`);
