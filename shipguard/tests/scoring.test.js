@@ -90,3 +90,26 @@ test('normaliseIssue reads raw Jira fields', () => {
   assert.equal(issue.hasAcceptanceCriteria, true);
   assert.equal(issue.assignee, null);
 });
+
+import { pickSubtaskType, normaliseProjectKey } from '../src/lib/subtask.js';
+
+test('subtask type is discovered, not guessed by spelling', () => {
+  // Team-managed KAN: type named "Subtask"
+  assert.equal(pickSubtaskType([
+    { id: '10001', name: 'Task', subtask: false },
+    { id: '10002', name: 'Subtask', subtask: true },
+  ]).id, '10002');
+  // Company-managed: type named "Sub-task"
+  assert.equal(pickSubtaskType([
+    { id: '5', name: 'Sub-task', subtask: true },
+  ]).id, '5');
+  assert.equal(pickSubtaskType([{ id: '1', name: 'Task', subtask: false }]), null);
+});
+
+test('Rovo project key is normalised and validated', () => {
+  assert.equal(normaliseProjectKey(' kan '), 'KAN');
+  assert.equal(normaliseProjectKey('PAY'), 'PAY');
+  assert.equal(normaliseProjectKey(''), null);
+  assert.equal(normaliseProjectKey('KAN-4'), null);
+  assert.equal(normaliseProjectKey(undefined), null);
+});

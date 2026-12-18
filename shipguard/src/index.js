@@ -1,6 +1,7 @@
 import ResolverModule from '@forge/resolver';
 import { assessRelease, assessIssue, riskSummaryText, toAdf, RULES } from './lib/scoring.js';
 import { fetchReleaseIssues, fetchIssue, createSubtask, postComment } from './lib/jira.js';
+import { normaliseProjectKey } from './lib/subtask.js';
 
 // @forge/resolver is CommonJS. Under ESM ("type": "module") the default
 // import is the whole namespace object ({ default: Resolver, makeResolver }),
@@ -53,8 +54,20 @@ resolver.define('postSummary', async ({ payload }) => {
 export const handler = resolver.getDefinitions();
 
 // Rovo agent actions. Same engine, so the agent answer always matches the page.
+// The LLM can pass the project key in any case, or omit it: normalise and
+// fail with a clear, speakable error instead of a broken JQL query.
+function rovoProjectKey(payload) {
+  const key = normaliseProjectKey(
+    payload?.projectKey || payload?.context?.jira?.projectKey,
+  );
+  if (!key) {
+    throw new Error('I need the Jira project key, for example KAN, to check this release.');
+  }
+  return key;
+}
+
 export async function getReleaseRiskAction(payload) {
-  const result = await releaseRisk(payload.projectKey, payload.fixVersion);
+  const result = await releaseRisk(rovoProjectKey(payload), payload.fixVersion);
   return {
     verdict: result.verdict, score: result.score, counts: result.counts,
     topRisks: result.risks.slice(0, 8).map((r) => ({
@@ -65,7 +78,7 @@ export async function getReleaseRiskAction(payload) {
 }
 
 export async function createMitigationChecklistAction(payload) {
-  const result = await releaseRisk(payload.projectKey, payload.fixVersion);
+  const result = await releaseRisk(rovoProjectKey(payload), payload.fixVersion);
   const created = [];
   const failed = [];
   for (const item of result.checklist.slice(0, 10)) {
@@ -79,7 +92,7 @@ export async function createMitigationChecklistAction(payload) {
 }
 
 export async function postRiskSummaryAction(payload) {
-  const result = await releaseRisk(payload.projectKey, payload.fixVersion);
+  const result = await releaseRisk(rovoProjectKey(payload), payload.fixVersion);
   const text = riskSummaryText(result, payload.fixVersion || payload.projectKey);
   await postComment(payload.issueKey, toAdf(text));
   return { postedTo: payload.issueKey, verdict: result.verdict, score: result.score };
