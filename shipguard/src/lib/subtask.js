@@ -11,7 +11,10 @@ export function pickSubtaskType(issueTypes = []) {
   );
 }
 
+// Must agree with normaliseProjectKeyStrict in validation.js (2-20 chars).
+// The old loose pattern accepted 1-char and over-long keys here, then JQL
+// building rejected them later with a confusing generic error.
 export function normaliseProjectKey(value) {
   const key = String(value || '').trim().toUpperCase();
-  return /^[A-Z][A-Z0-9_]*$/.test(key) ? key : null;
+  return /^[A-Z][A-Z0-9_]{1,19}$/.test(key) ? key : null;
 }

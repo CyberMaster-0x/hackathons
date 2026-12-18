@@ -3,6 +3,7 @@ import { assessRelease, assessIssue, configuredRules, riskSummaryText, toAdf } f
 import { fetchReleaseIssues, fetchIssue, fetchProjectVersions, createSubtask, postComment } from './lib/jira.js';
 import { normaliseProjectKey } from './lib/subtask.js';
 import { normaliseFixVersion, normaliseIssueKey, validateMitigationItems } from './lib/validation.js';
+import { parseRovoPayload } from './lib/rovo.js';
 
 // @forge/resolver is CommonJS. Under ESM ("type": "module") the default
 // import is the whole namespace object ({ default: Resolver, makeResolver }),
@@ -74,14 +75,20 @@ resolver.define('postSummary', async ({ payload }) => {
 export const handler = resolver.getDefinitions();
 
 // Rovo agent actions. Same engine, so the agent answer always matches the page.
-function rovoProjectKey(payload) {
-  const key = normaliseProjectKey(payload?.projectKey || payload?.context?.jira?.projectKey);
-  if (!key) throw new Error('I need the Jira project key, for example KAN, to check this release.');
-  return key;
+// Inputs come from an LLM: parse tolerantly (aliases, issue keys, context
+// URLs, "null" fixVersion) via parseRovoPayload, ask only when the project
+// genuinely cannot be determined.
+function rovoInputs(payload) {
+  const inputs = parseRovoPayload(payload);
+  if (!inputs.projectKey) {
+    throw new Error('I need the Jira project key, for example KAN, to check this release. Ask the user which project, then call this action again with that key.');
+  }
+  return inputs;
 }
 
 export async function getReleaseRiskAction(payload = {}) {
-  const result = await releaseRisk(rovoProjectKey(payload), payload.fixVersion, payload.ruleConfig);
+  const inputs = rovoInputs(payload);
+  const result = await releaseRisk(inputs.projectKey, inputs.fixVersion, inputs.ruleConfig);
   return {
     verdict: result.verdict, score: result.score, counts: result.counts,
     scope: result.scope, breakdown: result.breakdown,
@@ -94,15 +101,18 @@ export async function getReleaseRiskAction(payload = {}) {
 }
 
 export async function createMitigationChecklistAction(payload = {}) {
-  const result = await releaseRisk(rovoProjectKey(payload), payload.fixVersion, payload.ruleConfig);
+  const inputs = rovoInputs(payload);
+  const result = await releaseRisk(inputs.projectKey, inputs.fixVersion, inputs.ruleConfig);
   const outcome = await createChecklist(result.checklist.slice(0, 10));
   return { ...outcome, verdict: result.verdict, score: result.score, scope: result.scope };
 }
 
 export async function postRiskSummaryAction(payload = {}) {
-  const issueKey = normaliseIssueKey(payload.issueKey);
-  if (!issueKey) throw new Error('I need a valid Jira issue key, for example KAN-1, to post the summary.');
-  const result = await releaseRisk(rovoProjectKey(payload), payload.fixVersion, payload.ruleConfig);
+  const inputs = parseRovoPayload(payload);
+  const issueKey = inputs.issueKey;
+  if (!issueKey) throw new Error('I need a valid Jira issue key, for example KAN-1, to post the summary. Ask the user which issue, then call this action again.');
+  // Project is derivable from the issue key, so it is not required here.
+  const result = await releaseRisk(inputs.projectKey, inputs.fixVersion, inputs.ruleConfig);
   const text = riskSummaryText(result, result.fixVersion || result.projectKey);
   await postComment(issueKey, toAdf(text));
   return { postedTo: issueKey, verdict: result.verdict, score: result.score, scope: result.scope };

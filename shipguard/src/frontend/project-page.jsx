@@ -3,7 +3,35 @@ import ForgeReconciler, {
   Text, Strong, Em, Heading, Stack, Inline, Lozenge, Button, SectionMessage,
   Spinner, Select, Checkbox, Textfield, ProgressBar,
 } from '@forge/react';
-import { invoke } from '@forge/bridge';
+import { invoke, rovo } from '@forge/bridge';
+
+
+// Reachable entry point for the Rovo agent. Without this, users had to find
+// Chat > Browse Agents > Enable on their own, and on sites where Rovo is
+// not activated the agent silently never appears. isEnabled lets us say
+// exactly that instead of looking broken.
+const openRovo = async (prompt, setNotice) => {
+  try {
+    if (!(await rovo.isEnabled())) {
+      setNotice({
+        appearance: 'warning',
+        text: 'Rovo is not enabled on this Jira site yet, so ShipGuard Release Captain cannot open here. A site admin must activate Rovo, then open Chat, choose Browse Agents, and enable ShipGuard Release Captain. The Release Radar on this page still works without Rovo.',
+      });
+      return;
+    }
+    await rovo.open({
+      type: 'forge',
+      agentName: 'ShipGuard Release Captain',
+      agentKey: 'shipguard-agent',
+      prompt,
+    });
+  } catch (e) {
+    setNotice({
+      appearance: 'error',
+      text: `Could not open Rovo: ${e.message || e}. If Rovo was just activated, enable ShipGuard Release Captain under Chat, Browse Agents, then try again.`,
+    });
+  }
+};
 
 const severityAppearance = { critical: 'removed', high: 'moved', medium: 'inprogress' };
 
@@ -91,9 +119,17 @@ const App = () => {
             <Text>{`This will create up to ${Math.min(10, data.checklist.length)} real Jira subtasks. Existing identical subtasks will be reused, not duplicated. Select the button again to confirm.`}</Text>
           </SectionMessage>
         )}
-        <Button appearance="primary" isDisabled={busy || data.checklist.length === 0} onClick={createChecklist}>
-          {busy ? 'Working…' : confirmCreate ? 'Confirm create mitigation subtasks' : 'Create mitigation checklist as subtasks'}
-        </Button>
+        <Inline space="space.150">
+          <Button appearance="primary" isDisabled={busy || data.checklist.length === 0} onClick={createChecklist}>
+            {busy ? 'Working…' : confirmCreate ? 'Confirm create mitigation subtasks' : 'Create mitigation checklist as subtasks'}
+          </Button>
+          <Button isDisabled={busy} onClick={() => openRovo(
+            `What will block project ${data.projectKey}${data.fixVersion ? ` release ${data.fixVersion}` : ''}? Use the get-release-risk action with projectKey ${data.projectKey}${data.fixVersion ? ` and fixVersion ${data.fixVersion}` : ''}.`,
+            setNotice,
+          )}>
+            Ask ShipGuard in Rovo
+          </Button>
+        </Inline>
       </Stack>
 
       <Stack space="space.150">

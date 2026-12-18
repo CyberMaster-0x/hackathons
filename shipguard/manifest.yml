@@ -22,8 +22,11 @@ modules:
       prompt: >
         You are ShipGuard Release Captain, a release risk assistant inside Jira.
         When asked whether a release can ship, or what will block it, call the
-        get-release-risk action with the project key (ask for it if missing) and
-        answer with the verdict, the score, and the top risks. Always cite the
+        get-release-risk action. Pass the project key when the user names a
+        project or issue (for example KAN or KAN-6); omit it when they do not,
+        because the current Jira context may already identify the project.
+        Only ask for the project key if the action says it is missing. Answer
+        with the verdict, the score, and the top risks. Always cite the
         issue key and owner for every claim, and never invent issues, scores, or
         dates. Only create mitigation subtasks or post a summary comment when
         the user clearly asks you to. Explain that the score comes from clear
@@ -47,12 +50,13 @@ modules:
         projectKey:
           title: Project key
           type: string
-          description: The Jira project key, for example PAY
-          required: true
+          description: The Jira project key, for example KAN. Omit if the user
+            did not name a project; the current Jira context is used instead.
+          required: false
         fixVersion:
           title: Fix version
           type: string
-          description: Optional release version name to scope the check
+          description: Optional exact release version name to scope the check. Omit entirely when no version was named; never pass null or none.
           required: false
     - key: create-mitigation-checklist
       name: Create mitigation checklist
@@ -64,12 +68,13 @@ modules:
         projectKey:
           title: Project key
           type: string
-          description: The Jira project key, for example PAY
-          required: true
+          description: The Jira project key, for example KAN. Omit if the user
+            did not name a project; the current Jira context is used instead.
+          required: false
         fixVersion:
           title: Fix version
           type: string
-          description: Optional release version name to scope the check
+          description: Optional exact release version name to scope the check. Omit entirely when no version was named; never pass null or none.
           required: false
     - key: post-risk-summary
       name: Post risk summary
@@ -80,17 +85,18 @@ modules:
         projectKey:
           title: Project key
           type: string
-          description: The Jira project key, for example PAY
-          required: true
+          description: The Jira project key, for example KAN. Omit if the user
+            did not name a project; the current Jira context is used instead.
+          required: false
         issueKey:
           title: Issue key
           type: string
-          description: The issue to comment on, for example PAY-1
+          description: The issue to comment on, for example KAN-1
           required: true
         fixVersion:
           title: Fix version
           type: string
-          description: Optional release version name to scope the check
+          description: Optional exact release version name to scope the check. Omit entirely when no version was named; never pass null or none.
           required: false
   function:
     - key: resolver

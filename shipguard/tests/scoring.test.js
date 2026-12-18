@@ -204,3 +204,43 @@ test('score breakdown explains deductions', () => {
   assert.ok(r.breakdown.some((b) => b.id === 'blocked' && b.appliedPoints === -8));
   assert.match(riskSummaryText(r, 'v2.0'), /Score breakdown/);
 });
+
+import { parseRovoPayload, extractProjectKey, extractIssueKey } from '../src/lib/rovo.js';
+import { normaliseFixVersion } from '../src/lib/validation.js';
+
+test('Rovo payload: LLM spellings of project and version are accepted', () => {
+  assert.equal(parseRovoPayload({ projectKey: ' kan ' }).projectKey, 'KAN');
+  assert.equal(parseRovoPayload({ projectKey: 'project KAN' }).projectKey, 'KAN');
+  assert.equal(parseRovoPayload({ projectKey: 'KAN-6' }).projectKey, 'KAN');
+  assert.equal(parseRovoPayload({ project: 'KAN' }).projectKey, 'KAN');
+  assert.equal(parseRovoPayload({ inputs: { project_key: 'kan', version: 'v2.0' } }).fixVersion, 'v2.0');
+  // "null" must never scope JQL to a non-existent version (false 100/100).
+  for (const v of ['null', 'none', 'undefined', '', 'all open work', null, undefined]) {
+    assert.equal(normaliseFixVersion(v), null, String(v));
+    assert.equal(parseRovoPayload({ projectKey: 'KAN', fixVersion: v }).fixVersion, null);
+  }
+  assert.equal(normaliseFixVersion({ name: 'v2.0' }), 'v2.0');
+  assert.equal(normaliseFixVersion('"v2.0"'), 'v2.0');
+});
+
+test('Rovo payload: project comes from Jira context when omitted', () => {
+  assert.equal(parseRovoPayload({ context: { jira: { projectKey: 'KAN' } } }).projectKey, 'KAN');
+  assert.equal(parseRovoPayload({ context: { jira: { url: 'https://x.atlassian.net/jira/software/projects/KAN/boards/2' } } }).projectKey, 'KAN');
+  const fromIssue = parseRovoPayload({ context: { jira: { url: 'https://x.atlassian.net/browse/KAN-6' } } });
+  assert.equal(fromIssue.issueKey, 'KAN-6');
+  assert.equal(fromIssue.projectKey, 'KAN');
+  // Post-summary needs only the issue; project is derived from it.
+  const post = parseRovoPayload({ issueKey: 'see kan-6 please' });
+  assert.equal(post.issueKey, 'KAN-6');
+  assert.equal(post.projectKey, 'KAN');
+});
+
+test('Rovo payload: missing or nonsense project is null, never guessed', () => {
+  assert.equal(parseRovoPayload({}).projectKey, null);
+  assert.equal(parseRovoPayload(null).projectKey, null);
+  assert.equal(parseRovoPayload({ projectKey: 'what will block the friday release please' }).projectKey, null);
+  assert.equal(extractProjectKey('A'), null); // agrees with strict JQL validation
+  assert.equal(extractIssueKey('KAN'), null);
+  assert.equal(normaliseProjectKey('A'), null);
+  assert.equal(normaliseProjectKey('ABCDEFGHIJKLMNOPQRSTU'), null);
+});

@@ -13,7 +13,7 @@
   "name": "shipguard",
   "private": true,
   "scripts": {
-    "lint": "node --check src/lib/scoring.js && node --check src/lib/validation.js && node --check src/lib/jira.js && node --check src/index.js",
+    "lint": "node --check src/lib/scoring.js && node --check src/lib/validation.js && node --check src/lib/rovo.js && node --check src/lib/jira.js && node --check src/index.js",
     "test": "node --test tests/*.test.js"
   },
   "type": "module",
