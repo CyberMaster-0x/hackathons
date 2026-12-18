@@ -244,3 +244,31 @@ test('Rovo payload: missing or nonsense project is null, never guessed', () => {
   assert.equal(normaliseProjectKey('A'), null);
   assert.equal(normaliseProjectKey('ABCDEFGHIJKLMNOPQRSTU'), null);
 });
+
+test('dashboard gates, owner load, projection and capped risks', () => {
+  const issues = [
+    { ...base, key: 'PAY-1', type: 'Bug', priority: 'Highest', assignee: null, summary: 'Payment fails' },
+    ...Array.from({ length: 6 }, (_, i) => ({ ...base, key: `PAY-${i + 2}`, blocked: true, assignee: 'Ada' })),
+  ];
+  const r = assessRelease(issues, NOW);
+  assert.equal(r.counts.gatesTotal, 6);
+  assert.ok(r.gates.find((g) => g.id === 'critical').status === 'fail');
+  assert.ok(r.gates.find((g) => g.id === 'notes').status === 'pass');
+  assert.ok(r.projectedScore > r.score);
+  assert.ok(r.ownerLoad[0].points <= r.ownerLoad.at(-1).points);
+  // Blocked cap is -24: later blocked risks are capped at 0 and must not
+  // be presented as score blockers or turned into checklist subtasks.
+  assert.ok(r.cappedRisks.length > 0);
+  assert.ok(r.blockers.every((b) => b.appliedPoints < 0));
+  assert.ok(r.checklist.every((c) => c.appliedPoints < 0));
+  assert.match(riskSummaryText(r, 'Friday'), /Release gates passed/);
+});
+
+test('rule point adjustments are reported, never silent', () => {
+  const config = normaliseRuleConfig({ points: { blocked: 31, stale: -1.5, overdue: 'abc' } });
+  assert.equal(config.points.blocked, 0);
+  assert.equal(config.points.stale, -1);
+  assert.equal(config.warnings.length, 3);
+  const r = assessRelease([{ ...base, blocked: true }], NOW, { ruleConfig: { points: { blocked: 31 } } });
+  assert.ok(r.ruleWarnings.some((w) => /adjusted to 0/.test(w)));
+});

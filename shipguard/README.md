@@ -19,11 +19,17 @@ black box, and no paid AI key is needed for the verdict.
 
 ## Surfaces
 
-- **Jira project page** (`jira:projectPage`): fixVersion release selector,
-  verdict, score, score breakdown, evidence sorted by impact with source and
-  confidence, configurable scoring rules, and a confirmed checklist button.
-- **Jira issue panel** (`jira:issuePanel`): why this issue is flagged and
-  its mitigation subtasks.
+- **Jira project page** (`jira:projectPage`): a release dashboard with a
+  fixVersion selector, verdict hero with score donut, KPI cards, six release
+  gates, next best actions with the projected score if the top 3 are fixed,
+  a points-deducted chart, an evidence table sorted by impact with source and
+  confidence, accountability by owner, configurable scoring rules with
+  visible validation, and confirmed buttons to create mitigation subtasks
+  or post the risk summary comment. Findings already counted in a per-rule
+  cap are shown separately at 0 points, never dressed up as blockers.
+- **Jira issue panel** (`jira:issuePanel`): the points this issue deducts,
+  why it is flagged with evidence and confidence, and confirmed buttons for
+  mitigation subtasks and the risk summary comment.
 - **Rovo agent** (`rovo:agent`): ShipGuard Release Captain. Ask "What will
   block this release?" It calls the same engine, so its answer always
   matches the page, and it only creates subtasks or posts a summary when
@@ -66,7 +72,10 @@ issue with no test notes, so the radar has evidence to show.
 
 Live status, 18 December 2026: ShipGuard is deployed to production and
 development and installed live at https://joolaniyi1.atlassian.net. The
-Release Radar was verified inside real Jira at 88/100, verdict Ship it. The
+Release Radar was verified inside real Jira. Under the stricter current
+rules the live KAN project scores 58/100, verdict Ship with caution, with
+the Ask ShipGuard in Rovo button live; Rovo itself is not yet enabled on
+that free site, and the app says so plainly instead of looking broken. The
 judge installation link has been created with Sharing with anyone and is held
 for the Devpost submission. Do not regenerate it.
 
@@ -83,8 +92,9 @@ npm test
 ```
 
 The scoring engine is pure and unit tested, including fixVersion scope,
-configurable rules, evidence sources, JQL escaping, mitigation validation,
-per-rule caps, and raw Jira issue normalisation.
+configurable rules with reported adjustments, evidence sources, release
+gates, owner load, projected score, capped findings, JQL escaping,
+mitigation validation, per-rule caps, and raw Jira issue normalisation.
 
 ## Licence
 

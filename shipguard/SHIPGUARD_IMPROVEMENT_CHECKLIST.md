@@ -44,3 +44,16 @@ Started 18 December 2026. Tick each item only after code, tests, or live proof.
   Deploy and live Rovo proof still required; on a site without Rovo
   activated the agent cannot appear, which the button now states plainly.
 - Rovo fix deployed 18 December 2026 as version 2.4.0 to production and development; both installations on joolaniyi1.atlassian.net Up-to-date. Forge lint no issues, tests 19/19. Live Rovo agent UI proof still requires browser check; if Rovo is not activated on the site the Ask ShipGuard button states that plainly.
+
+- Dashboard excellence pass, 18 December 2026: project page rebuilt as a
+  native UI Kit dashboard (verdict hero with score donut, KPI cards, six
+  release gates, next best actions with projected score, points chart,
+  evidence table, owner accountability, rules tab). Live-test validation
+  bugs fixed: invalid rule points are marked in the UI and never silently
+  change the score, backend adjustments are reported as warnings, and
+  capped 0-point findings are separated from score blockers and excluded
+  from the checklist. Post risk summary is now a confirmed UI action on
+  both surfaces. Issue panel shows its point deduction. Preview updated to
+  match, with correct rule numbers. Tests 21/21. Deploy and live browser
+  proof of this dashboard version still required before submission, then
+  public YouTube upload, Devpost submission, and token revocation.

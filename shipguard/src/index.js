@@ -42,7 +42,13 @@ resolver.define('getIssueRisk', async ({ context }) => {
   if (!issueKey) throw new Error('No issue in context.');
   const issue = await fetchIssue(issueKey);
   const risks = assessIssue(issue);
-  return { issue, risks, checklist: risks.map((r) => ({ issueKey: r.issueKey, title: r.action, owner: r.owner })) };
+  return {
+    issue, risks,
+    deduction: risks.reduce((sum, r) => sum + r.points, 0),
+    checklist: risks.map((r) => ({
+      issueKey: r.issueKey, title: r.action, owner: r.owner, appliedPoints: r.points,
+    })),
+  };
 });
 
 async function createChecklist(items) {
@@ -91,8 +97,9 @@ export async function getReleaseRiskAction(payload = {}) {
   const result = await releaseRisk(inputs.projectKey, inputs.fixVersion, inputs.ruleConfig);
   return {
     verdict: result.verdict, score: result.score, counts: result.counts,
+    gates: result.gates, projectedScore: result.projectedScore,
     scope: result.scope, breakdown: result.breakdown,
-    topRisks: result.risks.slice(0, 8).map((r) => ({
+    topRisks: (result.blockers || result.risks).slice(0, 8).map((r) => ({
       issue: r.issueKey, severity: r.severity, evidence: r.evidence,
       nextAction: r.action, owner: r.owner, source: r.source, confidence: r.confidence,
     })),

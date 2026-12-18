@@ -29,16 +29,26 @@ const CRITICAL = new Set(['highest', 'critical', 'blocker']);
 export function normaliseRuleConfig(config = {}) {
   const disabled = new Set(Array.isArray(config.disabled) ? config.disabled : []);
   const points = {};
+  const warnings = [];
   for (const rule of RULES) {
     const raw = config.points?.[rule.id];
+    if (raw === undefined || raw === null || raw === '') { points[rule.id] = rule.points; continue; }
     const value = Number(raw);
-    points[rule.id] = Number.isFinite(value)
-      ? Math.max(-30, Math.min(0, Math.round(value)))
-      : rule.points;
+    if (!Number.isFinite(value)) {
+      points[rule.id] = rule.points;
+      warnings.push(`${rule.label}: "${raw}" is not a number, so the default ${rule.points} pts was used.`);
+      continue;
+    }
+    const clean = Math.max(-30, Math.min(0, Math.round(value)));
+    if (clean !== value) {
+      warnings.push(`${rule.label}: ${value} pts was adjusted to ${clean} pts. Points must be a whole number between -30 and 0.`);
+    }
+    points[rule.id] = clean;
   }
   return {
     disabled: RULES.filter((r) => disabled.has(r.id)).map((r) => r.id),
     points,
+    warnings,
   };
 }
 
@@ -180,6 +190,9 @@ export function assessRelease(issues, now = Date.now(), options = {}) {
   score = Math.max(0, Math.min(100, score));
   const verdict = score >= 80 ? 'Ship it' : score >= 55 ? 'Ship with caution' : 'Do not ship yet';
   const risks = allRisks.sort((a, b) => a.appliedPoints - b.appliedPoints);
+  for (const risk of risks) risk.capped = risk.appliedPoints === 0 && risk.points < 0;
+  const blockers = risks.filter((r) => r.appliedPoints < 0);
+  const cappedRisks = risks.filter((r) => r.capped);
   const breakdown = configuredRules(options.ruleConfig).map((rule) => {
     const ruleRisks = risks.filter((r) => r.ruleId === rule.id);
     return {
@@ -188,16 +201,60 @@ export function assessRelease(issues, now = Date.now(), options = {}) {
       appliedPoints: ruleRisks.reduce((sum, r) => sum + r.appliedPoints, 0),
     };
   }).filter((r) => r.count > 0 || !r.enabled);
+  const checklist = buildChecklist(blockers);
+  // What fixing the top actions buys back. This turns a score into a plan:
+  // a judge or team lead can see the fastest honest route to a better verdict.
+  const projectedScore = Math.min(100, score - checklist.slice(0, 3)
+    .reduce((sum, item) => sum + (item.appliedPoints || 0), 0));
+  const ownerMap = new Map();
+  for (const risk of blockers) {
+    const entry = ownerMap.get(risk.owner) || { owner: risk.owner, risks: 0, points: 0, issues: new Set() };
+    entry.risks += 1; entry.points += risk.appliedPoints; entry.issues.add(risk.issueKey);
+    ownerMap.set(risk.owner, entry);
+  }
+  const ownerLoad = [...ownerMap.values()]
+    .map((e) => ({ owner: e.owner, risks: e.risks, points: e.points, issues: [...e.issues] }))
+    .sort((a, b) => a.points - b.points);
+  const gate = (id, label, ruleIds, failText) => {
+    const hits = blockers.filter((r) => ruleIds.includes(r.ruleId));
+    return {
+      id, label,
+      status: hits.length === 0 ? 'pass' : hits.some((r) => r.severity === 'critical' || r.severity === 'high') ? 'fail' : 'warn',
+      count: hits.length,
+      detail: hits.length === 0 ? 'No evidence against this gate.' : failText(hits.length),
+    };
+  };
+  const gates = [
+    gate('critical', 'No critical bug or incident open', ['critical-bug-unassigned', 'critical-bug', 'incident-open'],
+      (n) => `${n} critical risk${n === 1 ? '' : 's'} still open.`),
+    gate('flow', 'Work is moving, not blocked or overdue', ['blocked', 'overdue', 'stale'],
+      (n) => `${n} blocked, overdue, or stale item${n === 1 ? '' : 's'}.`),
+    gate('rollback', 'Rollback plan is written down', ['missing-rollback'],
+      (n) => `${n} release item${n === 1 ? '' : 's'} with no rollback plan found.`),
+    gate('evidence', 'Test evidence and acceptance criteria exist', ['missing-test-evidence', 'no-acceptance', 'no-test-notes'],
+      (n) => `${n} evidence gap${n === 1 ? '' : 's'} to close.`),
+    gate('ownership', 'Every open item has an owner', ['unassigned-open', 'critical-bug-unassigned'],
+      (n) => `${n} open item${n === 1 ? '' : 's'} with nobody accountable.`),
+    gate('notes', 'Release notes are approved', ['release-notes'],
+      (n) => `${n} release-notes item${n === 1 ? '' : 's'} not approved.`),
+  ];
   return {
-    score, verdict, risks, breakdown,
+    score, verdict, risks, blockers, cappedRisks, breakdown, gates, ownerLoad,
+    projectedScore,
+    ruleWarnings: normaliseRuleConfig(options.ruleConfig).warnings,
     counts: {
       issues: issues.length,
       open: issues.filter(isOpen).length,
-      critical: risks.filter((r) => r.severity === 'critical').length,
-      blocked: risks.filter((r) => r.ruleId === 'blocked').length,
+      done: issues.filter((i) => !isOpen(i)).length,
+      critical: blockers.filter((r) => r.severity === 'critical').length,
+      high: blockers.filter((r) => r.severity === 'high').length,
+      medium: blockers.filter((r) => r.severity === 'medium').length,
+      blocked: blockers.filter((r) => r.ruleId === 'blocked').length,
       unassigned: issues.filter((i) => isOpen(i) && !i.assignee).length,
+      gatesPassed: gates.filter((g) => g.status === 'pass').length,
+      gatesTotal: gates.length,
     },
-    checklist: buildChecklist(risks),
+    checklist,
   };
 }
 
@@ -210,6 +267,7 @@ export function buildChecklist(risks) {
     items.push({
       issueKey: risk.issueKey, title: risk.action,
       severity: risk.severity, owner: risk.owner,
+      appliedPoints: risk.appliedPoints ?? risk.points,
     });
   }
   return items;
@@ -226,10 +284,16 @@ export function riskSummaryText(result, releaseName = 'this release') {
       .map((b) => `${b.label} ${b.appliedPoints}`)
       .join('; ') + '.');
   }
-  for (const risk of result.risks.slice(0, 5)) {
+  if (result.gates?.length) {
+    lines.push(`Release gates passed: ${result.counts.gatesPassed} of ${result.counts.gatesTotal}.`);
+  }
+  if (result.projectedScore > result.score) {
+    lines.push(`Fixing the top 3 actions would lift the score to about ${result.projectedScore}/100.`);
+  }
+  for (const risk of (result.blockers || result.risks).slice(0, 5)) {
     lines.push(`- ${risk.evidence} Owner: ${risk.owner}. Next: ${risk.action}`);
   }
-  if (result.risks.length === 0) lines.push('No release risks found by the current rules.');
+  if ((result.blockers || result.risks).length === 0) lines.push('No release risks found by the current rules.');
   return lines.join('\n');
 }
 
