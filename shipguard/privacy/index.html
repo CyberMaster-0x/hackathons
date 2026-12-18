@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipGuard Privacy Policy</title>
+<meta name="description" content="Privacy policy for ShipGuard, a release risk radar for Jira built on Atlassian Forge.">
+<style>
+  :root{--ink:#0b1f33;--muted:#46586a;--line:#d8e2ec;--bg:#f4f7fa;--card:#fff;--accent:#0f766e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  header{background:var(--ink);color:#fff;padding:44px 20px 36px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+  .mark{width:36px;height:36px;border-radius:9px;background:#123a5c;display:grid;place-items:center;font-size:18px}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:22px 0 8px}
+  .sub{color:#c7d6e4;margin:0}
+  main{padding:28px 0 56px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:18px}
+  h2{font-size:20px;margin:0 0 10px}
+  p,li{color:var(--muted)}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:20px}
+  a{color:var(--accent);font-weight:600}
+  .summary{border-left:4px solid var(--accent)}
+  footer{color:var(--muted);font-size:14px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">🛡</span> ShipGuard</div>
+    <h1>Privacy Policy</h1>
+    <p class="sub">Release Risk Radar for Jira, built on Atlassian Forge. Effective 18 December 2026.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card summary">
+    <h2>The short version</h2>
+    <p>ShipGuard runs entirely inside Atlassian Forge. It reads the Jira issues you can already see, scores your release risk, and shows you the evidence. It does not send your Jira data to any external server, it does not store a copy of your issues, and it does not sell or share your data with anyone.</p>
+  </section>
+
+  <section class="card">
+    <h2>Who provides ShipGuard</h2>
+    <p>ShipGuard is provided by Joseph Olaniyi. For any privacy question, contact <a href="mailto:joolaniyi1@gmail.com">joolaniyi1@gmail.com</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>What ShipGuard accesses</h2>
+    <p>ShipGuard asks for two Jira permissions when you install it: read Jira work and write Jira work.</p>
+    <ul>
+      <li><strong>Read Jira work</strong> lets ShipGuard look at issues in the project you open, including issue keys, summaries, status, priority, assignees, due dates, labels, and description text. It uses these to calculate the release risk score and to show the evidence behind each risk.</li>
+      <li><strong>Write Jira work</strong> is used only when you ask ShipGuard to act. When you select Create mitigation checklist, it creates subtasks on the risky issues. When you ask the Rovo agent to post a risk summary, it adds that summary as a comment on the issue you name. Nothing is created or changed until you ask.</li>
+    </ul>
+    <p>ShipGuard acts with your own Jira permissions. It can only see issues that you can already see, and it cannot see projects or issues your account has no access to.</p>
+  </section>
+
+  <section class="card">
+    <h2>What ShipGuard does not do</h2>
+    <ul>
+      <li>It does not copy your Jira issues to any database or server outside Atlassian.</li>
+      <li>It does not store your issue data after the page or agent answer is produced. The score is calculated on the spot from live Jira data.</li>
+      <li>It does not use advertising trackers, analytics cookies, or third party tracking of any kind.</li>
+      <li>It does not sell, rent, or share your data with third parties.</li>
+      <li>It does not send your data to any external artificial intelligence service. The verdict comes from clear scoring rules inside the app. The Rovo agent runs on Atlassian's own platform under Atlassian's terms.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Where processing happens</h2>
+    <p>ShipGuard is an Atlassian Forge app. Its code runs on Atlassian's Forge platform, inside your Atlassian Cloud site's trust boundary. Atlassian may keep platform logs, such as invocation and error logs, under Atlassian's own privacy policy. ShipGuard itself keeps no separate copy of your content.</p>
+  </section>
+
+  <section class="card">
+    <h2>Subtasks and comments ShipGuard creates</h2>
+    <p>Mitigation subtasks and summary comments that you ask ShipGuard to create become ordinary Jira content in your site. They stay under your control, follow your site's retention and deletion settings, and can be edited or deleted by your team at any time.</p>
+  </section>
+
+  <section class="card">
+    <h2>Removing ShipGuard</h2>
+    <p>A site admin can uninstall ShipGuard at any time from the Jira apps administration page. Uninstalling stops all access immediately. Because ShipGuard stores no copy of your data, there is nothing further to delete on our side. Subtasks and comments already created remain in Jira until your team removes them.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your rights and contact</h2>
+    <p>If you have a question about this policy, or you want to know what ShipGuard can access in your site, email <a href="mailto:joolaniyi1@gmail.com">joolaniyi1@gmail.com</a>. We will reply to privacy questions sent to that address.</p>
+  </section>
+
+  <section class="card">
+    <h2>Changes to this policy</h2>
+    <p>If ShipGuard's data handling ever changes, this page will be updated before the change takes effect, and the effective date at the top will change. The current version is effective 18 December 2026.</p>
+  </section>
+</main>
+<footer class="wrap">ShipGuard by Joseph Olaniyi. Built on Atlassian Forge for Jira Cloud.</footer>
+</body>
+</html>
