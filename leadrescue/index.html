@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeadRescue AI. Answer your hottest buyers first</title>
-<meta name="description" content="Connect your WhatsApp Business number once. Every new customer message enters LeadRescue on its own, gets ranked hottest first, and comes with a ready reply. Live inbox demo inside.">
+<meta name="description" content="Create a free LeadRescue account, share your customer link, and every buyer who messages the shared LeadRescue WhatsApp number lands in your ranked inbox, hottest first. No technical setup.">
 <meta name="theme-color" content="#0c2b26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2b26'/%3E%3Cpath d='M18 14v30h24' stroke='%23f2c94c' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%23e4572e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -20,25 +20,25 @@
     <a href="#leads">Leads</a>
     <a href="#settings">Settings</a>
   </nav>
-  <button type="button" class="connect-btn" data-open-connect>Connect WhatsApp</button>
+  <a class="connect-btn" href="https://leadrescue-production-c23fd205.up.railway.app/signup">Create free account</a>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-      <h1>Connect WhatsApp once. Answer the <em>hot buyers</em> first.</h1>
-      <p>Your customers already message you all day. Connect your WhatsApp Business number once, and every new message enters LeadRescue on its own through the WhatsApp Business API. No copying. No exporting chat by chat. Each buyer is ranked hottest first with a ready reply, so the person ready to pay never sits under ten people just checking prices.</p>
+      <h1>Share one link. Answer the <em>hot buyers</em> first.</h1>
+      <p>Your customers already message you all day. Create a free LeadRescue account and share your customer link. Buyers tap it and message the shared LeadRescue WhatsApp number, and each one lands in your own inbox ranked hottest first with a ready reply. No copying. No exporting chat by chat. No technical setup, ever. The person ready to pay never sits under ten people just checking prices.</p>
       <div class="hero-actions">
-        <button type="button" class="connect-btn big" data-open-connect>Connect WhatsApp</button>
+        <a class="connect-btn big" href="https://leadrescue-production-c23fd205.up.railway.app/signup">Create my free account</a>
         <a class="ghost-link" href="#rescue">See the live inbox</a>
       </div>
       <ol class="flow">
-        <li><strong>Connect once</strong><span>Link your WhatsApp Business number one time.</span></li>
-        <li><strong>Messages arrive alone</strong><span>Every new enquiry lands here automatically.</span></li>
+        <li><strong>Sign up free</strong><span>Business name, email, password. Under a minute.</span></li>
+        <li><strong>Share your link</strong><span>Customers message the shared LeadRescue number.</span></li>
         <li><strong>Hottest first</strong><span>Budget, urgency and readiness decide the order.</span></li>
         <li><strong>You reply</strong><span>One tap opens the buyer chat with the reply ready.</span></li>
       </ol>
-      <p class="hero-note">Tap <strong>Connect WhatsApp</strong> to walk through connecting your business number. This is a demo connection: the ranking and replies are real, incoming messages are simulated, and no WhatsApp account is linked yet. A real connection needs Meta WhatsApp Business API setup with a webhook backend.</p>
+      <p class="hero-note">LeadRescue is live. <a href="https://leadrescue-production-c23fd205.up.railway.app/signup"><strong>Create your free account</strong></a> and you get your seller code and customer link straight away. There is no Meta setup and nothing technical for you to do. This page below is an example inbox so you can see the ranking first.</p>
     </div>
     <div class="ledger" aria-label="Lead summary">
       <div class="ledger-row"><span>Buyers in inbox</span><strong id="stat-total">0</strong></div>
@@ -51,12 +51,12 @@
   <div class="workspace">
     <section class="panel rescue" id="rescue" aria-labelledby="rescue-title">
       <h2 id="rescue-title">Live inbox</h2>
-      <p class="panel-sub">In the real product your WhatsApp Business number connects once and customer messages stream in here by themselves. Watch the simulation to see buyers arrive and get ranked in real time.</p>
+      <p class="panel-sub">This is an example inbox. In the live product, customers message the shared LeadRescue WhatsApp number through your link and stream into your real inbox by themselves. Watch the example to see buyers arrive and get ranked in real time.</p>
 
       <div class="connect-card" id="connect-card">
-        <p class="connect-state"><span class="dot" aria-hidden="true"></span> <span id="connect-state-text">Not connected yet.</span></p>
-        <p id="connect-card-text">Connect your WhatsApp Business number once and every new customer message arrives here on its own. This demo walks you through the steps without linking a real account.</p>
-        <button type="button" class="connect-btn big" data-open-connect id="connect-card-btn">Connect WhatsApp</button>
+        <p class="connect-state"><span class="dot" aria-hidden="true"></span> <span id="connect-state-text">LeadRescue is live and free.</span></p>
+        <p id="connect-card-text">Sign up, share your customer link, and every buyer who messages the shared LeadRescue WhatsApp number arrives in your inbox on its own, ranked hottest first. You never touch any technical setup.</p>
+        <a class="connect-btn big" href="https://leadrescue-production-c23fd205.up.railway.app/signup" id="connect-card-btn">Create free account</a>
       </div>
 
       <label for="business">Your business name <span>(used in replies)</span></label>
@@ -107,7 +107,7 @@
       <div id="lead-list"></div>
       <div class="empty" id="empty">
         <p class="empty-title">No leads yet.</p>
-        <p>Tap <strong>Connect WhatsApp</strong>, finish the short demo connection, and watch customer messages arrive on their own, ranked hottest first. That is how the connected inbox works all day.</p>
+        <p>Start the example inbox and watch customer messages arrive on their own, ranked hottest first. That is how your live inbox works all day once you share your link.</p>
       </div>
     </section>
   </div>
@@ -116,11 +116,11 @@
     <h2 id="settings-title">Settings</h2>
     <div class="settings-grid">
       <div class="settings-card">
-        <h3>WhatsApp connection</h3>
-        <p id="settings-connection">Not connected yet. Connect your business number so customer messages arrive here automatically.</p>
+        <h3>Your live account</h3>
+        <p id="settings-connection">Your real inbox lives in your free LeadRescue account. Customers message the shared LeadRescue WhatsApp number through your link. No technical setup on your side.</p>
         <div class="actions">
-          <button type="button" class="connect-btn" data-open-connect id="settings-connect-btn">Connect WhatsApp</button>
-          <button type="button" class="ghost" id="disconnect-btn" hidden>Disconnect demo</button>
+          <a class="connect-btn" href="https://leadrescue-production-c23fd205.up.railway.app/signup" id="settings-connect-btn">Create free account</a>
+          <a class="ghost" href="https://leadrescue-production-c23fd205.up.railway.app/login">Log in</a>
         </div>
       </div>
       <div class="settings-card">
@@ -139,8 +139,8 @@
     <h2 id="how-title">How it works</h2>
     <div class="how-grid">
       <article>
-        <h3>Connect once, not 100 exports</h3>
-        <p>Exporting chats means one export per customer. That is not a product. The seller links their WhatsApp Business number one time, and the WhatsApp Business API sends every new customer message to LeadRescue automatically.</p>
+        <h3>One link, not 100 exports</h3>
+        <p>Exporting chats means one export per customer. That is not a product. The seller signs up free, shares one customer link, and buyers message the shared LeadRescue WhatsApp number. Their first message carries the seller code, so every enquiry routes to the right inbox automatically.</p>
       </article>
       <article>
         <h3>Every message becomes one buyer</h3>
@@ -155,81 +155,19 @@
         <p>Reply next opens the hottest buyer chat on WhatsApp with the reply already written. You read it, tap send, and the next buyer moves up. Negotiation, inspection and payment stay with you, the owner.</p>
       </article>
     </div>
-    <p class="honest">Honest note: this demo simulates the incoming messages and ranks them with transparent rules on your device, not a cloud model. No WhatsApp account is connected here. The real product connects through the WhatsApp Business API, with the seller approving replies before anything is promised.</p>
+    <p class="honest">Honest note: the inbox on this page is an example with simulated messages, ranked with transparent rules, not a cloud model. The live product is separate and free: sign up, share your link, and real customer messages arrive in your real inbox. Early access runs on a WhatsApp test number while the permanent business number is approved, so a customer sends one short join message the first time. Sellers approve every reply before anything is promised.</p>
   </section>
 </main>
 
-<dialog id="connect-dialog" class="connect-dialog" aria-labelledby="connect-title">
-  <div class="wizard-head">
-    <h2 id="connect-title">Connect WhatsApp</h2>
-    <button type="button" class="wizard-close" id="wizard-close" aria-label="Close connect wizard">✕</button>
-  </div>
-  <ol class="wizard-steps" aria-label="Connection progress">
-    <li data-step-dot="1" class="active">Your number</li>
-    <li data-step-dot="2">API setup</li>
-    <li data-step-dot="3">Verify</li>
-    <li data-step-dot="4">Connected</li>
-  </ol>
-  <p class="demo-banner"><strong>Demo connection.</strong> No real WhatsApp account is linked here. A real connection needs Meta WhatsApp Business API setup and a webhook backend receiving your messages.</p>
-
-  <section class="wizard-page" data-wizard-page="1">
-    <h3>Your business WhatsApp</h3>
-    <p>Use the number your customers already message. You connect it once, then every new enquiry arrives in LeadRescue on its own.</p>
-    <label for="wiz-business">Business name</label>
-    <input id="wiz-business" type="text" placeholder="e.g. FusionGalaxyNG" autocomplete="organization">
-    <p class="field-error" id="wiz-business-error" role="alert" hidden></p>
-    <label for="wiz-number">WhatsApp Business number</label>
-    <input id="wiz-number" type="tel" inputmode="tel" placeholder="0803 555 0142" autocomplete="tel">
-    <p class="field-error" id="wiz-number-error" role="alert" hidden></p>
-    <button type="button" class="connect-btn big wizard-next" id="wiz-continue-1">Continue</button>
-  </section>
-
-  <section class="wizard-page" data-wizard-page="2" hidden>
-    <h3>How the real connection works</h3>
-    <p id="wiz-summary"></p>
-    <ol class="api-steps">
-      <li><strong>Create a Meta developer app</strong><span>Add the WhatsApp product in Meta for Developers.</span></li>
-      <li><strong>Register your business number</strong><span>Verify the number on your WhatsApp Business account. It becomes your API number.</span></li>
-      <li><strong>Point the webhook at LeadRescue</strong><span>Meta sends every new customer message to our server, which ranks the buyer instantly.</span></li>
-      <li><strong>Reply from one inbox</strong><span>Hottest buyer first, ready reply written, you approve and send.</span></li>
-    </ol>
-    <p>This demo skips the Meta setup and simulates the messages, so you can see the inbox working before any account work.</p>
-    <div class="wizard-actions">
-      <button type="button" class="ghost" data-wizard-back="1">Back</button>
-      <button type="button" class="connect-btn big" id="wiz-continue-2">Send demo code</button>
-    </div>
-  </section>
-
-  <section class="wizard-page" data-wizard-page="3" hidden>
-    <h3>Enter verification code</h3>
-    <p>In the real product Meta sends a code to your WhatsApp number. This is a demo, so your demo code is shown here:</p>
-    <p class="demo-code" id="wiz-demo-code">246810</p>
-    <label for="wiz-code">Demo verification code</label>
-    <input id="wiz-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digit code">
-    <p class="field-error" id="wiz-code-error" role="alert" hidden></p>
-    <div class="wizard-actions">
-      <button type="button" class="ghost" data-wizard-back="2">Back</button>
-      <button type="button" class="connect-btn big" id="wiz-verify">Verify demo connection</button>
-    </div>
-  </section>
-
-  <section class="wizard-page" data-wizard-page="4" hidden>
-    <div class="connected-mark" aria-hidden="true">✓</div>
-    <h3 id="wiz-connected-title">Demo connected</h3>
-    <p id="wiz-connected-text"></p>
-    <p>Customer messages will now arrive in your inbox on their own, ranked hottest first. Watch the simulation to see it happen.</p>
-    <button type="button" class="connect-btn big wizard-next" id="wiz-start-inbox">Start live inbox</button>
-  </section>
-</dialog>
 
 <nav class="tabbar" aria-label="LeadRescue app">
   <div class="sidebar-brand"><span class="brand-mark" aria-hidden="true">L</span><span>LeadRescue <strong>AI</strong></span></div>
   <a href="#rescue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg>Inbox</a>
   <button type="button" id="tab-reply-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Reply next</button>
   <a href="#leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>Leads</a>
-  <button type="button" data-open-connect class="tab-connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Connect</button>
+  <a href="https://leadrescue-production-c23fd205.up.railway.app/signup" class="tab-connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Sign up free</a>
   <a href="#settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
-  <p class="sidebar-note">Demo connection. Real link needs Meta WhatsApp Business API and a webhook backend.</p>
+  <p class="sidebar-note">Live and free. Sign up, share your link, no technical setup.</p>
 </nav>
 
 <footer>
@@ -243,7 +181,7 @@
     <a href="#settings">Settings</a>
     <a href="#how">How it works</a>
   </nav>
-  <p>Built for Dev Winter of Creativity by Joseph Olaniyi, Nigeria. Demo connection only, no WhatsApp account is linked on this page.</p>
+  <p>Built for Dev Winter of Creativity by Joseph Olaniyi, Nigeria. The live product is at <a href="https://leadrescue-production-c23fd205.up.railway.app">leadrescue-production-c23fd205.up.railway.app</a>. The inbox on this page is an example.</p>
 </footer>
 
 <template id="lead-template">

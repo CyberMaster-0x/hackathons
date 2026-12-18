@@ -254,9 +254,9 @@ $("#reply-next").addEventListener("click", async e => {
 });
 
 
-// Live inbox simulation. In the real product these events arrive from the
-// WhatsApp Business API webhook after the seller connects their number once.
-// Here they are replayed on a timer and labelled as a simulation.
+// Example inbox simulation. In the live product these events arrive from
+// customers messaging the shared LeadRescue WhatsApp number through the
+// seller link. Here they are replayed on a timer and labelled as an example.
 let simIndex = 0;
 let simTimer = null;
 let simPaused = false;
@@ -311,7 +311,7 @@ function startSimulation() {
   $("#live-btn").textContent = "Restart live demo";
   $("#live-pause").hidden = false;
   $("#live-pause").textContent = "Pause";
-  feedback("Live demo running. Customer messages are arriving on their own, like they would after connecting WhatsApp once.");
+  feedback("Example inbox running. Customer messages are arriving on their own, like they do in your live inbox after you share your link.");
   clearTimeout(simTimer);
   simTimer = setTimeout(simStep, 700);
 }
@@ -337,124 +337,9 @@ $("#live-pause").addEventListener("click", e => {
   else { feedback("Live demo resumed."); simTimer = setTimeout(simStep, 500); }
 });
 
-// Connect WhatsApp wizard. Demo connection only: no Meta account is linked
-// here. A real connection needs WhatsApp Business API setup plus a webhook
-// backend. Finishing the wizard marks the demo connected and starts the
-// live inbox simulation, which is what a real connected inbox feels like.
-const CONN_KEY = "leadrescue-connection-v1";
-let connection = null;
-try { connection = JSON.parse(localStorage.getItem(CONN_KEY) || "null"); } catch { connection = null; }
-let wizardDetails = null;
-
-function renderConnection() {
-  const card = $("#connect-card");
-  const connected = Boolean(connection);
-  card.classList.toggle("connected", connected);
-  $("#connect-state-text").textContent = connected
-    ? `Demo connected: ${connection.businessName}, ${maskPhone(connection.whatsappNumber)}`
-    : "Not connected yet.";
-  $("#connect-card-text").textContent = connected
-    ? "Demo connection only, no real WhatsApp account is linked. In the real product, customer messages now arrive here automatically through the WhatsApp Business API."
-    : "Connect your WhatsApp Business number once and every new customer message arrives here on its own. This demo walks you through the steps without linking a real account.";
-  $("#connect-card-btn").textContent = connected ? "Reconnect WhatsApp" : "Connect WhatsApp";
-  $("#settings-connection").textContent = connected
-    ? `Demo connected as ${connection.businessName} on ${maskPhone(connection.whatsappNumber)}. No real WhatsApp account is linked. Real connection needs Meta WhatsApp Business API setup and a webhook backend.`
-    : "Not connected yet. Connect your business number so customer messages arrive here automatically.";
-  $("#settings-connect-btn").textContent = connected ? "Reconnect WhatsApp" : "Connect WhatsApp";
-  $("#disconnect-btn").hidden = !connected;
-  document.querySelectorAll("[data-open-connect]").forEach(btn => {
-    if (btn.id !== "connect-card-btn" && btn.id !== "settings-connect-btn" && connected) {
-      btn.firstChild && btn.childNodes.length > 1
-        ? btn.childNodes[btn.childNodes.length - 1].textContent = "Connected"
-        : btn.textContent = "Connected ✓";
-    }
-  });
-}
-
-function wizardPage(step) {
-  document.querySelectorAll("[data-wizard-page]").forEach(page => {
-    page.hidden = Number(page.dataset.wizardPage) !== step;
-  });
-  document.querySelectorAll("[data-step-dot]").forEach(dot => {
-    const n = Number(dot.dataset.stepDot);
-    dot.classList.toggle("active", n === step);
-    dot.classList.toggle("done", n < step);
-  });
-  const focusTarget = document.querySelector(`[data-wizard-page="${step}"] input, [data-wizard-page="${step}"] button:not([data-wizard-back])`);
-  if (focusTarget) setTimeout(() => focusTarget.focus(), 60);
-}
-
-function openWizard() {
-  $("#wiz-business").value = $("#business").value.trim() || (connection && connection.businessName) || "";
-  $("#wiz-number").value = "";
-  $("#wiz-code").value = "";
-  $("#wiz-business-error").hidden = true;
-  $("#wiz-number-error").hidden = true;
-  $("#wiz-code-error").hidden = true;
-  $("#wiz-demo-code").textContent = DEMO_CONNECT_CODE;
-  wizardPage(1);
-  const dialog = $("#connect-dialog");
-  if (!dialog.open) dialog.showModal();
-}
-
-document.querySelectorAll("[data-open-connect]").forEach(btn => btn.addEventListener("click", openWizard));
-$("#wizard-close").addEventListener("click", () => $("#connect-dialog").close());
-document.querySelectorAll("[data-wizard-back]").forEach(btn => {
-  btn.addEventListener("click", () => wizardPage(Number(btn.dataset.wizardBack)));
-});
-
-$("#wiz-continue-1").addEventListener("click", () => {
-  const result = validateConnectDetails({
-    businessName: $("#wiz-business").value,
-    whatsappNumber: $("#wiz-number").value,
-  });
-  $("#wiz-business-error").hidden = !result.errors.businessName;
-  $("#wiz-business-error").textContent = result.errors.businessName || "";
-  $("#wiz-number-error").hidden = !result.errors.whatsappNumber;
-  $("#wiz-number-error").textContent = result.errors.whatsappNumber || "";
-  if (!result.ok) return;
-  wizardDetails = result;
-  $("#business").value = result.businessName;
-  $("#settings-business").value = result.businessName;
-  try { localStorage.setItem(BIZ_KEY, result.businessName); } catch { /* ignore */ }
-  $("#wiz-summary").textContent = `Connecting ${result.businessName} on ${maskPhone(result.whatsappNumber)}. In the real product these four steps link your number through Meta.`;
-  wizardPage(2);
-  render();
-});
-
-$("#wiz-continue-2").addEventListener("click", () => wizardPage(3));
-
-$("#wiz-verify").addEventListener("click", () => {
-  if (!verifyDemoCode($("#wiz-code").value)) {
-    $("#wiz-code-error").hidden = false;
-    $("#wiz-code-error").textContent = `That code does not match. This is a demo, so enter the demo code shown above: ${DEMO_CONNECT_CODE}.`;
-    return;
-  }
-  $("#wiz-code-error").hidden = true;
-  connection = {
-    businessName: wizardDetails.businessName,
-    whatsappNumber: wizardDetails.whatsappNumber,
-    demo: true,
-    connectedAt: Date.now(),
-  };
-  try { localStorage.setItem(CONN_KEY, JSON.stringify(connection)); } catch { /* ignore */ }
-  $("#wiz-connected-text").textContent = `${connection.businessName} is demo connected on ${maskPhone(connection.whatsappNumber)}. No real WhatsApp account was linked.`;
-  renderConnection();
-  wizardPage(4);
-});
-
-$("#wiz-start-inbox").addEventListener("click", () => {
-  $("#connect-dialog").close();
-  document.querySelector("#rescue").scrollIntoView({ behavior: "smooth", block: "start" });
-  startSimulation();
-});
-
-$("#disconnect-btn").addEventListener("click", () => {
-  connection = null;
-  try { localStorage.removeItem(CONN_KEY); } catch { /* ignore */ }
-  renderConnection();
-  feedback("Demo disconnected. Tap Connect WhatsApp any time to walk through it again.");
-});
+// No connect wizard and no technical setup for sellers. The live product
+// is a free account plus a customer link to the shared LeadRescue
+// WhatsApp number. This page only demonstrates the ranked inbox.
 
 // Settings and tab bar
 $("#settings-business").value = $("#business").value;
@@ -473,10 +358,8 @@ $("#tab-reply-next").addEventListener("click", () => {
   document.querySelector("#leads").scrollIntoView({ behavior: "smooth", block: "start" });
   const btn = $("#reply-next");
   if (!btn.hidden && !btn.disabled) setTimeout(() => btn.focus(), 450);
-  else feedback(leads.length ? "All buyers contacted. Well done." : "No buyers yet. Tap Connect WhatsApp to start your inbox.");
+  else feedback(leads.length ? "All buyers contacted. Well done." : "No buyers yet. Start the example inbox to see the ranking.");
 });
 
-renderConnection();
 render();
-if (new URLSearchParams(location.search).has("connect")) openWizard();
-else if (DEMO_MODE) startSimulation();
+if (DEMO_MODE) startSimulation();
