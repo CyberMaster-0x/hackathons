@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ForgeReconciler, {
-  Text, Heading, Stack, Inline, Lozenge, Button, SectionMessage, Spinner,
+  Text, Strong, Em, Heading, Stack, Inline, Lozenge, Button, SectionMessage, Spinner,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
@@ -59,10 +59,10 @@ const App = () => {
           <Stack key={`${risk.issueKey}-${risk.ruleId}-${i}`} space="space.050">
             <Inline space="space.100" alignBlock="center">
               <Lozenge appearance={severityAppearance[risk.severity] || 'default'}>{risk.severity}</Lozenge>
-              <Text><strong>{risk.issueKey}</strong>{` ${risk.summary} · Owner: ${risk.owner} · ${risk.appliedPoints} pts`}</Text>
+              <Text><Strong>{risk.issueKey}</Strong>{` ${risk.summary} · Owner: ${risk.owner} · ${risk.appliedPoints} pts`}</Text>
             </Inline>
             <Text>{risk.evidence}</Text>
-            <Text><em>{`Next: ${risk.action}`}</em></Text>
+            <Text><Em>{`Next: ${risk.action}`}</Em></Text>
           </Stack>
         ))}
       </Stack>

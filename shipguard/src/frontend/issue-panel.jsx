@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ForgeReconciler, {
-  Text, Heading, Stack, Inline, Lozenge, Button, SectionMessage, Spinner,
+  Text, Em, Heading, Stack, Inline, Lozenge, Button, SectionMessage, Spinner,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
@@ -33,7 +33,7 @@ const App = () => {
         <Stack key={i} space="space.050">
           <Lozenge appearance={risk.severity === 'critical' ? 'removed' : 'moved'}>{risk.severity}</Lozenge>
           <Text>{risk.evidence}</Text>
-          <Text><em>{`Next: ${risk.action}`}</em></Text>
+          <Text><Em>{`Next: ${risk.action}`}</Em></Text>
         </Stack>
       ))}
       {data.risks.length > 0 && (
