@@ -190,9 +190,10 @@ summary { cursor: pointer; font-weight: 650; color: var(--accent-dark); min-heig
 .how article { border-top: 2px solid var(--deep); padding-top: 16px; }
 .how h3 { margin: 0 0 8px; font-size: 1.15rem; }
 .how p { color: #243832; margin: 0; }
-.honest {
-  margin-top: 34px; background: var(--deep); color: #e6f0ec;
+.how p.honest {
+  margin-top: 34px; background: var(--deep); color: #f4faf7;
   border-radius: var(--radius); padding: 22px 26px; max-width: 78ch;
+  line-height: 1.65;
 }
 
 footer {
