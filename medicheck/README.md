@@ -4,7 +4,7 @@
 
 MediCheck is a working web app built for SLAY HACKS. A patient, parent or pharmacist enters the details printed on a medicine pack, and MediCheck checks them for warning signs before the medicine is used. The answer is one clear traffic light. Green means a registry match. It does not prove a pack is genuine. Amber means pause and verify. Red means do not use this pack. The same checks also feed a regulator dashboard, so, in a full version with reports routed to a regulator partner, patient checks could become safety signals that reveal suspicious medicine patterns early. In this prototype, checks and reports stay in the browser and dashboard records are samples.
 
-Built by Joseph Olaniyi
+Built by [Joseph Olaniyi](https://www.linkedin.com/in/-josepholaniyi/)
 
 ## The problem
 
@@ -135,4 +135,10 @@ AI tools were used to help build this project, including writing and testing cod
 
 ## Credit
 
-Built by Joseph Olaniyi
+Built by [Joseph Olaniyi](https://www.linkedin.com/in/-josepholaniyi/)
+
+MediCheck. Check before you swallow.
+
+Built by [Joseph Olaniyi](https://www.linkedin.com/in/-josepholaniyi/)
+
+SLAY HACKS demo. Sample registry, pharmacy, unique code and dashboard data. No diagnosis, no prescription.
