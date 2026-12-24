@@ -2,7 +2,7 @@
 
 **Check before you swallow.**
 
-MediCheck is a working web app built for SLAY HACKS. A patient, parent or pharmacist enters the details printed on a medicine pack, and MediCheck checks them for warning signs before the medicine is used. The answer is one clear traffic light. Green means a registry match. It does not prove a pack is genuine. Amber means pause and verify. Red means do not use this pack. The same checks also feed a regulator dashboard, so, in a full version with reports routed to a regulator partner, patient checks could become safety signals that reveal suspicious medicine patterns early. In this prototype, checks and reports stay in the browser and dashboard records are samples.
+MediCheck is a working web app built for SLAY HACKS. A patient, parent or pharmacist enters the details printed on a medicine pack, and MediCheck checks them for warning signs before the medicine is used. The answer is one clear traffic light. Green means a registry match. It does not prove a pack is genuine. Amber means pause and verify. Red means do not use this pack. The same checks also feed a regulator dashboard, so, in a full version with reports routed to a regulator partner, patient checks could become safety signals that reveal suspicious medicine patterns early. In this prototype, checks and saved reports stay in the browser and dashboard records are samples. The one exception is AI analysis: choosing Analyse report with AI sends the report details entered to a secure Cloudflare Worker, which forwards them to Google Gemini for structured extraction. Reports are not sent to NAFDAC. Do not enter personal identifying information or sensitive medical details.
 
 Built by [Joseph Olaniyi](https://www.linkedin.com/in/-josepholaniyi/)
 
@@ -43,7 +43,7 @@ These codes are simulated. They were invented for this hackathon and were not is
 
 ### Pharmacy verification
 
-- Check a pharmacy or seller by name, licence number and city. Verified status requires the name, licence number and city to all match the same verified directory record. A licence belonging to another pharmacy, a wrong city, or no licence number at all returns not fully verified, with the mismatch explained step by step.
+- Check a pharmacy or seller by name, licence number and city. Verified status requires the name, licence number and city to all be supplied and to match the same verified directory record. A licence belonging to another pharmacy, a wrong city, or missing name, licence or city returns not fully verified. Licence only verification is not allowed, with the mismatch explained step by step.
 - Three one tap examples show the three states clearly. CityCare Pharmacy in Ibadan is verified. Sabon Gari Chemist in Kano is found but not verified. A WhatsApp seller is not in the directory at all.
 - The demo directory covers Ibadan, Lagos, Abuja, Kano and Port Harcourt, with sample DEMO licence numbers. A seller missing from the list is unverified in MediCheck, not proven illegal, and the app says so.
 
@@ -81,7 +81,7 @@ A green result does not prove a pack is genuine. It means the printed details ma
 
 The unique pack codes are simulated and were not issued by a manufacturer or by NAFDAC. Duplicate history is local to the current browser, so checks on another phone are not detected in this demo. Reports are analysed locally and are not transmitted to NAFDAC. The dashboard case queue and audit history are sample workflow records. AI extraction runs through the secure Cloudflare Worker in `worker/` deployed with a Gemini secret. If AI is unavailable, the page labels AI unavailable and uses transparent local rules over sample reports. No model API key is exposed in the browser or GitHub.
 
-This hackathon version uses a small demo registry, a sample pharmacy directory, a sample recall list and sample dashboard figures. The medicine names are generic, the registration numbers follow a DEMO-04 pattern, the licence numbers follow a DEMO-PCN pattern, and the prices and locations are plausible examples. None of it is a live NAFDAC database or live regulator data. History and reports stay in the browser on the device. Nothing is sent to a server.
+This hackathon version uses a small demo registry, a sample pharmacy directory, a sample recall list and sample dashboard figures. The medicine names are generic, the registration numbers follow a DEMO-04 pattern, the licence numbers follow a DEMO-PCN pattern, and the prices and locations are plausible examples. None of it is a live NAFDAC database or live regulator data. History and saved reports stay in the browser on the device. Choosing Analyse report with AI is the exception: it sends the report details entered to a secure Cloudflare Worker, which forwards them to Google Gemini for structured extraction. Reports are not sent to NAFDAC. Do not enter personal identifying information or sensitive medical details.
 
 ## How to run it
 
@@ -100,7 +100,7 @@ node --check app.js
 node test.js
 ```
 
-The test suite has 64 tests. It covers every traffic light verdict, the duplicate scan warning, name and registration mismatch, unverified and roadside sellers, the three pharmacy verification states, dashboard scaling across the 7, 30 and 90 day windows, the unique code prototype in its green, amber and red states, and report signal extraction, pattern matching, risk scoring and repeated pattern clusters.
+The test suite has 68 logic and validation tests. These are not end to end AI integration tests; they do not prove the deployed Worker, Gemini secret, structured JSON and frontend rendering together in one automated run. It covers every traffic light verdict, the duplicate scan warning, name and registration mismatch, unverified and roadside sellers, the three pharmacy verification states, dashboard scaling across the 7, 30 and 90 day windows, the unique code prototype in its green, amber and red states, and report signal extraction, pattern matching, risk scoring and repeated pattern clusters.
 
 ## How the verdict is decided
 
@@ -120,14 +120,14 @@ The checking logic lives in `checkPack()` in `app.js`. The unique code prototype
 - `index.html`: the page structure and content, including the pharmacy verification and regulator dashboard sections.
 - `styles.css`: the design. Mobile responsive, accessible focus and contrast, reduced motion support, no external fonts or libraries, works offline.
 - `app.js`: the demo registry, recall list, pharmacy directory, dashboard sample data, example packs, checking logic, charts and page behaviour.
-- `test.js`: 64 Node tests covering the verdict paths, unique code prototype, report pattern analysis, pharmacy verification and dashboard scaling, case queue counts, duplicate code attempts and pharmacy record source details.
+- `test.js`: 68 Node logic and validation tests (not end to end AI integration tests) covering the verdict paths, unique code prototype, report pattern analysis, pharmacy verification and dashboard scaling, case queue counts, duplicate code attempts and pharmacy record source details.
 - `DEMO_SCRIPT.md`: the two to three minute demo script.
 - `worker/`: Cloudflare Worker for AI Report Intelligence. Deploy it and set `GEMINI_API_KEY` as a Worker secret. Never put the key in code.
 - `screenshots/`: desktop and mobile screenshots, including the scan simulation, pharmacy verification and regulator dashboard.
 
 ## What a full version would add
 
-A live connection to the regulator database, manufacturer issued unique codes checked on a secure server, real camera barcode and QR scanning, a shared duplicate scan signal across devices so cloned codes are spotted across towns, seller verification against the real register of pharmacies, report routing to the regulator with photo evidence, the deployed AI Worker with its Gemini secret, plus human review, and a live dashboard fed by real checks and reports. The flow in this demo is the same flow those features would plug into.
+A live connection to the regulator database, manufacturer issued unique codes checked on a secure server, real camera barcode and QR scanning, a shared duplicate scan signal across devices so cloned codes are spotted across towns, seller verification against the real register of pharmacies, report routing to the regulator with photo evidence, human review, and a live dashboard fed by real checks and reports. The flow in this demo is the same flow those features would plug into.
 
 ## AI disclosure
 

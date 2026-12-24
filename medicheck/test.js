@@ -26,7 +26,7 @@ expect("unverified directory seller is amber", checkPack({ ...EXAMPLES.genuine, 
 expect("roadside seller is amber, not red alone", checkPack({ ...EXAMPLES.genuine, seller: "Roadside stall, no receipt" }, 0, today).verdict, "amber");
 /* Pharmacy verification */
 expect("verified pharmacy", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-OY-1042", "Ibadan").status, "verified");
-expect("verified by licence only", verifyPharmacy("", "DEMO-PCN-LA-2210", "Lagos").status, "verified");
+expect("licence only is not verified", verifyPharmacy("", "DEMO-PCN-LA-2210", "Lagos").status, "unverified");
 expect("found but unverified", verifyPharmacy("Sabon Gari Chemist", "DEMO-PCN-KN-3315", "Kano").status, "unverified");
 expect("unknown seller", verifyPharmacy("QuickBuy Drugs, WhatsApp seller", "", "Ibadan").status, "not-found");
 expect("pharmacy steps returned", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-OY-1042", "Ibadan").steps.length >= 4, true);
@@ -35,6 +35,10 @@ expect("pharmacy correct name licence city is verified", verifyPharmacy("CityCar
 expect("pharmacy CityCare with Sunrise licence is unverified", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-LA-2210", "Ibadan").status, "unverified");
 expect("pharmacy correct licence wrong city is unverified", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-OY-1042", "Lagos").status, "unverified");
 expect("pharmacy no licence is not fully verified", verifyPharmacy("CityCare Pharmacy", "", "Ibadan").status, "unverified");
+expect("pharmacy missing name is unverified", verifyPharmacy("", "DEMO-PCN-OY-1042", "Ibadan").status, "unverified");
+expect("pharmacy missing licence is unverified", verifyPharmacy("CityCare Pharmacy", "", "Ibadan").status, "unverified");
+expect("pharmacy missing city is unverified", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-OY-1042", "").status, "unverified");
+expect("pharmacy missing all is not verified", verifyPharmacy("", "", "").status !== "verified", true);
 expect("pharmacy mismatch is explained", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-LA-2210", "Ibadan").steps.some((x) => x.status === "fail" && x.text.includes("does not belong")), true);
 expect("duplicate code wording says local browser", checkUniqueCode(UNIQUE_CODE_EXAMPLES.valid, 1).summary.includes("local to the current browser"), true);
 expect("duplicate scan wording says another phone not detected", checkPack(EXAMPLES.genuine, 1, today).reasons.some((r) => r.text.includes("another phone are not detected")), true);
@@ -90,4 +94,4 @@ expect("AI endpoint https usable", aiEndpointIsUsable("https://medicheck-ai.exam
 expect("AI endpoint http public rejected", aiEndpointIsUsable("http://example.com/analyse"), false);
 expect("AI fallback labelled unavailable", aiFallbackState("", "").label, "AI unavailable: local rules only");
 if (failures) { console.error(failures + " of " + total + " test(s) failed"); process.exit(1); }
-console.log("All " + total + " MediCheck logic tests passed.");
+console.log("All " + total + " MediCheck logic tests passed. These are logic and validation tests, not end to end AI integration tests.");

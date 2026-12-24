@@ -135,10 +135,9 @@ function findPharmacy(seller) {
 }
 
 /* Pharmacy / seller verification. Pure function so it can be tested.
-   Strict matching: when a name and a licence are both supplied, they must
-   belong to the same directory record, and the city must match that record.
-   A name on its own is never fully verified, because the licence was not
-   independently confirmed. */
+   Strict matching: name, licence and city must ALL be supplied and must
+   all match the same directory record. Missing any one of them can never
+   return verified. Licence only, name only and city only are not verified. */
 function verifyPharmacy(name, licence, city) {
   var n = norm(name), l = norm(licence), c = norm(city);
   var byName = n ? (PHARMACIES.filter(function (p) {
@@ -194,9 +193,17 @@ function verifyPharmacy(name, licence, city) {
                          : "The city matches the directory record."
     });
   }
-  var verified = !!(match && match.status === "verified" && l && licenceFormatOk &&
+  var missing = [];
+  if (!n) missing.push("pharmacy name");
+  if (!l) missing.push("licence number");
+  if (!c) missing.push("city");
+  if (missing.length) {
+    steps.unshift({ label: "All details supplied", status: "fail",
+      text: "Missing " + missing.join(", ") + ". Verified status requires the pharmacy name, licence number and city to all be supplied and to match the same directory record." });
+  }
+  var verified = !!(n && l && c && match && match.status === "verified" && licenceFormatOk &&
     !licenceMismatch && !nameMismatch && !cityMismatch &&
-    (!n || byName === match) && norm(match.licence) === l);
+    byName === match && norm(match.licence) === l && norm(match.city) === c);
   var mismatch = licenceMismatch || nameMismatch || cityMismatch;
   return {
     status: verified ? "verified" : (match ? "unverified" : "not-found"),
@@ -207,8 +214,8 @@ function verifyPharmacy(name, licence, city) {
       ? "The name, licence number and city all match the same verified record in the demo directory. Still keep your receipt and check the pack."
       : mismatch
         ? "The name, licence number or city do not agree with one directory record, so MediCheck cannot verify this seller. Ask to see the licence on the wall and prefer a registered pharmacy."
-        : match && !l
-          ? "This seller was found in the demo directory, but no licence number was supplied, so the licence was not independently confirmed. Ask to see the licence before you buy."
+        : missing.length
+          ? "Not fully verified. Missing " + missing.join(", ") + ". Verified status requires the pharmacy name, licence number and city to all be supplied and to match the same record. Ask to see the licence before you buy."
           : "MediCheck cannot confirm this seller is registered. Prefer a registered pharmacy, ask for a receipt, and check the pack carefully.",
     pharmacy: match, steps: steps
   };
@@ -901,7 +908,7 @@ if (typeof document !== "undefined") {
   function aiResultHTML(ai, rulesAnalysis) {
     var e = ai.extraction;
     return '<div class="intel-box"><div class="intel-head"><strong>AI extraction (Gemini via secure Worker)</strong>' +
-      '<span class="pill pill-green">confidence ' + Math.round(e.confidence * 100) + '%</span></div>' +
+      '<span class="pill ' + (e.confidence >= 0.75 ? "pill-amber" : "pill-neutral") + '">model confidence ' + Math.round(e.confidence * 100) + '% (not calibrated)</span></div>' +
       '<dl class="signal-grid">' +
       "<div><dt>Medicine</dt><dd>" + esc(e.medicine || "Not stated") + "</dd></div>" +
       "<div><dt>Batch</dt><dd>" + esc(e.batch || "Not stated") + "</dd></div>" +
@@ -910,7 +917,7 @@ if (typeof document !== "undefined") {
       "<div><dt>Category</dt><dd>" + esc(e.category || "Not stated") + "</dd></div>" +
       "<div><dt>Warning indicators</dt><dd>" + esc(e.warningIndicators.length ? e.warningIndicators.join(", ") : "None extracted") + "</dd></div>" +
       "</dl><p>" + esc(e.summary) + "</p>" +
-      '<p class="fineprint">AI extracted the signals above. The separate rules engine scored repeated patterns below. A human reviewer must decide. AI does not prove a pack is counterfeit.</p></div>' +
+      '<p class="fineprint">Model confidence is the model self report, not a calibrated probability. AI extracted the signals above. The separate rules engine scored repeated patterns below. A human reviewer must decide. AI does not prove a pack is counterfeit.</p></div>' +
       analysisHTML(rulesAnalysis, "Rules engine pattern score (separate from AI)");
   }
   function aiFallbackHTML(state, rulesAnalysis) {
@@ -991,9 +998,9 @@ if (typeof document !== "undefined") {
     e.preventDefault();
     var name = $("p-name").value.trim(), licence = $("p-licence").value.trim(), city = $("p-city").value;
     var err = $("pharmacy-error");
-    if (!name && !licence) {
-      err.textContent = "Enter the pharmacy or seller name, or its licence number, so MediCheck can check it.";
-      err.hidden = false; $("p-name").focus(); return;
+    if (!name || !licence || !city) {
+      err.textContent = "Enter the pharmacy name, licence number and city. All three are required for verified status.";
+      err.hidden = false; (!name ? $("p-name") : $("p-licence")).focus(); return;
     }
     err.hidden = true;
     renderPharmacyResult(verifyPharmacy(name, licence, city));

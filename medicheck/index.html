@@ -216,7 +216,7 @@
           <input id="p-name" autocomplete="off" placeholder="e.g. CityCare Pharmacy">
         </label>
         <div class="row">
-          <label for="p-licence">Licence number (if shown)
+          <label for="p-licence">Licence number (required for verified status)
             <input id="p-licence" autocomplete="off" placeholder="e.g. DEMO-PCN-OY-1042" aria-describedby="licence-help">
             <small id="licence-help">A registered pharmacy should display its licence where customers can see it.</small>
           </label>
@@ -229,7 +229,7 @@
         </div>
         <p id="pharmacy-error" class="form-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-wide" type="submit">Verify this seller →</button>
-        <p class="fineprint">Demo directory only. A seller missing from this list is unverified in MediCheck, not proven illegal.</p>
+        <p class="fineprint">Demo directory only. Verified status requires name, licence number and city to all match the same record. A seller missing from this list is unverified in MediCheck, not proven illegal.</p>
       </form>
       <div id="pharmacy-result" class="card pharmacy-result placeholder" aria-live="polite">
         <div class="pharmacy-head">
@@ -344,7 +344,7 @@
             <option>Other concern</option>
           </select>
         </label>
-        <label for="r-details">Details <textarea id="r-details" rows="3" placeholder="What did you notice? Colour, spelling, seal, price, how you felt after taking it…"></textarea></label>
+        <label for="r-details">Details <textarea id="r-details" rows="3" placeholder="What did you notice? Colour, spelling, seal, price. Do not enter personal or sensitive medical details."></textarea></label>
         <button class="btn btn-danger btn-wide" type="submit">Save report</button>
         <p id="report-success" class="success" role="status" hidden></p>
       </form>
@@ -356,6 +356,7 @@
         <h3>AI Report Intelligence</h3>
         <p class="muted">AI extraction runs through a secure Cloudflare Worker, so no model API key is in this page or in GitHub. AI extracts medicine, batch, seller, location, category and warning indicators as structured JSON. The separate rules engine scores repeated patterns, and a human reviewer decides.</p>
         <button type="button" id="ai-analyse-btn" class="btn btn-primary btn-wide">Analyse report with AI</button>
+        <p class="fineprint"><strong>Privacy:</strong> reports are stored locally in this prototype. Choosing Analyse report with AI sends the report details you entered to a secure Cloudflare Worker, which forwards them to Google Gemini for structured extraction. Reports are not sent to NAFDAC. Do not enter personal identifying information or sensitive medical details.</p>
         <p class="fineprint">If the secure endpoint is not configured or does not return a validated extraction, MediCheck shows AI unavailable and falls back to local rules only. It never fakes an AI result.</p>
         <div id="ai-analysis" aria-live="polite"></div>
       </div>
