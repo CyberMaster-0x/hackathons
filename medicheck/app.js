@@ -507,7 +507,7 @@ function clusterReports(reports) {
    and a human reviewer decides. If the endpoint is not configured or
    the response fails validation, the UI falls back to local rules and
    labels it AI unavailable. It never fakes an AI result. */
-var AI_ENDPOINT = ""; /* Public Worker URL only, for example https://medicheck-ai.example.workers.dev/analyse */
+var AI_ENDPOINT = "https://medicheck-ai.joolaniyi1.workers.dev/analyse"; /* Public secure Worker URL only. No API key in browser. */
 function validateAiExtraction(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   var fields = ["medicine", "batch", "seller", "location", "category", "summary"];
@@ -527,11 +527,25 @@ function validateAiExtraction(raw) {
   return out;
 }
 function validateAiResponse(raw) {
-  if (!raw || typeof raw !== "object" || raw.source !== "gemini") return null;
-  var extraction = validateAiExtraction(raw.extraction);
-  if (!extraction) return null;
-  return { source: "gemini", model: String(raw.model || "").slice(0, 80),
-           extraction: extraction, humanReviewRequired: true };
+  if (!raw || typeof raw !== "object") return null;
+  if (raw.source === "gemini") {
+    var extraction = validateAiExtraction(raw.extraction);
+    if (!extraction) return null;
+    return { source: "gemini", model: String(raw.model || "").slice(0, 80),
+             extraction: extraction, humanReviewRequired: true };
+  }
+  /* Deployed secure Worker shape: structured Gemini extraction at top level. */
+  if (typeof raw.medicine === "string" && Array.isArray(raw.indicators)) {
+    var mapped = validateAiExtraction({
+      medicine: raw.medicine, batch: String(raw.batch || ""), seller: String(raw.seller || ""),
+      location: String(raw.location || ""), category: String(raw.review_priority || "review"),
+      summary: String(raw.explanation || ""), warningIndicators: raw.indicators,
+      confidence: raw.review_priority === "high" ? 0.9 : raw.review_priority === "medium" ? 0.7 : 0.5
+    });
+    if (!mapped) return null;
+    return { source: "gemini", model: "Gemini via secure Worker", extraction: mapped, humanReviewRequired: true };
+  }
+  return null;
 }
 function aiEndpointIsUsable(endpoint) {
   if (!endpoint || typeof endpoint !== "string") return false;
@@ -937,7 +951,7 @@ if (typeof document !== "undefined") {
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reportText: reportText }),
+        body: JSON.stringify({ description: reportText, reportText: reportText }),
         signal: controller.signal
       }).then(function (response) {
         if (!response.ok) throw new Error("endpoint returned " + response.status);

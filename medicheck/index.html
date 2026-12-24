@@ -290,7 +290,7 @@
     <article class="card table-card" aria-labelledby="intel-title">
       <h3 id="intel-title">Report intelligence prototype <span class="demo-tag">demo pattern analysis</span></h3>
       <p class="muted">Each report is turned into structured signals for product, batch, seller, location and category, then compared with earlier demo reports. Repeated batches, sellers and locations are surfaced with a risk score, so a person can decide what to review first.</p>
-      <p class="fineprint"><strong>Honest label:</strong> this runs with transparent local rules in your browser over sample reports. It is not a live AI model and it does not use live NAFDAC data. AI Report Intelligence is built to call a secure Cloudflare Worker holding the Gemini key server side. Until that Worker is deployed with its secret, this page labels AI unavailable and uses local rules only. No model API key is placed in the browser.</p>
+      <p class="fineprint"><strong>Honest label:</strong> AI Report Intelligence is live through a secure Cloudflare Worker holding the Gemini key server side. Gemini extracts structured signals from the report text, then transparent local rules score repeated patterns over sample reports. It does not use live NAFDAC data, and if AI is unavailable the page falls back to local rules only. No model API key is placed in the browser.</p>
       <div id="intel-latest" aria-live="polite"></div>
       <h4 class="intel-subhead">Repeated patterns in demo reports</h4>
       <div id="intel-patterns" class="intel-grid"></div>
@@ -378,7 +378,7 @@
       <li>It does not replace NAFDAC, a registered pharmacist, or a doctor. For a real concern, keep the pack and report it through official channels.</li>
       <li>The registry, pharmacy directory, recalls and dashboard figures in this demo are sample data. They are not live regulator records.</li>
       <li>The unique pack codes are simulated. They were not issued by a manufacturer or by NAFDAC. A real system would need manufacturer issued codes checked on a secure server.</li>
-      <li>The report pattern analysis uses transparent local rules over sample reports. It is not a live AI model, and its risk score is a prompt for human review, not proof against any seller. The AI layer is built to call a secure Cloudflare Worker holding the Gemini key server side. Until that Worker is deployed with its secret, the page labels AI unavailable and falls back to local rules. No model API key is placed in the browser or public code.</li>
+      <li>AI Report Intelligence is live through a secure Cloudflare Worker holding the Gemini key server side. Gemini extracts structured signals, then transparent local rules over sample reports score repeated patterns. Its risk score is a prompt for human review, not proof against any seller. If AI is unavailable, the page falls back to local rules. No model API key is placed in the browser or public code.</li>
       <li>Duplicate pack and unique code history is local to the current browser in this demo. The same details checked on another phone would not be detected here. A production version would need a shared secure verification service.</li>
       <li>Reports are analysed locally and are not transmitted to NAFDAC. The dashboard figures, case queue and audit history are sample workflow records, not live regulator cases.</li>
     </ul>
