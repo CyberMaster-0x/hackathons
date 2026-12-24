@@ -12,8 +12,8 @@
 <a class="skip-link" href="#check">Skip to the pack checker</a>
 <header class="topbar">
   <a class="brand" href="#top" aria-label="MediCheck home">
-    <span class="brand-mark" aria-hidden="true">+</span>
-    <span>Medi<strong>Check</strong></span>
+    <span class="brand-mark" aria-hidden="true">✓</span>
+    <span>MediCheck</span>
   </a>
   <nav aria-label="Main">
     <a href="#check">Check a pack</a>
@@ -27,35 +27,39 @@
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">For patients, parents and pharmacists in Nigeria</p>
-      <h1 id="hero-title">Check before<br>you swallow.</h1>
-      <p class="lede">Scan or type the details on a medicine pack. MediCheck checks expiry, recalled batches, registration mismatch, repeated scans and whether the seller is verified, then gives you one clear answer: green, amber or red.</p>
+      <h1 id="hero-title">Check before<br>you<br><span class="hero-accent">swallow.</span></h1>
+      <p class="lede">Scan or search any medicine to verify it is genuine, safe, and right for you, in seconds.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#check">Check a pack now</a>
-        <a class="btn btn-ghost" href="#dashboard">See the regulator view</a>
+        <a class="btn btn-primary hero-btn-primary" href="#check">Verify a medicine <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost hero-btn-secondary" href="#how">How it works</a>
       </div>
-      <ul class="trust-strip" aria-label="What MediCheck checks">
-        <li>✓ Expiry</li><li>✓ Recall list</li><li>✓ Batch match</li><li>✓ Duplicate scans</li><li>✓ Verified seller</li>
-      </ul>
-      <p class="honest"><strong>Honest limit:</strong> MediCheck does not diagnose illness, prescribe medicine or replace a pharmacist or doctor. It only helps you spot pack warning signs. When in doubt, do not use the medicine and ask a registered pharmacist.</p>
     </div>
-    <div class="hero-card" aria-label="Example result">
-      <div class="pack-visual">
-        <div class="pack-top"><span>PARACARE</span><span>500 mg · 20 tablets</span></div>
-        <p>Paracetamol tablets</p>
-        <div class="pack-lines">
-          <span>Batch&nbsp; PCM-24081</span>
-          <span>Expiry&nbsp; Aug 2027</span>
-          <span>Reg. No.&nbsp; DEMO-04-8821</span>
-          <span>Typical price&nbsp; ₦600–₦900 (demo)</span>
+    <div class="hero-visual">
+      <div class="verify-card" role="img" aria-label="Example medicine verification: Paracetamol 500 milligrams, batch PCM-24081, expiry August 2027, verified. Authentic product, dosage check and safety checks all passed.">
+        <div class="verify-head">
+          <span class="verify-label">Medicine verification</span>
+          <span class="verified-pill"><span aria-hidden="true">✓</span> Verified</span>
         </div>
-        <div class="barcode" aria-hidden="true"></div>
+        <div class="verify-medicine">
+          <div class="pill-thumb" aria-hidden="true"><span class="tablet tablet-a"></span><span class="tablet tablet-b"></span></div>
+          <div>
+            <p class="verify-name">Paracetamol</p>
+            <p class="verify-meta">500 mg &nbsp;·&nbsp; Strip of 10 tablets</p>
+            <p class="verify-meta">Batch PCM-24081 &nbsp;·&nbsp; Exp 08/2027</p>
+          </div>
+        </div>
+        <ul class="verify-rows">
+          <li><span class="verify-check" aria-hidden="true">✓</span><span>Authentic product</span><strong>Genuine</strong></li>
+          <li><span class="verify-check" aria-hidden="true">✓</span><span>Dosage check</span><strong>500 mg · Correct</strong></li>
+          <li><span class="verify-check" aria-hidden="true">✓</span><span>Safety &amp; interactions</span><strong>No concerns</strong></li>
+        </ul>
+        <div class="scan-bar" aria-hidden="true">
+          <span class="scan-bars"></span>
+          <span class="scan-placeholder">Scan strip or enter medicine name</span>
+          <span class="scan-btn-visual">Scan</span>
+        </div>
+        <p class="verify-foot">Checked just now &nbsp;·&nbsp; For information only</p>
       </div>
-      <div class="mini-result">
-        <span class="dot dot-green" aria-hidden="true"></span>
-        <div><strong>Green — looks consistent</strong><small>Batch known, in date, not recalled, verified seller.</small></div>
-      </div>
-      <p class="demo-note">Demo registry for this hackathon. Sample data only, not a live NAFDAC database.</p>
     </div>
   </section>
 
