@@ -1,5 +1,5 @@
 "use strict";
-/* MediCheck — SLAY HACKS demo. Built by Joseph Olaniyi.
+/* MediCheck: SLAY HACKS demo. Built by Joseph Olaniyi.
    Demo registry only: sample data, not a live NAFDAC database. No diagnosis.
    Vanilla JS, no external dependencies, works offline. */
 
@@ -7,20 +7,20 @@
    Registration numbers use a DEMO-04-xxxx pattern to mirror the style printed
    beside the NAFDAC logo without claiming to be real registration numbers. */
 var REGISTRY = [
-  { name: "Paracare Paracetamol 500mg", keywords: ["paracare", "paracetamol"], batch: "PCM-24081", reg: "DEMO-04-8821", maker: "DemoPharm Ltd, Lagos", pack: "20 tablets", price: "₦600–₦900" },
-  { name: "Paracare Paracetamol 500mg", keywords: ["paracare", "paracetamol"], batch: "PCM-23110", reg: "DEMO-04-8821", maker: "DemoPharm Ltd, Lagos", pack: "20 tablets", price: "₦600–₦900" },
-  { name: "AmoxiCare Amoxicillin 500mg", keywords: ["amoxicare", "amoxicillin"], batch: "AMX-11807", reg: "DEMO-04-4410", maker: "DemoPharm Ltd, Lagos", pack: "21 capsules", price: "₦2,500–₦3,800" },
-  { name: "Malaclear Artemether-Lumefantrine 20/120mg", keywords: ["malaclear", "artemether", "lumefantrine"], batch: "MAL-30922", reg: "DEMO-04-7305", maker: "ClearHealth Ltd, Ibadan", pack: "24 tablets", price: "₦1,800–₦2,600" },
-  { name: "Malaclear Artemether-Lumefantrine 20/120mg", keywords: ["malaclear", "artemether", "lumefantrine"], batch: "MAL-31045", reg: "DEMO-04-7305", maker: "ClearHealth Ltd, Ibadan", pack: "24 tablets", price: "₦1,800–₦2,600" },
-  { name: "Vitacare Vitamin C 1000mg", keywords: ["vitacare", "vitamin c"], batch: "VTC-55210", reg: "DEMO-04-1198", maker: "ClearHealth Ltd, Ibadan", pack: "20 effervescent tablets", price: "₦3,000–₦4,500" },
-  { name: "Metrocare Metronidazole 400mg", keywords: ["metrocare", "metronidazole"], batch: "MET-77412", reg: "DEMO-04-2214", maker: "DemoPharm Ltd, Lagos", pack: "21 tablets", price: "₦900–₦1,400" },
-  { name: "Oralcare ORS + Zinc", keywords: ["oralcare", "ors", "zinc"], batch: "ORS-66018", reg: "DEMO-04-0937", maker: "ClearHealth Ltd, Ibadan", pack: "4 sachets + 10 zinc tablets", price: "₦700–₦1,100" },
-  { name: "Presscare Amlodipine 10mg", keywords: ["presscare", "amlodipine"], batch: "AML-40291", reg: "DEMO-04-5560", maker: "DemoPharm Ltd, Lagos", pack: "30 tablets", price: "₦1,500–₦2,200" },
-  { name: "Omecare Omeprazole 20mg", keywords: ["omecare", "omeprazole"], batch: "OME-81533", reg: "DEMO-04-6642", maker: "ClearHealth Ltd, Ibadan", pack: "14 capsules", price: "₦1,200–₦1,900" }
+  { name: "Paracare Paracetamol 500mg", keywords: ["paracare", "paracetamol"], batch: "PCM-24081", reg: "DEMO-04-8821", maker: "DemoPharm Ltd, Lagos", pack: "20 tablets", price: "₦600 to ₦900" },
+  { name: "Paracare Paracetamol 500mg", keywords: ["paracare", "paracetamol"], batch: "PCM-23110", reg: "DEMO-04-8821", maker: "DemoPharm Ltd, Lagos", pack: "20 tablets", price: "₦600 to ₦900" },
+  { name: "AmoxiCare Amoxicillin 500mg", keywords: ["amoxicare", "amoxicillin"], batch: "AMX-11807", reg: "DEMO-04-4410", maker: "DemoPharm Ltd, Lagos", pack: "21 capsules", price: "₦2,500 to ₦3,800" },
+  { name: "Malaclear Artemether Lumefantrine 20/120mg", keywords: ["malaclear", "artemether", "lumefantrine"], batch: "MAL-30922", reg: "DEMO-04-7305", maker: "ClearHealth Ltd, Ibadan", pack: "24 tablets", price: "₦1,800 to ₦2,600" },
+  { name: "Malaclear Artemether Lumefantrine 20/120mg", keywords: ["malaclear", "artemether", "lumefantrine"], batch: "MAL-31045", reg: "DEMO-04-7305", maker: "ClearHealth Ltd, Ibadan", pack: "24 tablets", price: "₦1,800 to ₦2,600" },
+  { name: "Vitacare Vitamin C 1000mg", keywords: ["vitacare", "vitamin c"], batch: "VTC-55210", reg: "DEMO-04-1198", maker: "ClearHealth Ltd, Ibadan", pack: "20 effervescent tablets", price: "₦3,000 to ₦4,500" },
+  { name: "Metrocare Metronidazole 400mg", keywords: ["metrocare", "metronidazole"], batch: "MET-77412", reg: "DEMO-04-2214", maker: "DemoPharm Ltd, Lagos", pack: "21 tablets", price: "₦900 to ₦1,400" },
+  { name: "Oralcare ORS + Zinc", keywords: ["oralcare", "ors", "zinc"], batch: "ORS-66018", reg: "DEMO-04-0937", maker: "ClearHealth Ltd, Ibadan", pack: "4 sachets + 10 zinc tablets", price: "₦700 to ₦1,100" },
+  { name: "Presscare Amlodipine 10mg", keywords: ["presscare", "amlodipine"], batch: "AML-40291", reg: "DEMO-04-5560", maker: "DemoPharm Ltd, Lagos", pack: "30 tablets", price: "₦1,500 to ₦2,200" },
+  { name: "Omecare Omeprazole 20mg", keywords: ["omecare", "omeprazole"], batch: "OME-81533", reg: "DEMO-04-6642", maker: "ClearHealth Ltd, Ibadan", pack: "14 capsules", price: "₦1,200 to ₦1,900" }
 ];
 
 var RECALLS = [
-  { name: "Malaclear Artemether-Lumefantrine 20/120mg", batch: "MAL-30922", reg: "DEMO-04-7305", date: "12 Nov 2026", severity: "High", reason: "Tablets in this batch failed strength testing. Do not use. Return to the pharmacy for a replacement." },
+  { name: "Malaclear Artemether Lumefantrine 20/120mg", batch: "MAL-30922", reg: "DEMO-04-7305", date: "12 Nov 2026", severity: "High", reason: "Tablets in this batch failed strength testing. Do not use. Return to the pharmacy for a replacement." },
   { name: "AmoxiCare Amoxicillin 500mg", batch: "AMX-09931", reg: "DEMO-04-4410", date: "28 Oct 2026", severity: "High", reason: "Seal defect found on some packs. Risk of contamination. Do not use packs with a broken seal." },
   { name: "Vitacare Vitamin C 1000mg", batch: "VTC-41002", reg: "DEMO-04-1198", date: "03 Oct 2026", severity: "Medium", reason: "Wrong expiry date printed on the carton. The true expiry is earlier than printed." },
   { name: "Metrocare Metronidazole 400mg", batch: "MET-70019", reg: "DEMO-04-2214", date: "18 Sep 2026", severity: "Medium", reason: "Cartons from this batch were found with copied packaging in two states. Verify before use." }
@@ -39,8 +39,8 @@ var EXAMPLES = {
   genuine:  { name: "Paracare Paracetamol 500mg", batch: "PCM-24081", expiry: "2027-08", reg: "DEMO-04-8821", seller: "CityCare Pharmacy, Ibadan" },
   expiring: { name: "Omecare Omeprazole 20mg", batch: "OME-81533", expiry: "2027-02", reg: "DEMO-04-6642", seller: "Sunrise Pharmacy, Lagos" },
   expired:  { name: "Paracare Paracetamol 500mg", batch: "PCM-23110", expiry: "2025-03", reg: "DEMO-04-8821", seller: "CityCare Pharmacy, Ibadan" },
-  fake:     { name: "Paracare Paracetamol 500mg", batch: "PCM-99999", expiry: "2028-01", reg: "DEMO-99-0000", seller: "Roadside stall, Dugbe — no receipt" },
-  recalled: { name: "Malaclear Artemether-Lumefantrine 20/120mg", batch: "MAL-30922", expiry: "2027-06", reg: "DEMO-04-7305", seller: "CityCare Pharmacy, Ibadan" }
+  fake:     { name: "Paracare Paracetamol 500mg", batch: "PCM-99999", expiry: "2028-01", reg: "DEMO-99-0000", seller: "Roadside stall, Dugbe, no receipt" },
+  recalled: { name: "Malaclear Artemether Lumefantrine 20/120mg", batch: "MAL-30922", expiry: "2027-06", reg: "DEMO-04-7305", seller: "CityCare Pharmacy, Ibadan" }
 };
 
 /* Aggregate regulator figures. Demo sample data, scaled by the range selector. */
@@ -56,15 +56,15 @@ var DASHBOARD = {
     { label: "Other concern", count: 63 }
   ],
   hotspots: [
-    { place: "Ibadan — Dugbe / Mokola area", risk: 82, reports: 214 },
-    { place: "Lagos — Idumota / Lagos Island", risk: 76, reports: 198 },
-    { place: "Kano — Sabon Gari market area", risk: 68, reports: 156 },
-    { place: "Port Harcourt — Mile 1, Diobu", risk: 61, reports: 121 },
-    { place: "Abuja — Wuse / Utako area", risk: 44, reports: 87 }
+    { place: "Ibadan, Dugbe / Mokola area", risk: 82, reports: 214 },
+    { place: "Lagos, Idumota / Lagos Island", risk: 76, reports: 198 },
+    { place: "Kano, Sabon Gari market area", risk: 68, reports: 156 },
+    { place: "Port Harcourt, Mile 1, Diobu", risk: 61, reports: 121 },
+    { place: "Abuja, Wuse / Utako area", risk: 44, reports: 87 }
   ],
   recentReports: [
     { ref: "MC-2026-1431", name: "Paracare Paracetamol 500mg", batch: "PCM-99999", place: "Dugbe, Ibadan", category: "Batch / registration mismatch", status: "Under review" },
-    { ref: "MC-2026-1428", name: "Malaclear Artemether-Lumefantrine", batch: "MAL-30922", place: "Bodija, Ibadan", category: "Recalled batch found", status: "Escalated" },
+    { ref: "MC-2026-1428", name: "Malaclear Artemether Lumefantrine", batch: "MAL-30922", place: "Bodija, Ibadan", category: "Recalled batch found", status: "Escalated" },
     { ref: "MC-2026-1419", name: "AmoxiCare Amoxicillin 500mg", batch: "AMX-09931", place: "Ikeja, Lagos", category: "Recalled batch found", status: "Under review" },
     { ref: "MC-2026-1407", name: "Vitacare Vitamin C 1000mg", batch: "VTC-41002", place: "Sabon Gari, Kano", category: "Expired but still sold", status: "Seller contacted" },
     { ref: "MC-2026-1396", name: "Presscare Amlodipine 10mg", batch: "AML-00000", place: "Mile 1, Port Harcourt", category: "Copied or poor packaging", status: "Under review" }
@@ -91,7 +91,7 @@ function findPharmacy(seller) {
   return PHARMACIES.filter(function (p) { return s.indexOf(norm(p.name)) !== -1; })[0] || null;
 }
 
-/* Pharmacy / seller verification. Pure function so it can be unit-tested. */
+/* Pharmacy / seller verification. Pure function so it can be tested. */
 function verifyPharmacy(name, licence, city) {
   var n = norm(name), l = norm(licence), c = norm(city);
   var match = PHARMACIES.filter(function (p) {
@@ -141,7 +141,7 @@ function verifyPharmacy(name, licence, city) {
 }
 
 /* Core check. `priorScans` = how many times this batch+reg was checked before.
-   `today` is injectable so the logic can be unit-tested in Node. */
+   `today` is injectable so the logic can be tested in Node. */
 function checkPack(input, priorScans, today) {
   today = today || new Date();
   priorScans = priorScans || 0;
@@ -211,9 +211,9 @@ function checkPack(input, priorScans, today) {
 
   var verdict = ["green", "amber", "red"][level];
   var titles = {
-    green: "Green — looks consistent",
-    amber: "Amber — pause and verify",
-    red: "Red — do not use this pack"
+    green: "Green: looks consistent",
+    amber: "Amber: pause and verify",
+    red: "Red: do not use this pack"
   };
   var summaries = {
     green: "Every check we can run looks consistent. This is not proof the pack is genuine, so still check the seal, spelling and print quality.",

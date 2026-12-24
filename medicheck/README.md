@@ -92,12 +92,12 @@ The checking logic lives in `checkPack()` in `app.js`. Pharmacy verification liv
 
 ## Files
 
-- `index.html` — the page structure and content, including the pharmacy verification and regulator dashboard sections.
-- `styles.css` — the design. Mobile responsive, accessible focus and contrast, reduced motion support, no external fonts or libraries, works offline.
-- `app.js` — the demo registry, recall list, pharmacy directory, dashboard sample data, example packs, checking logic, charts and page behaviour.
-- `test.js` — 23 Node tests covering the verdict paths, pharmacy verification and dashboard scaling.
-- `DEMO_SCRIPT.md` — the two to three minute demo script.
-- `screenshots/` — desktop and mobile screenshots, including the scan simulation, pharmacy verification and regulator dashboard.
+- `index.html`: the page structure and content, including the pharmacy verification and regulator dashboard sections.
+- `styles.css`: the design. Mobile responsive, accessible focus and contrast, reduced motion support, no external fonts or libraries, works offline.
+- `app.js`: the demo registry, recall list, pharmacy directory, dashboard sample data, example packs, checking logic, charts and page behaviour.
+- `test.js`: 23 Node tests covering the verdict paths, pharmacy verification and dashboard scaling.
+- `DEMO_SCRIPT.md`: the two to three minute demo script.
+- `screenshots/`: desktop and mobile screenshots, including the scan simulation, pharmacy verification and regulator dashboard.
 
 ## What a full version would add
 

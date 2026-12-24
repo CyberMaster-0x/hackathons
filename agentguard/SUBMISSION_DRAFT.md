@@ -1,4 +1,4 @@
-# AgentGuard — GenHacks submission draft
+# AgentGuard: GenHacks submission draft
 
 **Tagline:** Your AI agents can act. You stay in control.
 

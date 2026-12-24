@@ -115,7 +115,7 @@
     if (L.shouldAutoApprove(action, state.policies)) {
       action.status = "approved"; action.autoApproved = true;
       action.decidedSeq = ++state.decisionSeq;
-      log("approved", "Auto approved (low risk " + risk.score + "): " + action.title + " — " + action.agent + ".");
+      log("approved", "Auto approved (low risk " + risk.score + "): " + action.title + ": " + action.agent + ".");
       toast("Auto approved a low risk action: " + action.title);
     } else {
       log("proposed", action.agent + " proposed: " + action.title + " (risk " + risk.score + ", " + verdict.replace("-", " ") + ").");
