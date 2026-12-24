@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediCheck — Check before you swallow</title>
+<meta name="description" content="MediCheck helps you check a medicine pack for expiry, recalled batches, registration mismatch, duplicate scans and unverified sellers before you use it.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b6e5d'/><path d='M42 22h16v20h20v16H58v20H42V58H22V42h20z' fill='white'/></svg>">
+</head>
+<body>
+<a class="skip-link" href="#check">Skip to the pack checker</a>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="MediCheck home">
+    <span class="brand-mark" aria-hidden="true">+</span>
+    <span>Medi<strong>Check</strong></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#check">Check a pack</a>
+    <a href="#pharmacy">Verify pharmacy</a>
+    <a href="#dashboard">Regulator view</a>
+    <a href="#recalls">Recalls</a>
+    <a class="nav-cta" href="#report">Report a fake</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">For patients, parents and pharmacists in Nigeria</p>
+      <h1 id="hero-title">Check before<br>you swallow.</h1>
+      <p class="lede">Scan or type the details on a medicine pack. MediCheck checks expiry, recalled batches, registration mismatch, repeated scans and whether the seller is verified, then gives you one clear answer: green, amber or red.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#check">Check a pack now</a>
+        <a class="btn btn-ghost" href="#dashboard">See the regulator view</a>
+      </div>
+      <ul class="trust-strip" aria-label="What MediCheck checks">
+        <li>✓ Expiry</li><li>✓ Recall list</li><li>✓ Batch match</li><li>✓ Duplicate scans</li><li>✓ Verified seller</li>
+      </ul>
+      <p class="honest"><strong>Honest limit:</strong> MediCheck does not diagnose illness, prescribe medicine or replace a pharmacist or doctor. It only helps you spot pack warning signs. When in doubt, do not use the medicine and ask a registered pharmacist.</p>
+    </div>
+    <div class="hero-card" aria-label="Example result">
+      <div class="pack-visual">
+        <div class="pack-top"><span>PARACARE</span><span>500 mg · 20 tablets</span></div>
+        <p>Paracetamol tablets</p>
+        <div class="pack-lines">
+          <span>Batch&nbsp; PCM-24081</span>
+          <span>Expiry&nbsp; Aug 2027</span>
+          <span>Reg. No.&nbsp; DEMO-04-8821</span>
+          <span>Typical price&nbsp; ₦600–₦900 (demo)</span>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+      <div class="mini-result">
+        <span class="dot dot-green" aria-hidden="true"></span>
+        <div><strong>Green — looks consistent</strong><small>Batch known, in date, not recalled, verified seller.</small></div>
+      </div>
+      <p class="demo-note">Demo registry for this hackathon. Sample data only, not a live NAFDAC database.</p>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Your checks on this device">
+    <div><strong id="stat-total">0</strong><span>checks on this device</span></div>
+    <div><strong id="stat-green">0</strong><span>green</span></div>
+    <div><strong id="stat-amber">0</strong><span>amber</span></div>
+    <div><strong id="stat-red">0</strong><span>red</span></div>
+  </section>
+
+  <section id="check" class="section" aria-labelledby="check-title">
+    <div class="section-head">
+      <p class="eyebrow">Step 1 — try it in one tap</p>
+      <h2 id="check-title">Example packs</h2>
+      <p>No typing needed. Tap an example and MediCheck will fill the form and run the check, so you can see exactly how each result works. Tap the genuine pack twice to see the duplicate scan warning.</p>
+    </div>
+    <div class="examples" role="group" aria-label="Example medicine packs">
+      <button type="button" class="example ex-green" data-example="genuine" aria-pressed="false"><span aria-hidden="true">●</span><strong>Genuine pack</strong><small>Paracare · known batch, in date, verified pharmacy</small></button>
+      <button type="button" class="example ex-amber" data-example="expiring" aria-pressed="false"><span aria-hidden="true">●</span><strong>Expiring soon</strong><small>Omecare · amber, under 90 days left</small></button>
+      <button type="button" class="example ex-red" data-example="expired" aria-pressed="false"><span aria-hidden="true">●</span><strong>Expired pack</strong><small>Expiry date has passed</small></button>
+      <button type="button" class="example ex-red" data-example="fake" aria-pressed="false"><span aria-hidden="true">●</span><strong>Fake batch</strong><small>Batch and registration do not match</small></button>
+      <button type="button" class="example ex-red" data-example="recalled" aria-pressed="false"><span aria-hidden="true">●</span><strong>Recalled pack</strong><small>Malaria medicine on the recall list</small></button>
+    </div>
+
+    <div class="checker-grid">
+      <form id="check-form" class="card" novalidate aria-describedby="check-form-note">
+        <div class="card-head">
+          <h2>Check a medicine pack</h2>
+          <button type="button" id="scan-btn" class="btn btn-small btn-outline" aria-describedby="scan-note">▦ Simulate scan</button>
+        </div>
+        <p id="scan-note" class="fineprint">The scan is simulated for this demo. A full version would use your phone camera.</p>
+
+        <div id="scan-box" class="scan-box" hidden>
+          <div class="scan-frame" aria-hidden="true">
+            <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+            <span class="scan-line"></span>
+            <span class="scan-pack">PARACARE 500mg<br><span class="scan-code">|||| | ||| || |||| | ||</span><br>PCM-24081</span>
+          </div>
+          <p id="scan-text" aria-live="polite">Point the camera at the barcode…</p>
+          <div id="scan-progress" class="scan-progress" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="scan-progress-bar"></span>
+          </div>
+          <ol id="scan-steps" class="scan-steps" aria-label="Scan stages">
+            <li>Find barcode</li><li>Read batch</li><li>Read registration</li><li>Run checks</li><li>Result</li>
+          </ol>
+          <button type="button" id="scan-cancel" class="btn btn-small btn-scan-cancel">Cancel scan</button>
+        </div>
+
+        <label for="f-name">Medicine name
+          <input id="f-name" name="name" required autocomplete="off" placeholder="e.g. Paracare Paracetamol 500mg">
+        </label>
+        <div class="row">
+          <label for="f-batch">Batch number
+            <input id="f-batch" name="batch" required autocomplete="off" placeholder="e.g. PCM-24081">
+          </label>
+          <label for="f-expiry">Expiry date
+            <input id="f-expiry" name="expiry" type="month" required>
+          </label>
+        </div>
+        <div class="row">
+          <label for="f-reg">Registration number
+            <input id="f-reg" name="reg" required autocomplete="off" placeholder="e.g. DEMO-04-8821" aria-describedby="reg-help">
+            <small id="reg-help">Printed on the pack, often beside the NAFDAC logo. Demo numbers start with DEMO.</small>
+          </label>
+          <label for="f-seller">Where did you buy it? (seller)
+            <input id="f-seller" name="seller" autocomplete="off" placeholder="e.g. CityCare Pharmacy, Ibadan" aria-describedby="seller-help">
+            <small id="seller-help">Pharmacy, chemist, market stall, online seller… Verified sellers are checked against the demo directory.</small>
+          </label>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-wide" type="submit">Check this pack →</button>
+        <p class="fineprint" id="check-form-note">Your checks stay in this browser (localStorage). Nothing is sent anywhere in this demo.</p>
+      </form>
+
+      <div id="result" class="card result result-empty" aria-live="polite" aria-label="Pack check result">
+        <div class="traffic" role="img" aria-label="Traffic light result indicator">
+          <span class="light light-red" data-light="red"></span>
+          <span class="light light-amber" data-light="amber"></span>
+          <span class="light light-green" data-light="green"></span>
+        </div>
+        <p class="result-kicker">Your result will appear here</p>
+        <h2 id="result-title">Waiting for a pack</h2>
+        <p id="result-summary">Tap an example pack above, simulate a scan, or type the details from a real pack in your hand.</p>
+        <ul id="result-reasons" class="reasons"></ul>
+        <div id="result-next" class="next-steps" hidden></div>
+        <div class="result-actions" hidden id="result-actions">
+          <button type="button" class="btn btn-outline btn-small" id="copy-result">Copy result</button>
+          <a class="btn btn-danger btn-small" href="#report">Report this pack</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section" aria-labelledby="how-title">
+    <div class="section-head"><p class="eyebrow">How it works</p><h2 id="how-title">Three checks, one clear answer</h2></div>
+    <div class="steps">
+      <article><span aria-hidden="true">1</span><h3>Enter the pack</h3><p>Name, batch, expiry, registration number and seller. In a full version, a camera scan and a live regulator database would replace typing.</p></article>
+      <article><span aria-hidden="true">2</span><h3>We cross-check it</h3><p>Expiry, recall list, whether the batch and registration belong together, whether this exact pack has been scanned again and again, and whether the seller is verified.</p></article>
+      <article><span aria-hidden="true">3</span><h3>You decide safely</h3><p>Green means the details look consistent. Amber means pause and verify. Red means do not use it. Return it, report it, and buy from a registered pharmacy.</p></article>
+    </div>
+  </section>
+
+  <section id="pharmacy" class="section" aria-labelledby="pharmacy-title">
+    <div class="section-head">
+      <p class="eyebrow">Step 2 — check the seller</p>
+      <h2 id="pharmacy-title">Pharmacy verification</h2>
+      <p>A good pack from a bad seller is still a risk. Check whether the pharmacy or seller matches a verified record before you buy. This demo uses a small sample directory with DEMO licence numbers.</p>
+    </div>
+    <div class="examples examples-3" role="group" aria-label="Example sellers">
+      <button type="button" class="example ex-green" data-pharmacy="0"><span aria-hidden="true">✓</span><strong>CityCare Pharmacy, Ibadan</strong><small>Verified seller example</small></button>
+      <button type="button" class="example ex-amber" data-pharmacy="3"><span aria-hidden="true">!</span><strong>Sabon Gari Chemist, Kano</strong><small>Found, but not verified</small></button>
+      <button type="button" class="example ex-red" data-pharmacy="unknown"><span aria-hidden="true">✕</span><strong>WhatsApp seller</strong><small>Not in the directory</small></button>
+    </div>
+    <div class="checker-grid">
+      <form id="pharmacy-form" class="card" novalidate>
+        <h2>Verify a pharmacy or seller</h2>
+        <label for="p-name">Pharmacy or seller name
+          <input id="p-name" autocomplete="off" placeholder="e.g. CityCare Pharmacy">
+        </label>
+        <div class="row">
+          <label for="p-licence">Licence number (if shown)
+            <input id="p-licence" autocomplete="off" placeholder="e.g. DEMO-PCN-OY-1042" aria-describedby="licence-help">
+            <small id="licence-help">A registered pharmacy should display its licence where customers can see it.</small>
+          </label>
+          <label for="p-city">City
+            <select id="p-city">
+              <option>Ibadan</option><option>Lagos</option><option>Abuja</option>
+              <option>Kano</option><option>Port Harcourt</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <p id="pharmacy-error" class="form-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-wide" type="submit">Verify this seller →</button>
+        <p class="fineprint">Demo directory only. A seller missing from this list is unverified in MediCheck, not proven illegal.</p>
+      </form>
+      <div id="pharmacy-result" class="card pharmacy-result placeholder" aria-live="polite">
+        <div class="pharmacy-head">
+          <span class="verify-badge neutral" aria-hidden="true">?</span>
+          <div><h3>Waiting for a seller</h3><p>Tap an example seller, or enter a name and licence number. MediCheck will walk through the licence format, the directory record, licence status and pharmacist cover, step by step.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="section" aria-labelledby="dashboard-title">
+    <div class="section-head row-head">
+      <div>
+        <p class="eyebrow">For regulators and pharmacists</p>
+        <h2 id="dashboard-title">Regulator dashboard</h2>
+        <p>Every patient check and report becomes a safety signal. This view shows how a regulator or pharmacy network could spot fake medicine patterns early. <strong>All figures below are demo sample data.</strong></p>
+      </div>
+      <label class="range-label" for="dashboard-range">Time window
+        <select id="dashboard-range" aria-label="Dashboard time window">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="kpis" aria-label="Demo dashboard headline figures">
+      <div class="kpi"><strong id="kpi-scans">0</strong><span>pack scans</span></div>
+      <div class="kpi"><strong id="kpi-reports">0</strong><span>fake reports</span></div>
+      <div class="kpi kpi-red"><strong id="kpi-red-rate">0%</strong><span>red results</span></div>
+      <div class="kpi"><strong id="kpi-recalls">0</strong><span>active demo recalls</span></div>
+    </div>
+    <p class="fineprint" id="kpi-range-label">Demo sample data. Not live regulator figures.</p>
+
+    <div class="dashboard-grid">
+      <article class="card chart-card">
+        <h3>Scans by result</h3>
+        <p class="muted">How demo pack checks ended. A rising red share is an early warning.</p>
+        <div id="chart-scans" class="chart-scans"></div>
+      </article>
+      <article class="card chart-card">
+        <h3>Reports by category</h3>
+        <p class="muted">What people reported. Batch mismatch is the most common fake sign in this sample.</p>
+        <div id="chart-reports" class="bar-chart" role="img" aria-label="Bar chart of demo reports by category"></div>
+      </article>
+      <article class="card chart-card">
+        <h3>Risk hotspots</h3>
+        <p class="muted">Demo risk score by area, from report volume and red results. Sample data, not an official warning.</p>
+        <div id="hotspot-list"></div>
+      </article>
+      <article class="card chart-card">
+        <h3>Recall alerts</h3>
+        <p class="muted">Active demo recalls a regulator would push to every phone.</p>
+        <div id="dashboard-alerts"></div>
+      </article>
+    </div>
+
+    <article class="card table-card">
+      <h3>Recent fake medicine reports <span class="demo-tag">demo data</span></h3>
+      <div class="table-wrap" id="dashboard-reports"></div>
+    </article>
+  </section>
+
+  <section id="recalls" class="section" aria-labelledby="recalls-title">
+    <div class="section-head">
+      <p class="eyebrow">Safety list</p><h2 id="recalls-title">Recalled batches in this demo</h2>
+      <p>If your batch is on this list, the result is red immediately, even if the expiry date looks fine.</p>
+    </div>
+    <label class="search" for="recall-search">Search recalls
+      <input id="recall-search" type="search" placeholder="Search medicine, batch or registration…" aria-describedby="recall-count">
+    </label>
+    <p class="fineprint" id="recall-count" aria-live="polite"></p>
+    <div id="recall-list" class="recall-list"></div>
+  </section>
+
+  <section id="report" class="section" aria-labelledby="report-title">
+    <div class="checker-grid">
+      <form id="report-form" class="card">
+        <h2 id="report-title">Report a suspected fake</h2>
+        <p class="muted">Your last checked pack is filled in for you. In this demo the report is saved on this device and given a reference number you can copy and share with a pharmacist or regulator.</p>
+        <label for="r-name">Medicine name <input id="r-name" required placeholder="Medicine name"></label>
+        <div class="row">
+          <label for="r-batch">Batch number <input id="r-batch" required placeholder="Batch"></label>
+          <label for="r-seller">Seller / place <input id="r-seller" placeholder="Where it was sold"></label>
+        </div>
+        <label for="r-category">What looks wrong?
+          <select id="r-category">
+            <option>Batch or registration does not match</option>
+            <option>Expired but still being sold</option>
+            <option>Recalled batch</option>
+            <option>Packaging looks copied or poor quality</option>
+            <option>Same pack scanned many times</option>
+            <option>Other concern</option>
+          </select>
+        </label>
+        <label for="r-details">Details <textarea id="r-details" rows="3" placeholder="What did you notice? Colour, spelling, seal, price, how you felt after taking it…"></textarea></label>
+        <button class="btn btn-danger btn-wide" type="submit">Save report</button>
+        <p id="report-success" class="success" role="status" hidden></p>
+      </form>
+      <div class="card">
+        <h2>My reports</h2>
+        <p class="muted">Saved only in this browser.</p>
+        <div id="report-list" class="list-empty">No reports yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="section" aria-labelledby="history-title">
+    <div class="section-head row-head">
+      <div><p class="eyebrow">On this device</p><h2 id="history-title">Check history</h2><p>Tap a past check to run it again. Running the same pack again is also how the duplicate scan warning appears.</p></div>
+      <button type="button" id="clear-history" class="btn btn-outline btn-small">Clear history</button>
+    </div>
+    <div id="history-list" class="list-empty">No checks yet. Tap an example pack to start.</div>
+  </section>
+
+  <section class="section limits card" aria-labelledby="limits-title">
+    <h2 id="limits-title">What MediCheck cannot do</h2>
+    <ul>
+      <li>It cannot tell you what illness you have, or which medicine you should take.</li>
+      <li>It cannot prove a pack is genuine. A green result means the printed details look consistent in this demo registry.</li>
+      <li>It does not replace NAFDAC, a registered pharmacist, or a doctor. For a real concern, keep the pack and report it through official channels.</li>
+      <li>The registry, pharmacy directory, recalls and dashboard figures in this demo are sample data. They are not live regulator records.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p><strong>MediCheck</strong> — Check before you swallow.</p>
+  <p>Built by Joseph Olaniyi</p>
+  <p class="fineprint">SLAY HACKS demo. Sample registry, pharmacy and dashboard data. No diagnosis, no prescription.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

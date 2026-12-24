@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentGuard — Human approval for AI agents</title>
+<meta name="description" content="AgentGuard sits between AI agents and the real world. Every risky action is scored, checked against your policies, and approved, edited or blocked by a human.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z' fill='%23b7e94c'/%3E%3Cpath d='M8.5 12l2.4 2.4L15.7 9.6' stroke='%2316210a' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#queue">Skip to approval queue</a>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="AgentGuard home">
+    <span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="currentColor" opacity=".22"/><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4L15.7 9.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span>Agent<strong>Guard</strong></span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#timeline">Live run</a><a href="#queue">Queue</a><a href="#policies">Policies</a><a href="#charts">Charts</a><a href="#audit">Audit log</a>
+  </nav>
+  <div class="top-actions">
+    <span class="guard-pill"><span class="dot" aria-hidden="true"></span> Guard active</span>
+    <button class="btn ghost small" id="resetBtn" type="button">Reset demo</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">For GenHacks · AI agents, safely</p>
+      <h1>Your AI agents can act.<br><span class="accent">You stay in control.</span></h1>
+      <p class="lede">Agents now send email, spend money, delete files and share data on their own. AgentGuard sits between the agent and the real world. Every action is scored for risk, checked against your policies, and waits for a human to approve, edit or block it.</p>
+      <div class="hero-ctas">
+        <button class="btn primary" id="simulateRunBtn" type="button">▶ Watch a live agent run</button>
+        <button class="btn danger-ghost" id="rogueBtn" type="button">⚠ Watch the rogue agent attack</button>
+      </div>
+      <p class="hero-note">This is a working simulator. Nothing here sends, spends or deletes anything real.</p>
+    </div>
+    <ol class="flow" aria-label="How AgentGuard protects an action">
+      <li><span class="flow-icon">🤖</span><div><strong>1. Agent proposes</strong><p>“Send this email”, “Pay this invoice”, “Delete these files”.</p></div></li>
+      <li class="flow-guard"><span class="flow-icon">🛡</span><div><strong>2. AgentGuard checks</strong><p>Risk score plus your spend, email, delete and sharing policies.</p></div></li>
+      <li><span class="flow-icon">👤</span><div><strong>3. Human decides</strong><p>Approve it, edit it down, or block it. One tap.</p></div></li>
+      <li><span class="flow-icon">✓</span><div><strong>4. Then it runs</strong><p>Only approved actions reach the real world. Everything is logged.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="stats" aria-label="Session statistics">
+    <div class="stat"><span class="stat-num" id="statPending">0</span><span class="stat-label">Waiting for you</span></div>
+    <div class="stat ok"><span class="stat-num" id="statApproved">0</span><span class="stat-label">Approved</span></div>
+    <div class="stat bad"><span class="stat-num" id="statBlocked">0</span><span class="stat-label">Blocked</span></div>
+    <div class="stat"><span class="stat-num" id="statTime">0 min</span><span class="stat-label">Time saved <small id="statCost">≈ $0 of human time</small></span></div>
+    <div class="stat warn"><span class="stat-num" id="statMoney">$0</span><span class="stat-label">Money protected <small>blocked spend this session</small></span></div>
+  </section>
+
+  <section class="panel timeline-panel" id="timeline" aria-labelledby="timelineTitle">
+    <div class="panel-head">
+      <div><h2 id="timelineTitle">Live agent run</h2>
+      <p>Watch an agent propose actions one by one. AgentGuard scores and checks each step before anything can run. You still make every decision in the queue.</p></div>
+      <span class="count-pill" id="timelineStatus" role="status">Not started</span>
+    </div>
+    <div class="timeline-controls">
+      <button type="button" class="btn primary small" id="tlPlayBtn">▶ Play live run</button>
+      <button type="button" class="btn small" id="tlStepBtn">Step once</button>
+      <button type="button" class="btn danger-ghost small" id="tlRogueBtn">⚠ Play rogue attack</button>
+      <div class="speed-group" role="group" aria-label="Playback speed">
+        <span>Speed</span>
+        <button type="button" data-speed="0.5">0.5×</button>
+        <button type="button" data-speed="1" class="active">1×</button>
+        <button type="button" data-speed="2">2×</button>
+      </div>
+      <button type="button" class="btn ghost small" id="tlClearBtn">Clear timeline</button>
+    </div>
+    <div class="tl-progress" role="progressbar" aria-label="Timeline progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tlProgress"><div id="tlProgressFill"></div></div>
+    <p class="tl-narration" id="tlNarration" aria-live="polite">Press play and a normal working day unfolds step by step, or play the rogue attack to see AgentGuard hold the line against an agent that keeps escalating.</p>
+    <ol class="tl-track" id="tlTrack" aria-label="Agent action timeline"></ol>
+    <div class="tl-summary" id="tlSummary" hidden></div>
+  </section>
+
+  <div class="layout">
+    <section class="panel queue-panel" id="queue" aria-labelledby="queueTitle">
+      <div class="panel-head">
+        <div><h2 id="queueTitle">Approval queue</h2><p>Actions your agents want to take right now.</p></div>
+        <span class="count-pill" id="queueCount">0 pending</span>
+      </div>
+
+      <div class="simulator" aria-label="Action simulator">
+        <p class="sim-label">Simulator — make an agent propose an action:</p>
+        <div class="sim-grid">
+          <button type="button" class="sim-btn" data-sim="email">✉ Send email</button>
+          <button type="button" class="sim-btn" data-sim="spend">$ Spend money</button>
+          <button type="button" class="sim-btn" data-sim="delete">✕ Delete file</button>
+          <button type="button" class="sim-btn" data-sim="share">↑ Share data</button>
+          <button type="button" class="sim-btn" data-sim="meeting">◷ Book meeting</button>
+          <button type="button" class="sim-btn random" data-sim="random">? Surprise me</button>
+        </div>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filter queue">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="pending">Pending</button>
+        <button type="button" class="chip" data-filter="high">High risk</button>
+        <button type="button" class="chip" data-filter="decided">Decided</button>
+      </div>
+
+      <p class="kbd-hint">Keyboard: <kbd>A</kbd> approve selected · <kbd>B</kbd> block · <kbd>E</kbd> edit · <kbd>U</kbd> undo last decision</p>
+      <ul class="queue" id="queueList"></ul>
+      <p class="empty" id="queueEmpty" hidden>Nothing here. Use the simulator above and an agent will propose something.</p>
+    </section>
+
+    <section class="panel inspector" aria-labelledby="inspectorTitle">
+      <div class="panel-head"><div><h2 id="inspectorTitle">Review action</h2><p>Why it is risky, and what your policies say.</p></div></div>
+      <div id="inspectorBody"></div>
+    </section>
+
+    <aside class="panel policies" id="policies" aria-labelledby="policiesTitle">
+      <div class="panel-head"><div><h2 id="policiesTitle">Your policies</h2><p>Change a rule and the whole queue is rechecked instantly.</p></div></div>
+
+      <div class="policy-rules" aria-label="Your rules in plain words">
+        <h3>Your rules, in plain words</h3>
+        <ul id="policyRules"></ul>
+        <p class="policy-hint">Every proposed action is checked against these rules. A blocked rule stops the action outright. A warning rule sends it to you.</p>
+      </div>
+
+      <div class="policy">
+        <div class="policy-row"><label for="spendLimit">Agent spend limit</label><output id="spendLimitOut" for="spendLimit">$100</output></div>
+        <input type="range" id="spendLimit" min="10" max="1000" step="10" value="100">
+        <p class="policy-hint">Above this, a human must approve. Over 3× the limit is blocked outright.</p>
+      </div>
+
+      <div class="policy">
+        <span class="policy-name" id="lblExternal">External email</span>
+        <div class="segmented" role="group" aria-labelledby="lblExternal" data-policy="externalEmail">
+          <button type="button" data-value="allow">Allow</button>
+          <button type="button" data-value="approval" class="active">Ask me</button>
+          <button type="button" data-value="block">Block</button>
+        </div>
+      </div>
+      <div class="policy">
+        <span class="policy-name" id="lblDelete">Deleting files</span>
+        <div class="segmented" role="group" aria-labelledby="lblDelete" data-policy="deleteFiles">
+          <button type="button" data-value="allow">Allow</button>
+          <button type="button" data-value="approval" class="active">Ask me</button>
+          <button type="button" data-value="block">Block</button>
+        </div>
+      </div>
+      <div class="policy">
+        <span class="policy-name" id="lblShare">Sharing data outside</span>
+        <div class="segmented" role="group" aria-labelledby="lblShare" data-policy="shareData">
+          <button type="button" data-value="allow">Allow</button>
+          <button type="button" data-value="approval" class="active">Ask me</button>
+          <button type="button" data-value="block">Block</button>
+        </div>
+      </div>
+
+      <div class="policy toggle-row">
+        <div><span class="policy-name">Auto approve low risk</span><p class="policy-hint">Safe, reversible actions under risk 35 run without bothering you.</p></div>
+        <button type="button" class="switch" id="autoApproveToggle" role="switch" aria-checked="false" aria-label="Auto approve low risk actions"><span></span></button>
+      </div>
+
+      <div class="examples">
+        <h3>Try an example</h3>
+        <button type="button" class="example" data-example="morning"><strong>☀ Morning ops run</strong><span>A normal day: invoice, meeting, small software renewal.</span></button>
+        <button type="button" class="example" data-example="sales"><strong>✉ Sales outreach blast</strong><span>One agent, 400 strangers, and your customer list.</span></button>
+        <button type="button" class="example" data-example="rogue"><strong>⚠ The rogue agent</strong><span>It tries to delete records and pay a stranger. Watch the guard.</span></button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel charts-panel" id="charts" aria-labelledby="chartsTitle">
+    <div class="panel-head">
+      <div><h2 id="chartsTitle">Session charts</h2><p>Drawn live from the actions and decisions in this session only. Nothing is invented.</p></div>
+    </div>
+    <div class="charts-grid">
+      <figure class="chart-card">
+        <figcaption><strong>Risk distribution</strong><span>How risky the proposed actions are</span></figcaption>
+        <div id="chartRisk"></div>
+        <p class="chart-caption" id="chartRiskCaption"></p>
+      </figure>
+      <figure class="chart-card">
+        <figcaption><strong>Actions by type and verdict</strong><span>Waiting, approved and blocked per type</span></figcaption>
+        <div id="chartTypes"></div>
+        <p class="chart-caption" id="chartTypesCaption"></p>
+      </figure>
+      <figure class="chart-card">
+        <figcaption><strong>Money protected over time</strong><span>Cumulative blocked spend, in decision order</span></figcaption>
+        <div id="chartMoney"></div>
+        <p class="chart-caption" id="chartMoneyCaption"></p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel audit" id="audit" aria-labelledby="auditTitle">
+    <div class="panel-head">
+      <div><h2 id="auditTitle">Audit log</h2><p>Every proposal, decision and policy change, in order. This is the record you show an auditor, a client or yourself at 2am.</p></div>
+      <div class="audit-actions">
+        <button class="btn ghost small" id="downloadAuditBtn" type="button">Download JSON</button>
+        <button class="btn ghost small" id="downloadCsvBtn" type="button">Download CSV</button>
+      </div>
+    </div>
+    <div class="audit-controls">
+      <div class="filters" role="group" aria-label="Filter audit log" id="auditFilters">
+        <button type="button" class="chip active" data-audit-filter="all">All events</button>
+        <button type="button" class="chip" data-audit-filter="proposed">Proposed</button>
+        <button type="button" class="chip" data-audit-filter="approved">Approved</button>
+        <button type="button" class="chip" data-audit-filter="blocked">Blocked</button>
+        <button type="button" class="chip" data-audit-filter="edited">Edited</button>
+        <button type="button" class="chip" data-audit-filter="policy">Policy</button>
+      </div>
+      <label class="audit-search">Search the log
+        <input type="search" id="auditSearch" placeholder="Try: rogue, blocked, $2,400" autocomplete="off">
+      </label>
+      <span class="audit-count" id="auditCount" role="status"></span>
+    </div>
+    <ol class="audit-list" id="auditList" aria-live="polite"></ol>
+    <p class="empty" id="auditEmpty" hidden>No audit events match that filter. Clear the search or pick another filter.</p>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="howTitle">
+    <h2 id="howTitle">Why this matters</h2>
+    <div class="how-grid">
+      <article><span class="how-icon">⚠</span><h3>Agents make confident mistakes</h3><p>An agent can email the wrong client, pay the wrong invoice or delete the only copy of a file, all while sounding completely sure. A checkpoint turns a disaster into a one tap decision.</p></article>
+      <article><span class="how-icon">⚖</span><h3>Rules you set, enforced every time</h3><p>Spend limits, no external email, never delete, never share customer data. Policies are checked on every action, not remembered when someone is tired.</p></article>
+      <article><span class="how-icon">☰</span><h3>Proof of what happened</h3><p>The audit log records who proposed what, the risk score, the policy result and the human decision. If something goes wrong, you can show exactly where it stopped.</p></article>
+    </div>
+    <p class="honest"><strong>Honest scope:</strong> this GenHacks build is a front end simulator with real risk and policy logic. It does not connect to live email, banking or file systems yet. The next step is wiring the same checkpoint into agent tools through an API, so real agents must ask before they act.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>AgentGuard</strong> · Built by Joseph Olaniyi only.</p>
+  <p>GenHacks demo. Simulated actions only, no real email, payments, files or data are touched.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button type="button" id="toastUndo" hidden>Undo</button></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

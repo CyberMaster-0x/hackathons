@@ -1,0 +1,112 @@
+# MediCheck
+
+**Check before you swallow.**
+
+MediCheck is a working web app built for SLAY HACKS. A patient, parent or pharmacist enters the details printed on a medicine pack, and MediCheck checks them for warning signs before the medicine is used. The answer is one clear traffic light. Green means the details look consistent. Amber means pause and verify. Red means do not use this pack. The same checks also feed a regulator dashboard, so every patient check becomes a safety signal that can reveal fake medicine patterns early.
+
+Built by Joseph Olaniyi
+
+## The problem
+
+Fake, expired and recalled medicines are a real danger. The warning signs are often printed on the pack itself. The expiry date has passed. The batch number does not belong to that product. The registration number does not match. The batch has been recalled. One genuine code has been copied onto many fake packs. The seller is not a registered pharmacy. Most people have no quick way to check these signs at the point of buying, especially outside a registered pharmacy.
+
+MediCheck turns those checks into one simple flow that works on a phone, in plain language, in under a minute. It also shows the other side of the system. When thousands of people check packs and report fakes, a regulator can see which batches, categories and areas need attention first.
+
+## What the app does
+
+### For the person holding the pack
+
+- Enter a medicine pack by hand. Medicine name, batch number, expiry date, registration number and seller.
+- Simulated barcode scan. The scan button opens a camera style frame with corner guides, an animated scan line, stage labels and a progress bar, then fills in the pack and runs the check. It can be cancelled, and it speeds up when the device asks for reduced motion.
+- One tap example packs. Genuine, expiring soon, expired, fake batch and recalled packs fill the form and run the check immediately, so anyone can see how each result works without typing.
+- Traffic light result with reasons. Every check is listed as a pass, a warning or a failure, so the verdict is never a mystery. A short "what to do next" section follows every result.
+- Expiry checks. Expired packs are red. Packs expiring within 90 days are amber.
+- Recall list. A searchable list of recalled batches with severity labels. A recalled batch is red at once, even if the expiry date looks fine.
+- Batch and registration matching. If the batch and the registration number do not belong together, or the batch is unknown for that medicine, the result is red. A genuine match also shows the maker, pack size and a typical demo price, because a price far below normal is another warning sign.
+- Duplicate scan warning. Checking the same batch and registration again raises an amber warning, because repeated scans can mean one genuine code has been cloned onto fake packs. Three or more earlier checks make it red.
+- Seller risk warning. A roadside stall or a seller with no receipt raises a warning. A seller that matches the verified demo directory is recorded as a positive sign. A pharmacy that is not in the directory is amber, with a prompt to verify it.
+- Report a suspected fake. The report form is filled in from the last checked pack. Reports are saved with a reference number, for example MC-2026-1432, which can be copied and shared with a pharmacist or a regulator.
+- Check history and counts. Past checks are saved in the browser with localStorage, shown with their verdict, and can be tapped to run again. Counts for green, amber and red are shown at the top.
+- Copy result. The full verdict and reasons can be copied as plain text to share with family or a pharmacist.
+
+### Pharmacy verification
+
+- Check a pharmacy or seller by name, licence number and city. MediCheck walks through the licence number format, whether the premises are in the directory, licence status, pharmacist cover and whether the location matches the record, step by step.
+- Three one tap examples show the three states clearly. CityCare Pharmacy in Ibadan is verified. Sabon Gari Chemist in Kano is found but not verified. A WhatsApp seller is not in the directory at all.
+- The demo directory covers Ibadan, Lagos, Abuja, Kano and Port Harcourt, with sample DEMO licence numbers. A seller missing from the list is unverified in MediCheck, not proven illegal, and the app says so.
+
+### Regulator dashboard
+
+- Headline figures for pack scans, fake reports, red result rate and active recalls, with a 7, 30 or 90 day time window that rescales the demo data.
+- Scans by result as an inline SVG donut chart, with a legend and percentages.
+- Reports by category as a bar chart, showing that batch and registration mismatch is the most common fake sign in the sample.
+- Risk hotspots with a demo risk score and report count per area, clearly labelled as sample data and not an official warning about any area.
+- Recall alerts and a table of recent fake medicine reports with reference numbers and review status.
+- Every dashboard figure is labelled as demo sample data, in the section heading, under the headline figures, and on the reports table.
+
+### Accessibility and design
+
+- Skip link, labelled form fields with help text, live regions for results and scan progress, a progress bar with proper values, and screen reader text for pass, warning and failure icons.
+- Visible focus states, full keyboard use, large tap targets, and colour never used as the only signal. Every traffic light result also has a written title and reasons.
+- Reduced motion is respected. Animations stop, smooth scrolling turns off, and the simulated scan runs faster.
+- No external fonts, libraries or chart services. The charts are inline SVG and CSS bars, so the app works offline and nothing can break because a content delivery network is down.
+
+## Honest limits
+
+MediCheck does not diagnose illness. It does not prescribe medicine. It does not replace NAFDAC, a registered pharmacist or a doctor.
+
+A green result does not prove a pack is genuine. It means the printed details look consistent in the registry the app checked against. The seal, spelling and print quality still need a human eye.
+
+This hackathon version uses a small demo registry, a sample pharmacy directory, a sample recall list and sample dashboard figures. The medicine names are generic, the registration numbers follow a DEMO-04 pattern, the licence numbers follow a DEMO-PCN pattern, and the prices and locations are plausible examples. None of it is a live NAFDAC database or live regulator data. History and reports stay in the browser on the device. Nothing is sent to a server.
+
+## How to run it
+
+No build step and no dependencies. Open `index.html` in a browser, or serve the folder.
+
+```bash
+cd slay-medicheck
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+Run the logic tests with Node.
+
+```bash
+node --check app.js
+node test.js
+```
+
+The test suite has 23 tests. It covers every traffic light verdict, the duplicate scan warning, name and registration mismatch, unverified and roadside sellers, the three pharmacy verification states, and dashboard scaling across the 7, 30 and 90 day windows.
+
+## How the verdict is decided
+
+The checking logic lives in `checkPack()` in `app.js`. Pharmacy verification lives in `verifyPharmacy()`, and dashboard scaling lives in `dashboardFor()`. All three are kept separate from the page so they can be tested in Node with a fixed date. Each rule adds a reason and can raise the verdict from green to amber, or from amber to red. The worst warning always wins, because with medicine, one serious problem is enough to stop.
+
+| Check | Amber when | Red when |
+| --- | --- | --- |
+| Recall list | never | the batch is recalled |
+| Expiry | 90 days or less left | expiry month has passed |
+| Batch and registration | medicine not in the registry | mismatch, unknown batch, or name mismatch |
+| Duplicate scans | checked once or twice before | checked three or more times before |
+| Seller | no seller, unknown seller, unverified seller, or informal seller | never on its own |
+
+## Files
+
+- `index.html` — the page structure and content, including the pharmacy verification and regulator dashboard sections.
+- `styles.css` — the design. Mobile responsive, accessible focus and contrast, reduced motion support, no external fonts or libraries, works offline.
+- `app.js` — the demo registry, recall list, pharmacy directory, dashboard sample data, example packs, checking logic, charts and page behaviour.
+- `test.js` — 23 Node tests covering the verdict paths, pharmacy verification and dashboard scaling.
+- `DEMO_SCRIPT.md` — the two to three minute demo script.
+- `screenshots/` — desktop and mobile screenshots, including the scan simulation, pharmacy verification and regulator dashboard.
+
+## What a full version would add
+
+A live connection to the regulator database, real camera barcode and QR scanning, a shared duplicate scan signal across devices so cloned codes are spotted across towns, seller verification against the real register of pharmacies, report routing to the regulator with photo evidence, and a live dashboard fed by real checks and reports. The flow in this demo is the same flow those features would plug into.
+
+## AI disclosure
+
+AI tools were used to help build this project, including writing and testing code and drafting documentation. The idea, the product decisions and the final review are by Joseph Olaniyi. All medicine, batch, registration, pharmacy, recall and dashboard data in this demo is sample data created for the hackathon. No real patient data is used anywhere in the app.
+
+## Credit
+
+Built by Joseph Olaniyi
