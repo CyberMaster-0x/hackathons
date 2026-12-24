@@ -17,6 +17,7 @@
   </a>
   <nav aria-label="Main">
     <a href="#check">Check a pack</a>
+    <a href="#code">Unique code</a>
     <a href="#pharmacy">Verify pharmacy</a>
     <a href="#dashboard">Regulator view</a>
     <a href="#recalls">Recalls</a>
@@ -28,17 +29,17 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Check before<br>you<br><span class="hero-accent">swallow.</span></h1>
-      <p class="lede">Scan or search any medicine to verify it is genuine, safe, and right for you, in seconds.</p>
+      <p class="lede">Check expiry, recalls, batch details and a unique pack code before you use a medicine. A green result means a registry match. It does not prove a pack is genuine.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary hero-btn-primary" href="#check">Verify a medicine <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary hero-btn-primary" href="#check">Check a medicine <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost hero-btn-secondary" href="#how">How it works</a>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="verify-card" role="img" aria-label="Example medicine verification: Paracetamol 500 milligrams, batch PCM-24081, expiry August 2027, verified. Authentic product, dosage check and safety checks all passed.">
+      <div class="verify-card" role="img" aria-label="Example registry match: Paracetamol 500 milligrams, batch PCM-24081, expiry August 2027. Batch and registration match, unique code not checked before, and no expiry or recall warning in the demo registry. A registry match does not prove a pack is genuine.">
         <div class="verify-head">
-          <span class="verify-label">Medicine verification</span>
-          <span class="verified-pill"><span aria-hidden="true">✓</span> Verified</span>
+          <span class="verify-label">Registry match example</span>
+          <span class="verified-pill"><span aria-hidden="true">✓</span> Registry match</span>
         </div>
         <div class="verify-medicine">
           <div class="pill-thumb" aria-hidden="true"><span class="tablet tablet-a"></span><span class="tablet tablet-b"></span></div>
@@ -49,16 +50,16 @@
           </div>
         </div>
         <ul class="verify-rows">
-          <li><span class="verify-check" aria-hidden="true">✓</span><span>Authentic product</span><strong>Genuine</strong></li>
-          <li><span class="verify-check" aria-hidden="true">✓</span><span>Dosage check</span><strong>500 mg · Correct</strong></li>
-          <li><span class="verify-check" aria-hidden="true">✓</span><span>Safety &amp; interactions</span><strong>No concerns</strong></li>
+          <li><span class="verify-check" aria-hidden="true">✓</span><span>Batch and registration</span><strong>Match found</strong></li>
+          <li><span class="verify-check" aria-hidden="true">✓</span><span>Unique code prototype</span><strong>Not checked before</strong></li>
+          <li><span class="verify-check" aria-hidden="true">✓</span><span>Expiry and recall</span><strong>No warning in demo</strong></li>
         </ul>
         <div class="scan-bar" aria-hidden="true">
           <span class="scan-bars"></span>
-          <span class="scan-placeholder">Scan strip or enter medicine name</span>
+          <span class="scan-placeholder">Enter pack details or a unique code</span>
           <span class="scan-btn-visual">Scan</span>
         </div>
-        <p class="verify-foot">Checked just now &nbsp;·&nbsp; For information only</p>
+        <p class="verify-foot">Demo registry &nbsp;·&nbsp; For information only</p>
       </div>
     </div>
   </section>
@@ -74,10 +75,10 @@
     <div class="section-head">
       <p class="eyebrow">Step 1: try it in one tap</p>
       <h2 id="check-title">Example packs</h2>
-      <p>No typing needed. Tap an example and MediCheck will fill the form and run the check, so you can see exactly how each result works. Tap the genuine pack twice to see the duplicate scan warning.</p>
+      <p>No typing needed. Tap an example and MediCheck will fill the form and run the check, so you can see exactly how each result works. Tap the matching pack twice to see the duplicate scan warning. Green means the details match the demo registry. It does not prove the pack is genuine.</p>
     </div>
     <div class="examples" role="group" aria-label="Example medicine packs">
-      <button type="button" class="example ex-green" data-example="genuine" aria-pressed="false"><span aria-hidden="true">●</span><strong>Genuine pack</strong><small>Paracare · known batch, in date, verified pharmacy</small></button>
+      <button type="button" class="example ex-green" data-example="genuine" aria-pressed="false"><span aria-hidden="true">●</span><strong>Matching pack</strong><small>Paracare · known batch, in date, verified seller in demo directory</small></button>
       <button type="button" class="example ex-amber" data-example="expiring" aria-pressed="false"><span aria-hidden="true">●</span><strong>Expiring soon</strong><small>Omecare · amber, under 90 days left</small></button>
       <button type="button" class="example ex-red" data-example="expired" aria-pressed="false"><span aria-hidden="true">●</span><strong>Expired pack</strong><small>Expiry date has passed</small></button>
       <button type="button" class="example ex-red" data-example="fake" aria-pressed="false"><span aria-hidden="true">●</span><strong>Fake batch</strong><small>Batch and registration do not match</small></button>
@@ -154,12 +155,46 @@
     </div>
   </section>
 
+  <section id="code" class="section" aria-labelledby="code-title">
+    <div class="section-head">
+      <p class="eyebrow">Step 1B: unique pack code prototype</p>
+      <h2 id="code-title">Check the unique code on the pack</h2>
+      <p>In a full version, each pack would carry its own code under a scratch panel or inside a QR code, issued by the manufacturer. Checking that code would show whether it matches the registry and whether anyone has checked it before. A copied code would start warning as soon as it was reused.</p>
+      <p><strong>This is a simulated prototype.</strong> The demo codes below were invented for this hackathon. They were not issued by a manufacturer or by NAFDAC, and no server is contacted. A production version would need manufacturer issued codes and a secure server check.</p>
+    </div>
+    <div class="examples examples-3" role="group" aria-label="Example unique codes">
+      <button type="button" class="example ex-green" data-code="MC-7K4P-9X2Q"><span aria-hidden="true">●</span><strong>Valid code, not checked before</strong><small>MC-7K4P-9X2Q · green first time, amber if you check it again</small></button>
+      <button type="button" class="example ex-amber" data-code="MC-3R8T-1B6N"><span aria-hidden="true">●</span><strong>Code checked before</strong><small>MC-3R8T-1B6N · amber duplicate warning</small></button>
+      <button type="button" class="example ex-red" data-code="MC-9ZZZ-9999"><span aria-hidden="true">●</span><strong>Invalid code</strong><small>MC-9ZZZ-9999 · red, not recognised</small></button>
+    </div>
+    <div class="checker-grid">
+      <form id="code-form" class="card" novalidate>
+        <h2>Enter a unique code</h2>
+        <label for="f-code">Unique pack code
+          <input id="f-code" name="code" autocomplete="off" placeholder="e.g. MC-7K4P-9X2Q" aria-describedby="code-help">
+          <small id="code-help">Type the code exactly as shown. Spaces do not matter. Checking the valid demo code a second time shows the duplicate warning, because this browser remembers codes checked here.</small>
+        </label>
+        <p id="code-error" class="form-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-wide" type="submit">Check this code →</button>
+        <button type="button" id="code-reset" class="btn btn-outline btn-wide">Reset demo codes on this device</button>
+        <p class="fineprint">Simulated codes only. Green means the code matches the demo registry and has not been checked before. It does not prove the physical pack is genuine.</p>
+      </form>
+      <div id="code-result" class="card result result-empty" aria-live="polite" aria-label="Unique code check result">
+        <p class="result-kicker">Unique code prototype</p>
+        <h2 id="code-result-title">Waiting for a code</h2>
+        <p id="code-result-summary">Tap an example code above, or type one of the demo codes. Valid and unused is green. Checked before is amber. Not recognised is red.</p>
+        <ul id="code-result-reasons" class="reasons"></ul>
+        <div id="code-result-next" class="next-steps" hidden></div>
+      </div>
+    </div>
+  </section>
+
   <section id="how" class="section" aria-labelledby="how-title">
     <div class="section-head"><p class="eyebrow">How it works</p><h2 id="how-title">Three checks, one clear answer</h2></div>
     <div class="steps">
       <article><span aria-hidden="true">1</span><h3>Enter the pack</h3><p>Name, batch, expiry, registration number and seller. In a full version, a camera scan and a live regulator database would replace typing.</p></article>
-      <article><span aria-hidden="true">2</span><h3>We check it</h3><p>Expiry, recall list, whether the batch and registration belong together, whether this exact pack has been scanned again and again, and whether the seller is verified.</p></article>
-      <article><span aria-hidden="true">3</span><h3>You decide safely</h3><p>Green means the details look consistent. Amber means pause and verify. Red means do not use it. Return it, report it, and buy from a registered pharmacy.</p></article>
+      <article><span aria-hidden="true">2</span><h3>We check it</h3><p>Expiry, recall list, whether the batch and registration belong together, whether the unique code has been checked before, and whether the seller matches the demo directory.</p></article>
+      <article><span aria-hidden="true">3</span><h3>You decide safely</h3><p>Green means a registry match, not proof a pack is genuine. Amber means pause and verify. Red means do not use it. Return it, report it, and buy from a registered pharmacy.</p></article>
     </div>
   </section>
 
@@ -252,6 +287,23 @@
       </article>
     </div>
 
+    <article class="card table-card" aria-labelledby="intel-title">
+      <h3 id="intel-title">Report intelligence prototype <span class="demo-tag">demo pattern analysis</span></h3>
+      <p class="muted">Each report is turned into structured signals for product, batch, seller, location and category, then compared with earlier demo reports. Repeated batches, sellers and locations are surfaced with a risk score, so a person can decide what to review first.</p>
+      <p class="fineprint"><strong>Honest label:</strong> this runs with transparent local rules in your browser over sample reports. It is not a live AI model and it does not use live NAFDAC data. A production version could use a trained model on real regulator reports, with human review before any action.</p>
+      <div id="intel-latest" aria-live="polite"></div>
+      <h4 class="intel-subhead">Repeated patterns in demo reports</h4>
+      <div id="intel-patterns" class="intel-grid"></div>
+    </article>
+
+    <article class="card table-card">
+      <h3>Case queue and audit history <span class="demo-tag">demo data</span></h3>
+      <p class="muted">Reports by review state, repeated unique code attempts, and the reviewer actions recorded against demo cases. A person makes every decision. The pattern score only sets review order.</p>
+      <div id="case-queue"></div>
+      <h4 class="intel-subhead">Audit history</h4>
+      <div id="audit-trail"></div>
+    </article>
+
     <article class="card table-card">
       <h3>Recent fake medicine reports <span class="demo-tag">demo data</span></h3>
       <div class="table-wrap" id="dashboard-reports"></div>
@@ -274,7 +326,9 @@
     <div class="checker-grid">
       <form id="report-form" class="card">
         <h2 id="report-title">Report a suspected fake</h2>
-        <p class="muted">Your last checked pack is filled in for you. In this demo the report is saved on this device and given a reference number you can copy and share with a pharmacist or regulator.</p>
+        <p class="muted">Your last checked pack is filled in for you. In this demo the report is saved on this device and given a reference number you can copy and share with a pharmacist or regulator. Saving also runs the demo pattern analysis, so you can see how the report compares with earlier demo reports.</p>
+        <button type="button" id="report-pattern-example" class="btn btn-outline btn-small">Load a pattern example report</button>
+        <p class="fineprint">The pattern example uses a batch, seller and location that already appear in the demo reports, so the repeated pattern warning is easy to see.</p>
         <label for="r-name">Medicine name <input id="r-name" required placeholder="Medicine name"></label>
         <div class="row">
           <label for="r-batch">Batch number <input id="r-batch" required placeholder="Batch"></label>
@@ -298,6 +352,7 @@
         <h2>My reports</h2>
         <p class="muted">Saved only in this browser.</p>
         <div id="report-list" class="list-empty">No reports yet.</div>
+        <div id="report-analysis" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -314,9 +369,11 @@
     <h2 id="limits-title">What MediCheck cannot do</h2>
     <ul>
       <li>It cannot tell you what illness you have, or which medicine you should take.</li>
-      <li>It cannot prove a pack is genuine. A green result means the printed details look consistent in this demo registry.</li>
+      <li>It cannot prove a pack is genuine. A green result means the printed details match this demo registry.</li>
       <li>It does not replace NAFDAC, a registered pharmacist, or a doctor. For a real concern, keep the pack and report it through official channels.</li>
       <li>The registry, pharmacy directory, recalls and dashboard figures in this demo are sample data. They are not live regulator records.</li>
+      <li>The unique pack codes are simulated. They were not issued by a manufacturer or by NAFDAC. A real system would need manufacturer issued codes checked on a secure server.</li>
+      <li>The report pattern analysis uses transparent local rules over sample reports. It is not a live AI model, and its risk score is a prompt for human review, not proof against any seller.</li>
     </ul>
   </section>
 </main>
@@ -324,7 +381,8 @@
 <footer>
   <p><strong>MediCheck.</strong> Check before you swallow.</p>
   <p>Built by Joseph Olaniyi</p>
-  <p class="fineprint">SLAY HACKS demo. Sample registry, pharmacy and dashboard data. No diagnosis, no prescription.</p>
+  <p class="fineprint">SLAY HACKS demo. Sample registry, pharmacy, unique code and dashboard data. No diagnosis, no prescription.</p>
+  <p class="fineprint">AI tools helped build this demo, including code and documentation. The idea, product decisions and final review are by Joseph Olaniyi.</p>
 </footer>
 
 <script src="app.js"></script>

@@ -251,3 +251,25 @@ footer p{margin:4px}
 }
 .row-head>div{flex:1 1 560px}
 .card,.scan-box,.pharmacy-result{scroll-margin-top:88px}
+
+/* Unique code prototype and report intelligence */
+.intel-subhead{margin:22px 0 10px;font-size:17px}
+.intel-box{background:#f7fbf8;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.intel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+.signal-grid div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.signal-grid dt{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.signal-grid dd{margin:4px 0 0;font-weight:650;overflow-wrap:anywhere}
+.pattern-list{margin:0 0 12px;padding-left:20px;color:#2c4238}
+.pattern-list li{margin:6px 0}
+.intel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.intel-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.intel-card h4{margin:0 0 10px;font-size:16px}
+.intel-card ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.intel-card li{display:flex;justify-content:space-between;gap:12px;align-items:center;overflow-wrap:anywhere}
+.intel-card li span{flex:0 0 auto;background:var(--amber-bg);color:var(--amber);font-weight:800;font-size:12.5px;padding:4px 9px;border-radius:999px}
+#code .result{position:static}
+#report-pattern-example{margin:4px 0 2px}
+@media(max-width:860px){
+  .signal-grid,.intel-grid{grid-template-columns:1fr}
+}

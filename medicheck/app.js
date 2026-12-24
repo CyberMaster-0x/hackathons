@@ -28,11 +28,11 @@ var RECALLS = [
 
 /* Demo directory of sellers. Licence numbers are sample DEMO-PCN numbers. */
 var PHARMACIES = [
-  { name: "CityCare Pharmacy", area: "Bodija", city: "Ibadan", licence: "DEMO-PCN-OY-1042", pharmacist: "Registered pharmacist on duty (demo)", status: "verified", since: "Licence current to Dec 2027 (demo)" },
-  { name: "Sunrise Pharmacy", area: "Ikeja", city: "Lagos", licence: "DEMO-PCN-LA-2210", pharmacist: "Registered pharmacist on duty (demo)", status: "verified", since: "Licence current to Jun 2027 (demo)" },
-  { name: "Wuse Community Pharmacy", area: "Wuse Zone 4", city: "Abuja", licence: "DEMO-PCN-FC-0873", pharmacist: "Registered pharmacist on duty (demo)", status: "verified", since: "Licence current to Mar 2027 (demo)" },
-  { name: "Sabon Gari Chemist", area: "Sabon Gari", city: "Kano", licence: "DEMO-PCN-KN-3315", pharmacist: "Pharmacist cover not confirmed (demo)", status: "unverified", since: "Licence renewal overdue in this demo record" },
-  { name: "Mile 1 Drug Store", area: "Mile 1, Diobu", city: "Port Harcourt", licence: "DEMO-PCN-RV-1190", pharmacist: "No pharmacist recorded (demo)", status: "unverified", since: "Premises record incomplete in this demo" }
+  { name: "CityCare Pharmacy", area: "Bodija", city: "Ibadan", licence: "DEMO-PCN-OY-1042", pharmacist: "Registered pharmacist on duty (demo)", status: "verified", updated: "18 Dec 2026", source: "Demo pharmacy directory sample", since: "Licence current to Dec 2027 (demo)" },
+  { name: "Sunrise Pharmacy", area: "Ikeja", city: "Lagos", licence: "DEMO-PCN-LA-2210", pharmacist: "Registered pharmacist on duty (demo)", status: "verified", updated: "09 Dec 2026", source: "Demo pharmacy directory sample", since: "Licence current to Jun 2027 (demo)" },
+  { name: "Wuse Community Pharmacy", area: "Wuse Zone 4", city: "Abuja", licence: "DEMO-PCN-FC-0873", pharmacist: "Registered pharmacist on duty (demo)", status: "verified", updated: "27 Nov 2026", source: "Demo pharmacy directory sample", since: "Licence current to Mar 2027 (demo)" },
+  { name: "Sabon Gari Chemist", area: "Sabon Gari", city: "Kano", licence: "DEMO-PCN-KN-3315", pharmacist: "Pharmacist cover not confirmed (demo)", status: "unverified", updated: "02 Dec 2026", source: "Demo pharmacy directory sample", since: "Licence renewal overdue in this demo record" },
+  { name: "Mile 1 Drug Store", area: "Mile 1, Diobu", city: "Port Harcourt", licence: "DEMO-PCN-RV-1190", pharmacist: "No pharmacist recorded (demo)", status: "unverified", updated: "14 Nov 2026", source: "Demo pharmacy directory sample", since: "Premises record incomplete in this demo" }
 ];
 
 var EXAMPLES = {
@@ -41,6 +41,38 @@ var EXAMPLES = {
   expired:  { name: "Paracare Paracetamol 500mg", batch: "PCM-23110", expiry: "2025-03", reg: "DEMO-04-8821", seller: "CityCare Pharmacy, Ibadan" },
   fake:     { name: "Paracare Paracetamol 500mg", batch: "PCM-99999", expiry: "2028-01", reg: "DEMO-99-0000", seller: "Roadside stall, Dugbe, no receipt" },
   recalled: { name: "Malaclear Artemether Lumefantrine 20/120mg", batch: "MAL-30922", expiry: "2027-06", reg: "DEMO-04-7305", seller: "CityCare Pharmacy, Ibadan" }
+};
+
+/* Unique pack code prototype. These codes are simulated for the demo.
+   They were not issued by a manufacturer or by NAFDAC. In a production
+   system each code would be issued by the manufacturer, printed under a
+   scratch panel or inside a QR code, and checked on a secure server so a
+   copied code warns as soon as it is reused anywhere. */
+var UNIQUE_CODES = [
+  { code: "MC-7K4P-9X2Q", name: "Paracare Paracetamol 500mg", batch: "PCM-24081", reg: "DEMO-04-8821", maker: "DemoPharm Ltd, Lagos", seededChecks: 0, firstChecked: "" },
+  { code: "MC-3R8T-1B6N", name: "Paracare Paracetamol 500mg", batch: "PCM-24081", reg: "DEMO-04-8821", maker: "DemoPharm Ltd, Lagos", seededChecks: 2, firstChecked: "first checked in this demo story at Dugbe, Ibadan" },
+  { code: "MC-5W9E-4A7D", name: "Malaclear Artemether Lumefantrine 20/120mg", batch: "MAL-31045", reg: "DEMO-04-7305", maker: "ClearHealth Ltd, Ibadan", seededChecks: 0, firstChecked: "" }
+];
+var UNIQUE_CODE_EXAMPLES = { valid: "MC-7K4P-9X2Q", duplicate: "MC-3R8T-1B6N", invalid: "MC-9ZZZ-9999" };
+
+/* Sample earlier reports used by the report pattern analysis. Demo data.
+   The repeated batch, seller and location are deliberate, so the pattern
+   warning can be shown without typing a long history first. */
+var DEMO_REPORT_POOL = [
+  { ref: "MC-2026-1431", name: "Paracare Paracetamol 500mg", batch: "PCM-99999", seller: "Roadside stall, Dugbe, Ibadan, no receipt", place: "Dugbe, Ibadan", category: "Batch or registration does not match", details: "Batch unknown, seal looked copied and price was far below normal." },
+  { ref: "MC-2026-1429", name: "Paracare Paracetamol 500mg", batch: "PCM-99999", seller: "Roadside stall, Dugbe, Ibadan", place: "Dugbe, Ibadan", category: "Packaging looks copied or poor quality", details: "Spelling on the carton looked wrong and the seal was loose." },
+  { ref: "MC-2026-1424", name: "Paracare Paracetamol 500mg", batch: "PCM-99999", seller: "Market stall, Mokola, Ibadan", place: "Mokola, Ibadan", category: "Same pack scanned many times", details: "Same batch details seen again at a different stall." },
+  { ref: "MC-2026-1428", name: "Malaclear Artemether Lumefantrine 20/120mg", batch: "MAL-30922", seller: "CityCare Pharmacy, Ibadan", place: "Bodija, Ibadan", category: "Recalled batch", details: "Recalled batch still on the shelf." },
+  { ref: "MC-2026-1419", name: "AmoxiCare Amoxicillin 500mg", batch: "AMX-09931", seller: "Sunrise Pharmacy, Lagos", place: "Ikeja, Lagos", category: "Recalled batch", details: "Broken seal on a recalled batch." },
+  { ref: "MC-2026-1407", name: "Vitacare Vitamin C 1000mg", batch: "VTC-41002", seller: "Sabon Gari Chemist, Kano", place: "Sabon Gari, Kano", category: "Expired but still being sold", details: "Expiry date looked altered." },
+  { ref: "MC-2026-1401", name: "Vitacare Vitamin C 1000mg", batch: "VTC-41002", seller: "Sabon Gari Chemist, Kano", place: "Sabon Gari, Kano", category: "Expired but still being sold", details: "Second report of the same expired batch at the same seller." },
+  { ref: "MC-2026-1396", name: "Presscare Amlodipine 10mg", batch: "AML-00000", seller: "Mile 1 Drug Store, Port Harcourt", place: "Mile 1, Port Harcourt", category: "Packaging looks copied or poor quality", details: "Carton colour and print quality looked copied." }
+];
+var PATTERN_EXAMPLE_REPORT = {
+  name: "Paracare Paracetamol 500mg", batch: "PCM-99999",
+  seller: "Roadside stall, Dugbe, Ibadan, no receipt",
+  category: "Batch or registration does not match",
+  details: "Seal looked copied, spelling looked wrong and the price was far below normal at Dugbe in Ibadan."
 };
 
 /* Aggregate regulator figures. Demo sample data, scaled by the range selector. */
@@ -62,11 +94,20 @@ var DASHBOARD = {
     { place: "Port Harcourt, Mile 1, Diobu", risk: 61, reports: 121 },
     { place: "Abuja, Wuse / Utako area", risk: 44, reports: 87 }
   ],
+  duplicateCodeAttempts: [
+    { code: "MC-3R8T-1B6N", product: "Paracare Paracetamol 500mg", place: "Dugbe, Ibadan", attempts: 4, status: "Under review" },
+    { code: "MC-5W9E-4A7D", product: "Malaclear Artemether Lumefantrine 20/120mg", place: "Idumota, Lagos", attempts: 2, status: "Pending" }
+  ],
+  auditTrail: [
+    { at: "24 Dec 2026, 09:12", actor: "Demo reviewer", action: "Escalated recalled batch case MC-2026-1428 for seller inspection." },
+    { at: "24 Dec 2026, 08:40", actor: "Demo reviewer", action: "Marked duplicate code MC-3R8T-1B6N for human review." },
+    { at: "23 Dec 2026, 16:05", actor: "Demo reviewer", action: "Contacted seller about expired batch case MC-2026-1407." }
+  ],
   recentReports: [
     { ref: "MC-2026-1431", name: "Paracare Paracetamol 500mg", batch: "PCM-99999", place: "Dugbe, Ibadan", category: "Batch / registration mismatch", status: "Under review" },
     { ref: "MC-2026-1428", name: "Malaclear Artemether Lumefantrine", batch: "MAL-30922", place: "Bodija, Ibadan", category: "Recalled batch found", status: "Escalated" },
     { ref: "MC-2026-1419", name: "AmoxiCare Amoxicillin 500mg", batch: "AMX-09931", place: "Ikeja, Lagos", category: "Recalled batch found", status: "Under review" },
-    { ref: "MC-2026-1407", name: "Vitacare Vitamin C 1000mg", batch: "VTC-41002", place: "Sabon Gari, Kano", category: "Expired but still sold", status: "Seller contacted" },
+    { ref: "MC-2026-1407", name: "Vitacare Vitamin C 1000mg", batch: "VTC-41002", place: "Sabon Gari, Kano", category: "Expired but still sold", status: "Resolved" },
     { ref: "MC-2026-1396", name: "Presscare Amlodipine 10mg", batch: "AML-00000", place: "Mile 1, Port Harcourt", category: "Copied or poor packaging", status: "Under review" }
   ]
 };
@@ -211,12 +252,12 @@ function checkPack(input, priorScans, today) {
 
   var verdict = ["green", "amber", "red"][level];
   var titles = {
-    green: "Green: looks consistent",
+    green: "Green: registry match",
     amber: "Amber: pause and verify",
     red: "Red: do not use this pack"
   };
   var summaries = {
-    green: "Every check we can run looks consistent. This is not proof the pack is genuine, so still check the seal, spelling and print quality.",
+    green: "The printed details match the demo registry and no warning was found. This is a registry match, not proof the pack is genuine, so still check the seal, spelling and print quality.",
     amber: "Something needs a second look before you use this medicine. Ask a registered pharmacist to verify the pack.",
     red: "At least one serious warning sign was found. Do not use this medicine. Keep the pack, return it if you can, and report it."
   };
@@ -232,13 +273,219 @@ function dashboardFor(days) {
     scans: { green: scale(DASHBOARD.scans.green), amber: scale(DASHBOARD.scans.amber), red: scale(DASHBOARD.scans.red) },
     reportsByCategory: DASHBOARD.reportsByCategory.map(function (r) { return { label: r.label, count: scale(r.count) }; }),
     hotspots: DASHBOARD.hotspots.map(function (h) { return { place: h.place, risk: h.risk, reports: scale(h.reports) }; }),
-    recentReports: DASHBOARD.recentReports
+    recentReports: DASHBOARD.recentReports, duplicateCodeAttempts: DASHBOARD.duplicateCodeAttempts, auditTrail: DASHBOARD.auditTrail
   };
 }
 
+
+/* Unique code check. Pure function so it can be tested in Node.
+   priorLocalChecks = times this code was already checked in this browser.
+   Valid and unused is green, checked before is amber, unknown is red.
+   Green means a registry match. It does not prove the pack is genuine. */
+function normaliseCode(raw) {
+  return String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+}
+function checkUniqueCode(rawCode, priorLocalChecks) {
+  priorLocalChecks = priorLocalChecks || 0;
+  var code = normaliseCode(rawCode);
+  var disclosure = "Simulated prototype code. It was not issued by a manufacturer or by NAFDAC, and no server was contacted.";
+  if (!/^MC-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
+    return {
+      verdict: "red", status: "invalid", code: code,
+      title: "Red: code format not recognised",
+      summary: "That does not look like a MediCheck unique code. Check the characters under the scratch panel and try again. If the code still fails, do not use the pack until a pharmacist has checked it.",
+      reasons: [
+        { status: "fail", text: "Format check failed. Demo codes look like MC-7K4P-9X2Q." },
+        { status: "warn", text: disclosure }
+      ],
+      product: null, priorChecks: 0
+    };
+  }
+  var found = UNIQUE_CODES.filter(function (c) { return c.code === code; })[0] || null;
+  if (!found) {
+    return {
+      verdict: "red", status: "invalid", code: code,
+      title: "Red: code not recognised",
+      summary: "This code is not in the demo registry. A code that the registry does not know is a strong warning sign. Do not use the pack. Keep it and the receipt, and report it.",
+      reasons: [
+        { status: "fail", text: "No registry record for code " + code + "." },
+        { status: "warn", text: disclosure }
+      ],
+      product: null, priorChecks: 0
+    };
+  }
+  var prior = found.seededChecks + priorLocalChecks;
+  if (prior > 0) {
+    return {
+      verdict: "amber", status: "duplicate", code: code,
+      title: "Amber: this code was checked before",
+      summary: "This code matches " + found.name + " batch " + found.batch + ", but it has already been checked " + prior + (prior === 1 ? " time" : " times") + ". That can be the same pack checked again, or one code copied onto other packs. Pause and ask a registered pharmacist to verify the pack before use.",
+      reasons: [
+        { status: "pass", text: "Registry match for " + found.name + ", batch " + found.batch + ", registration " + found.reg + " (" + found.maker + ")." },
+        { status: "warn", text: "Duplicate warning: checked " + prior + (prior === 1 ? " time" : " times") + " before" + (found.firstChecked ? ", " + found.firstChecked : " on this device") + ". A copied code would warn in exactly this way." },
+        { status: "warn", text: disclosure }
+      ],
+      product: found, priorChecks: prior
+    };
+  }
+  return {
+    verdict: "green", status: "valid", code: code,
+    title: "Green: code matches and has not been checked before",
+    summary: "This code matches " + found.name + " batch " + found.batch + " in the demo registry, and it has not been checked before. That is a registry match, not proof the physical pack is genuine. Still check the seal, spelling and print quality, and keep your receipt.",
+    reasons: [
+      { status: "pass", text: "Registry match for " + found.name + ", batch " + found.batch + ", registration " + found.reg + " (" + found.maker + ")." },
+      { status: "pass", text: "First check recorded for this code. Checking it again will show the amber duplicate warning." },
+      { status: "warn", text: disclosure }
+    ],
+    product: found, priorChecks: 0
+  };
+}
+
+/* Report pattern analysis. Transparent local rules over sample reports.
+   This is not a live AI model and it does not use live NAFDAC data. It
+   extracts structured signals, compares them with earlier reports, and
+   produces the pattern matches and risk summary a production AI layer
+   would hand to a human reviewer. The score prompts review. It is not
+   proof against any seller. */
+var KNOWN_PLACES = ["Dugbe", "Mokola", "Bodija", "Ibadan", "Ikeja", "Idumota", "Lagos Island", "Lagos", "Sabon Gari", "Kano", "Mile 1", "Port Harcourt", "Wuse", "Utako", "Abuja"];
+function extractReportSignals(report) {
+  report = report || {};
+  var text = [report.name, report.batch, report.seller, report.place, report.category, report.details].join(" ");
+  var batchMatch = /\b[A-Z]{3}-\d{4,5}\b/.exec(norm(text));
+  var product = null;
+  REGISTRY.forEach(function (e) {
+    if (!product && e.keywords.some(function (k) { return norm(report.name).indexOf(norm(k)) !== -1; })) product = e.name;
+  });
+  var places = KNOWN_PLACES.filter(function (place) {
+    return norm(text).indexOf(norm(place)) !== -1;
+  });
+  var signals = [];
+  var detailText = norm(report.details) + " " + norm(report.category);
+  if (/(SEAL|COPIED|PACKAGING|PRINT)/.test(detailText)) signals.push("packaging or seal concern");
+  if (/(SPELLING|COLOUR|COLOR)/.test(detailText)) signals.push("spelling or colour concern");
+  if (/(PRICE|CHEAP|BELOW NORMAL)/.test(detailText)) signals.push("price far below normal");
+  if (/EXPIRED/.test(detailText)) signals.push("expired stock concern");
+  if (/RECALL/.test(detailText)) signals.push("recalled batch concern");
+  if (/(ROADSIDE|STALL|HAWKER|WHATSAPP|NO RECEIPT)/.test(norm(report.seller))) signals.push("informal seller");
+  return {
+    product: product || (report.name || "Unknown product"),
+    batch: batchMatch ? batchMatch[0] : norm(report.batch),
+    seller: String(report.seller || "").trim(),
+    location: places.length ? places.slice(0, 2).join(", ") : "Location not stated",
+    places: places,
+    category: report.category || "Other concern",
+    signals: signals
+  };
+}
+function sameSeller(a, b) {
+  var x = norm(a), y = norm(b);
+  if (!x || !y) return false;
+  var core = function (s) { return s.replace(/,.*$/, "").trim(); };
+  return x === y || core(x) === core(y);
+}
+function analyseReport(report, priorReports) {
+  priorReports = priorReports || DEMO_REPORT_POOL;
+  var extracted = extractReportSignals(report);
+  var sameBatch = [], sameSellerList = [], sameLocation = [], sameProduct = [];
+  priorReports.forEach(function (prior) {
+    var p = extractReportSignals(prior);
+    if (extracted.batch && p.batch === extracted.batch) sameBatch.push(prior);
+    if (sameSeller(extracted.seller, prior.seller)) sameSellerList.push(prior);
+    if (extracted.places.some(function (place) { return p.places.indexOf(place) !== -1; })) sameLocation.push(prior);
+    if (p.product === extracted.product) sameProduct.push(prior);
+  });
+  var categoryBase = {
+    "Recalled batch": 40,
+    "Batch or registration does not match": 35,
+    "Same pack scanned many times": 35,
+    "Packaging looks copied or poor quality": 30,
+    "Expired but still being sold": 25,
+    "Other concern": 15
+  };
+  var score = categoryBase[extracted.category] || 15;
+  var patterns = [];
+  if (sameBatch.length) {
+    score += Math.min(30, sameBatch.length * 15);
+    patterns.push("Batch " + extracted.batch + " already appears in " + sameBatch.length + " earlier demo report" + (sameBatch.length === 1 ? "" : "s") + " (" + sameBatch.map(function (r) { return r.ref; }).join(", ") + ").");
+  }
+  if (sameSellerList.length) {
+    score += Math.min(20, sameSellerList.length * 10);
+    patterns.push("The same seller appears in " + sameSellerList.length + " earlier demo report" + (sameSellerList.length === 1 ? "" : "s") + ".");
+  }
+  if (sameLocation.length) {
+    score += Math.min(15, sameLocation.length * 5);
+    patterns.push(sameLocation.length + " earlier demo report" + (sameLocation.length === 1 ? "" : "s") + " mention" + (sameLocation.length === 1 ? "s" : "") + " the same location signals (" + extracted.location + ").");
+  }
+  var recalled = RECALLS.some(function (r) { return norm(r.batch) === extracted.batch; });
+  if (recalled) { score += 25; patterns.push("Batch " + extracted.batch + " is on the demo recall list."); }
+  var knownBatch = REGISTRY.some(function (e) { return norm(e.batch) === extracted.batch; });
+  var knownProduct = REGISTRY.some(function (e) { return e.name === extracted.product; });
+  if (knownProduct && extracted.batch && !knownBatch && !recalled) {
+    score += 15;
+    patterns.push("Batch " + extracted.batch + " is not a known batch for " + extracted.product + " in the demo registry.");
+  }
+  if (extracted.signals.indexOf("informal seller") !== -1) {
+    score += 10;
+    patterns.push("The seller description sounds informal, with no clear registered pharmacy record.");
+  }
+  if (!patterns.length) patterns.push("No repeated batch, seller or location pattern was found in the earlier demo reports.");
+  score = Math.max(0, Math.min(100, score));
+  var riskLevel = score >= 70 ? "High" : score >= 40 ? "Watch" : "Low";
+  var summary = riskLevel === "High"
+    ? "High review priority. This report repeats signals already seen in earlier demo reports, so a human reviewer should look at the batch, seller and location together before more packs are sold."
+    : riskLevel === "Watch"
+      ? "Watch level. Some warning signals are present. A human reviewer should check the pack details and seller record, and watch for another report with the same batch or seller."
+      : "Low review priority on pattern signals alone. Keep the report on record, because one more matching report would raise the pattern score.";
+  return {
+    extracted: extracted,
+    matches: { sameBatch: sameBatch, sameSeller: sameSellerList, sameLocation: sameLocation, sameProduct: sameProduct },
+    patterns: patterns,
+    riskScore: score,
+    riskLevel: riskLevel,
+    riskSummary: summary,
+    recommendedAction: riskLevel === "High"
+      ? "Human review first. Verify the batch with the regulator record, inspect the seller, and consider a local warning if the pattern is confirmed."
+      : "Human review. Confirm the pack and seller details, then keep watching for a repeated batch, seller or location."
+  };
+}
+function clusterReports(reports) {
+  function clusters(keyFn) {
+    var counts = {};
+    (reports || []).forEach(function (r) {
+      var key = keyFn(r);
+      if (key) counts[key] = (counts[key] || 0) + 1;
+    });
+    return Object.keys(counts).filter(function (k) { return counts[k] >= 2; })
+      .map(function (k) { return { label: k, count: counts[k] }; })
+      .sort(function (a, b) { return b.count - a.count || a.label.localeCompare(b.label); });
+  }
+  return {
+    repeatedBatches: clusters(function (r) { return extractReportSignals(r).batch; }),
+    repeatedSellers: clusters(function (r) { return String(r.seller || "").replace(/,.*$/, "").trim(); }),
+    repeatedLocations: clusters(function (r) { var s = extractReportSignals(r); return s.places.length ? s.places[0] : ""; })
+  };
+}
+
+function caseQueue(reports, duplicateAttempts) {
+  var counts = { pending: 0, underReview: 0, escalated: 0, resolved: 0 };
+  (reports || []).forEach(function (r) {
+    if (r.status === "Pending") counts.pending++;
+    else if (r.status === "Under review") counts.underReview++;
+    else if (r.status === "Escalated") counts.escalated++;
+    else if (r.status === "Resolved") counts.resolved++;
+    else counts.pending++;
+  });
+  var duplicates = (duplicateAttempts || []).slice().sort(function (a,b){ return b.attempts-a.attempts; });
+  return { counts: counts, total: (reports||[]).length, duplicateAttempts: duplicates,
+    duplicateTotal: duplicates.reduce(function(a,d){return a+d.attempts;},0) };
+}
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { checkPack: checkPack, verifyPharmacy: verifyPharmacy, dashboardFor: dashboardFor,
-    EXAMPLES: EXAMPLES, RECALLS: RECALLS, REGISTRY: REGISTRY, PHARMACIES: PHARMACIES, DASHBOARD: DASHBOARD };
+    checkUniqueCode: checkUniqueCode, normaliseCode: normaliseCode,
+    extractReportSignals: extractReportSignals, analyseReport: analyseReport, clusterReports: clusterReports, caseQueue: caseQueue,
+    EXAMPLES: EXAMPLES, RECALLS: RECALLS, REGISTRY: REGISTRY, PHARMACIES: PHARMACIES, DASHBOARD: DASHBOARD,
+    UNIQUE_CODES: UNIQUE_CODES, UNIQUE_CODE_EXAMPLES: UNIQUE_CODE_EXAMPLES,
+    DEMO_REPORT_POOL: DEMO_REPORT_POOL, PATTERN_EXAMPLE_REPORT: PATTERN_EXAMPLE_REPORT };
 }
 
 /* ---------- Browser UI (skipped under Node) ---------- */
@@ -246,6 +493,7 @@ if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id); };
   var HISTORY_KEY = "medicheck-history-v1";
   var REPORT_KEY = "medicheck-reports-v1";
+  var CODE_KEY = "medicheck-unique-codes-v1";
   var lastCheck = null;
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -304,7 +552,7 @@ if (typeof document !== "undefined") {
     }[result.verdict];
     var n = $("result-next");
     n.hidden = false;
-    n.innerHTML = "<strong>What to do next</strong>" + esc(next);
+    n.innerHTML = "<strong>What to do next</strong>" + esc(next) + "<br><span>Pack authentication is not independently established by printed details alone. A registry match does not prove the physical pack is genuine. Check the unique code where one is printed.</span>";
     $("result-actions").hidden = false;
   }
 
@@ -436,6 +684,112 @@ if (typeof document !== "undefined") {
     } else { done(); }
   });
 
+
+  /* ----- Unique code prototype (simulated codes, local memory only) ----- */
+  function renderCodeResult(result) {
+    var box = $("code-result");
+    box.className = "card result result-" + result.verdict;
+    box.querySelector(".result-kicker").textContent = "Unique code prototype · " + (result.code || "no code");
+    $("code-result-title").textContent = result.title;
+    $("code-result-summary").textContent = result.summary;
+    var icons = { pass: "✓", warn: "!", fail: "✕" };
+    var words = { pass: "Passed", warn: "Warning", fail: "Failed" };
+    $("code-result-reasons").innerHTML = result.reasons.map(function (r) {
+      return '<li class="' + r.status + '"><span class="icon" aria-hidden="true">' + icons[r.status] +
+        '</span><span><span class="sr-only">' + words[r.status] + ": </span>" + esc(r.text) + "</span></li>";
+    }).join("");
+    var next = {
+      green: "Keep your receipt and check the seal and print quality. If anyone checks this same code again, MediCheck will warn that it was checked before.",
+      amber: "Ask a registered pharmacist to verify this pack. If this is not the same physical pack you checked before, treat the repeated code as suspicious and report it.",
+      red: "Do not use this pack. Keep the pack and receipt, return it if it is safe to do so, report it below, and buy a replacement from a registered pharmacy."
+    }[result.verdict];
+    var n = $("code-result-next");
+    n.hidden = false;
+    n.innerHTML = "<strong>What to do next</strong>" + esc(next) + "<br><span>Pack authentication is not independently established by printed details alone. A registry match does not prove the physical pack is genuine. Check the unique code where one is printed.</span>";
+  }
+  function runCodeCheck(rawCode) {
+    var code = normaliseCode(rawCode);
+    var checked = load(CODE_KEY);
+    var priorLocal = checked.filter(function (c) { return c === code; }).length;
+    var result = checkUniqueCode(code, priorLocal);
+    if (result.product) {
+      checked.push(code);
+      save(CODE_KEY, checked.slice(-50));
+    }
+    renderCodeResult(result);
+    $("code-result").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
+    return result;
+  }
+  document.querySelectorAll("[data-code]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      $("f-code").value = btn.getAttribute("data-code");
+      $("code-error").hidden = true;
+      runCodeCheck(btn.getAttribute("data-code"));
+    });
+  });
+  $("code-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var code = $("f-code").value.trim();
+    if (!code) {
+      var err = $("code-error");
+      err.textContent = "Enter a unique code, or tap one of the example codes above.";
+      err.hidden = false; $("f-code").focus(); return;
+    }
+    $("code-error").hidden = true;
+    runCodeCheck(code);
+  });
+  $("code-reset").addEventListener("click", function () {
+    save(CODE_KEY, []);
+    var box = $("code-result");
+    box.className = "card result result-empty";
+    box.querySelector(".result-kicker").textContent = "Unique code prototype";
+    $("code-result-title").textContent = "Demo codes reset on this device";
+    $("code-result-summary").textContent = "Codes checked in this browser have been forgotten, so the valid demo code will show green again on its next check. The code that was already checked in the demo story will still show amber.";
+    $("code-result-reasons").innerHTML = "";
+    $("code-result-next").hidden = true;
+  });
+
+  /* ----- Report pattern analysis (local rules, sample reports) ----- */
+  function analysisHTML(analysis, heading) {
+    var e = analysis.extracted;
+    var pill = analysis.riskLevel === "High" ? "red" : analysis.riskLevel === "Watch" ? "amber" : "green";
+    return '<div class="intel-box"><div class="intel-head"><strong>' + esc(heading) + "</strong>" +
+      '<span class="pill pill-' + pill + '">' + esc(analysis.riskLevel) + " risk · " + analysis.riskScore + "/100</span></div>" +
+      '<dl class="signal-grid">' +
+      "<div><dt>Product</dt><dd>" + esc(e.product) + "</dd></div>" +
+      "<div><dt>Batch</dt><dd>" + esc(e.batch || "Not stated") + "</dd></div>" +
+      "<div><dt>Seller</dt><dd>" + esc(e.seller || "Not stated") + "</dd></div>" +
+      "<div><dt>Location signals</dt><dd>" + esc(e.location) + "</dd></div>" +
+      "<div><dt>Category</dt><dd>" + esc(e.category) + "</dd></div>" +
+      "<div><dt>Detail signals</dt><dd>" + esc(e.signals.length ? e.signals.join(", ") : "None extracted") + "</dd></div>" +
+      "</dl>" +
+      '<ul class="pattern-list">' + analysis.patterns.map(function (pattern) {
+        return "<li>" + esc(pattern) + "</li>";
+      }).join("") + "</ul>" +
+      "<p><strong>Risk summary for human review.</strong> " + esc(analysis.riskSummary) + "</p>" +
+      "<p class=\"fineprint\">" + esc(analysis.recommendedAction) + " Demo pattern analysis with local rules over sample reports. Not a live AI model and not live NAFDAC data.</p></div>";
+  }
+  function renderIntelligence(latestReport) {
+    var userReports = load(REPORT_KEY);
+    var allReports = DEMO_REPORT_POOL.concat(userReports);
+    var latest = latestReport || PATTERN_EXAMPLE_REPORT;
+    var prior = DEMO_REPORT_POOL.concat(userReports.filter(function (r) { return !latestReport || r.ref !== latestReport.ref; }));
+    $("intel-latest").innerHTML = analysisHTML(analyseReport(latest, prior),
+      latestReport ? "Latest report analysed" : "Example report analysed against earlier demo reports");
+    var clusters = clusterReports(allReports);
+    function clusterCard(title, items, emptyText) {
+      return '<div class="intel-card"><h4>' + esc(title) + "</h4>" + (items.length
+        ? "<ul>" + items.map(function (item) {
+            return "<li><strong>" + esc(item.label) + "</strong><span>" + item.count + " reports</span></li>";
+          }).join("") + "</ul>"
+        : "<p class=\"muted\">" + esc(emptyText) + "</p>") + "</div>";
+    }
+    $("intel-patterns").innerHTML =
+      clusterCard("Repeated batches", clusters.repeatedBatches, "No batch repeats yet.") +
+      clusterCard("Repeated sellers", clusters.repeatedSellers, "No seller repeats yet.") +
+      clusterCard("Repeated locations", clusters.repeatedLocations, "No location repeats yet.");
+  }
+
   /* ----- Pharmacy verification flow ----- */
   function renderPharmacyResult(result) {
     var box = $("pharmacy-result");
@@ -451,7 +805,7 @@ if (typeof document !== "undefined") {
           "</span><span><strong>" + esc(s.label) + "</strong><small>" + esc(s.text) + "</small></span></li>";
       }).join("") + "</ol>" +
       (result.pharmacy ? '<p class="fineprint">Demo record: ' + esc(result.pharmacy.name) + ", " + esc(result.pharmacy.area) + ", " +
-        esc(result.pharmacy.city) + " · Licence " + esc(result.pharmacy.licence) + ". Sample data only.</p>" : "");
+        esc(result.pharmacy.city) + " · Licence " + esc(result.pharmacy.licence) + " · Status " + esc(result.pharmacy.status) + " · Record updated " + esc(result.pharmacy.updated) + " · Source: " + esc(result.pharmacy.source) + ". Sample data only, not a live licence register.</p>" : '<p class="fineprint">No matching demo record. Source checked: demo pharmacy directory sample. That is not proof about a real seller.</p>');
     box.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
   }
   $("pharmacy-form").addEventListener("submit", function (e) {
@@ -546,6 +900,18 @@ if (typeof document !== "undefined") {
           esc(r.place) + "</td><td>" + esc(r.category) + '</td><td><span class="pill pill-' +
           (r.status === "Escalated" ? "red" : "amber") + '">' + esc(r.status) + "</span></td></tr>";
       }).join("") + "</tbody></table>";
+    var queue = caseQueue(d.recentReports, d.duplicateCodeAttempts);
+    $("case-queue").innerHTML =
+      '<div class="intel-grid">' +
+      [["Pending",queue.counts.pending],["Under review",queue.counts.underReview],["Escalated",queue.counts.escalated],["Resolved",queue.counts.resolved]].map(function(x){
+        return '<div class="intel-card"><h4>'+x[0]+'</h4><p><strong>'+x[1]+'</strong> demo cases</p></div>';}).join("") + '</div>' +
+      '<h4 class="intel-subhead">Duplicate unique code attempts</h4>' +
+      (queue.duplicateAttempts.length ? '<ul class="pattern-list">' + queue.duplicateAttempts.map(function(x){
+        return '<li><strong>'+esc(x.code)+'</strong> · '+esc(x.product)+' · '+esc(x.place)+' · '+x.attempts+' attempts · '+esc(x.status)+'</li>';}).join("") + '</ul>'
+        : '<p class="muted">No duplicate attempts in this demo window.</p>') +
+      '<p class="fineprint">Simulated codes only. A repeated code is a signal for human review, not proof against a seller.</p>';
+    $("audit-trail").innerHTML = '<ul class="pattern-list">' + d.auditTrail.map(function(x){
+      return '<li><strong>'+esc(x.at)+'</strong> · '+esc(x.actor)+' · '+esc(x.action)+'</li>';}).join("") + '</ul>';
     $("dashboard-alerts").innerHTML = RECALLS.map(function (r) {
       return '<div class="alert-item"><span class="alert-icon" aria-hidden="true">⚠</span><span><strong>' + esc(r.name) +
         " · Batch " + esc(r.batch) + "</strong><small>Recalled " + esc(r.date) + " · " + esc(r.severity) + " severity (demo). " + esc(r.reason) + "</small></span></div>";
@@ -555,6 +921,16 @@ if (typeof document !== "undefined") {
 
   $("recall-search").addEventListener("input", function () { renderRecalls(this.value); });
   $("clear-history").addEventListener("click", function () { save(HISTORY_KEY, []); renderHistory(); renderStats(); });
+
+  $("report-pattern-example").addEventListener("click", function () {
+    $("r-name").value = PATTERN_EXAMPLE_REPORT.name;
+    $("r-batch").value = PATTERN_EXAMPLE_REPORT.batch;
+    $("r-seller").value = PATTERN_EXAMPLE_REPORT.seller;
+    $("r-category").value = PATTERN_EXAMPLE_REPORT.category;
+    $("r-details").value = PATTERN_EXAMPLE_REPORT.details;
+    $("report-success").hidden = true;
+    $("r-name").focus();
+  });
 
   $("report-form").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -567,10 +943,15 @@ if (typeof document !== "undefined") {
     });
     save(REPORT_KEY, reports);
     renderReports();
+    var newReport = reports[0];
+    var priorReports = DEMO_REPORT_POOL.concat(reports.slice(1));
+    $("report-analysis").innerHTML = analysisHTML(analyseReport(newReport, priorReports),
+      "Pattern analysis for report " + ref);
+    renderIntelligence(newReport);
     var ok = $("report-success");
     ok.textContent = "Report saved with reference " + ref + ". Keep the pack and receipt, and share this reference with a pharmacist or the regulator.";
     ok.hidden = false;
   });
 
-  renderRecalls(""); renderHistory(); renderReports(); renderStats(); renderDashboard(30);
+  renderRecalls(""); renderHistory(); renderReports(); renderStats(); renderDashboard(30); renderIntelligence(null);
 }

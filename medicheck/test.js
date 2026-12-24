@@ -1,6 +1,6 @@
 "use strict";
 /* Run: node test.js */
-const { checkPack, verifyPharmacy, dashboardFor, EXAMPLES } = require("./app.js");
+const { checkPack, verifyPharmacy, dashboardFor, checkUniqueCode, extractReportSignals, analyseReport, clusterReports, caseQueue, EXAMPLES, UNIQUE_CODE_EXAMPLES, DEMO_REPORT_POOL, PATTERN_EXAMPLE_REPORT, DASHBOARD, PHARMACIES } = require("./app.js");
 const today = new Date("2026-12-24T12:00:00");
 let failures = 0, total = 0;
 function expect(label, got, want) {
@@ -10,7 +10,7 @@ function expect(label, got, want) {
   console.log((ok ? "PASS" : "FAIL") + " " + label + ": " + got + " (expected " + want + ")");
 }
 /* Pack verdicts */
-expect("genuine pack", checkPack(EXAMPLES.genuine, 0, today).verdict, "green");
+expect("matching pack", checkPack(EXAMPLES.genuine, 0, today).verdict, "green");
 expect("expiring soon example", checkPack(EXAMPLES.expiring, 0, today).verdict, "amber");
 expect("expired pack", checkPack(EXAMPLES.expired, 0, today).verdict, "red");
 expect("fake batch", checkPack(EXAMPLES.fake, 0, today).verdict, "red");
@@ -36,5 +36,36 @@ expect("dashboard 7d smaller than 30d", d7.scans.green < d30.scans.green, true);
 expect("dashboard 90d larger than 30d", d90.scans.green > d30.scans.green, true);
 expect("dashboard categories present", d30.reportsByCategory.length, 6);
 expect("dashboard hotspots present", d30.hotspots.length, 5);
+
+/* Unique code prototype: simulated codes, not manufacturer or NAFDAC issued */
+expect("unique code valid unused is green", checkUniqueCode(UNIQUE_CODE_EXAMPLES.valid, 0).verdict, "green");
+expect("unique code valid second check is amber", checkUniqueCode(UNIQUE_CODE_EXAMPLES.valid, 1).verdict, "amber");
+expect("unique code seeded duplicate is amber", checkUniqueCode(UNIQUE_CODE_EXAMPLES.duplicate, 0).verdict, "amber");
+expect("unique code invalid is red", checkUniqueCode(UNIQUE_CODE_EXAMPLES.invalid, 0).verdict, "red");
+expect("unique code malformed is red", checkUniqueCode("hello", 0).verdict, "red");
+expect("unique code spaces and case normalised", checkUniqueCode(" mc-7k4p-9x2q ", 0).verdict, "green");
+expect("unique code green wording is registry match", checkUniqueCode(UNIQUE_CODE_EXAMPLES.valid, 0).summary.includes("not proof"), true);
+expect("pack green wording is registry match", checkPack(EXAMPLES.genuine, 0, today).title, "Green: registry match");
+/* Report pattern analysis: local rules over sample reports */
+const signals = extractReportSignals(PATTERN_EXAMPLE_REPORT);
+expect("report extraction batch", signals.batch, "PCM-99999");
+expect("report extraction location", signals.location.includes("Dugbe"), true);
+expect("report extraction informal seller signal", signals.signals.includes("informal seller"), true);
+const analysis = analyseReport(PATTERN_EXAMPLE_REPORT, DEMO_REPORT_POOL);
+expect("report pattern same batch matches", analysis.matches.sameBatch.length, 3);
+expect("report pattern risk is high", analysis.riskLevel, "High");
+expect("report pattern score capped at 100", analysis.riskScore <= 100, true);
+const quiet = analyseReport({ name: "Omecare Omeprazole 20mg", batch: "OME-81533", seller: "Sunrise Pharmacy, Lagos", category: "Other concern", details: "Carton looked slightly faded." }, DEMO_REPORT_POOL);
+expect("quiet report scores below pattern report", quiet.riskScore < analysis.riskScore, true);
+const clusters = clusterReports(DEMO_REPORT_POOL);
+expect("cluster repeated batch found", clusters.repeatedBatches.some((c) => c.label === "PCM-99999" && c.count === 3), true);
+expect("cluster repeated seller found", clusters.repeatedSellers.length >= 2, true);
+expect("cluster repeated location found", clusters.repeatedLocations.some((c) => c.label === "Dugbe"), true);
+const queue = caseQueue(DASHBOARD.recentReports, DASHBOARD.duplicateCodeAttempts);
+expect("case queue total", queue.total, DASHBOARD.recentReports.length);
+expect("case queue escalated", queue.counts.escalated, 1);
+expect("case queue resolved", queue.counts.resolved, 1);
+expect("duplicate attempts sorted", queue.duplicateAttempts[0].attempts >= queue.duplicateAttempts[1].attempts, true);
+expect("pharmacy record has updated date", Boolean(PHARMACIES[0].updated && PHARMACIES[0].source), true);
 if (failures) { console.error(failures + " of " + total + " test(s) failed"); process.exit(1); }
 console.log("All " + total + " MediCheck logic tests passed.");
