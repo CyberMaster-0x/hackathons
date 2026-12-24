@@ -499,6 +499,59 @@ function clusterReports(reports) {
   };
 }
 
+
+/* AI Report Intelligence client. The browser calls a secure Cloudflare
+   Worker endpoint. No model API key exists in this file or in GitHub.
+   AI extraction and the deterministic rules engine stay separate:
+   AI extracts structured signals, rules score repeated patterns,
+   and a human reviewer decides. If the endpoint is not configured or
+   the response fails validation, the UI falls back to local rules and
+   labels it AI unavailable. It never fakes an AI result. */
+var AI_ENDPOINT = ""; /* Public Worker URL only, for example https://medicheck-ai.example.workers.dev/analyse */
+function validateAiExtraction(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  var fields = ["medicine", "batch", "seller", "location", "category", "summary"];
+  var out = {};
+  for (var i = 0; i < fields.length; i++) {
+    var field = fields[i];
+    if (typeof raw[field] !== "string") return null;
+    out[field] = raw[field].trim().slice(0, field === "summary" ? 600 : 160);
+  }
+  if (!Array.isArray(raw.warningIndicators) ||
+      raw.warningIndicators.some(function (x) { return typeof x !== "string"; })) return null;
+  out.warningIndicators = raw.warningIndicators.map(function (x) { return x.trim().slice(0, 120); })
+    .filter(Boolean).slice(0, 8);
+  var confidence = Number(raw.confidence);
+  if (!isFinite(confidence)) return null;
+  out.confidence = Math.max(0, Math.min(1, confidence));
+  return out;
+}
+function validateAiResponse(raw) {
+  if (!raw || typeof raw !== "object" || raw.source !== "gemini") return null;
+  var extraction = validateAiExtraction(raw.extraction);
+  if (!extraction) return null;
+  return { source: "gemini", model: String(raw.model || "").slice(0, 80),
+           extraction: extraction, humanReviewRequired: true };
+}
+function aiEndpointIsUsable(endpoint) {
+  if (!endpoint || typeof endpoint !== "string") return false;
+  try {
+    var u = new URL(endpoint);
+    return u.protocol === "https:" ||
+      (u.protocol === "http:" && (u.hostname === "localhost" || u.hostname === "127.0.0.1"));
+  } catch (e) { return false; }
+}
+function aiFallbackState(endpoint, error) {
+  return {
+    available: false,
+    label: "AI unavailable: local rules only",
+    reason: !aiEndpointIsUsable(endpoint)
+      ? "No secure AI endpoint is configured for this demo yet."
+      : "The secure AI endpoint could not return a validated extraction" +
+        (error ? " (" + String(error).slice(0, 120) + ")" : "") + "."
+  };
+}
+
 function caseQueue(reports, duplicateAttempts) {
   var counts = { pending: 0, underReview: 0, escalated: 0, resolved: 0 };
   (reports || []).forEach(function (r) {
@@ -516,6 +569,8 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = { checkPack: checkPack, verifyPharmacy: verifyPharmacy, dashboardFor: dashboardFor,
     checkUniqueCode: checkUniqueCode, normaliseCode: normaliseCode,
     extractReportSignals: extractReportSignals, analyseReport: analyseReport, clusterReports: clusterReports, caseQueue: caseQueue,
+    validateAiExtraction: validateAiExtraction, validateAiResponse: validateAiResponse,
+    aiEndpointIsUsable: aiEndpointIsUsable, aiFallbackState: aiFallbackState,
     EXAMPLES: EXAMPLES, RECALLS: RECALLS, REGISTRY: REGISTRY, PHARMACIES: PHARMACIES, DASHBOARD: DASHBOARD,
     UNIQUE_CODES: UNIQUE_CODES, UNIQUE_CODE_EXAMPLES: UNIQUE_CODE_EXAMPLES,
     DEMO_REPORT_POOL: DEMO_REPORT_POOL, PATTERN_EXAMPLE_REPORT: PATTERN_EXAMPLE_REPORT };
@@ -821,6 +876,83 @@ if (typeof document !== "undefined") {
       clusterCard("Repeated batches", clusters.repeatedBatches, "No batch repeats yet.") +
       clusterCard("Repeated sellers", clusters.repeatedSellers, "No seller repeats yet.") +
       clusterCard("Repeated locations", clusters.repeatedLocations, "No location repeats yet.");
+  }
+
+
+  /* ----- AI Report Intelligence (secure Worker, honest fallback) ----- */
+  function configuredAiEndpoint() {
+    var params = new URLSearchParams(window.location.search);
+    return params.get("aiEndpoint") || localStorage.getItem("medicheck-ai-endpoint") || AI_ENDPOINT;
+  }
+  function aiResultHTML(ai, rulesAnalysis) {
+    var e = ai.extraction;
+    return '<div class="intel-box"><div class="intel-head"><strong>AI extraction (Gemini via secure Worker)</strong>' +
+      '<span class="pill pill-green">confidence ' + Math.round(e.confidence * 100) + '%</span></div>' +
+      '<dl class="signal-grid">' +
+      "<div><dt>Medicine</dt><dd>" + esc(e.medicine || "Not stated") + "</dd></div>" +
+      "<div><dt>Batch</dt><dd>" + esc(e.batch || "Not stated") + "</dd></div>" +
+      "<div><dt>Seller</dt><dd>" + esc(e.seller || "Not stated") + "</dd></div>" +
+      "<div><dt>Location</dt><dd>" + esc(e.location || "Not stated") + "</dd></div>" +
+      "<div><dt>Category</dt><dd>" + esc(e.category || "Not stated") + "</dd></div>" +
+      "<div><dt>Warning indicators</dt><dd>" + esc(e.warningIndicators.length ? e.warningIndicators.join(", ") : "None extracted") + "</dd></div>" +
+      "</dl><p>" + esc(e.summary) + "</p>" +
+      '<p class="fineprint">AI extracted the signals above. The separate rules engine scored repeated patterns below. A human reviewer must decide. AI does not prove a pack is counterfeit.</p></div>' +
+      analysisHTML(rulesAnalysis, "Rules engine pattern score (separate from AI)");
+  }
+  function aiFallbackHTML(state, rulesAnalysis) {
+    return '<div class="intel-box"><div class="intel-head"><strong>' + esc(state.label) + '</strong>' +
+      '<span class="pill pill-amber">fallback</span></div>' +
+      "<p>" + esc(state.reason) + " No AI result is being claimed. The transparent local rules analysis below still runs over sample reports.</p></div>" +
+      analysisHTML(rulesAnalysis, "Local rules pattern score");
+  }
+  function currentReportForAi() {
+    return {
+      name: $("r-name").value.trim(), batch: $("r-batch").value.trim(),
+      seller: $("r-seller").value.trim(), category: $("r-category").value,
+      details: $("r-details").value.trim()
+    };
+  }
+  var aiButton = $("ai-analyse-btn");
+  if (aiButton) {
+    aiButton.addEventListener("click", function () {
+      var report = currentReportForAi();
+      if (!report.name && !report.details) {
+        report = PATTERN_EXAMPLE_REPORT;
+        $("r-name").value = report.name; $("r-batch").value = report.batch;
+        $("r-seller").value = report.seller; $("r-category").value = report.category;
+        $("r-details").value = report.details;
+      }
+      var rulesAnalysis = analyseReport(report, DEMO_REPORT_POOL);
+      var endpoint = configuredAiEndpoint();
+      var box = $("ai-analysis");
+      if (!aiEndpointIsUsable(endpoint)) {
+        box.innerHTML = aiFallbackHTML(aiFallbackState(endpoint, ""), rulesAnalysis);
+        return;
+      }
+      aiButton.disabled = true; aiButton.textContent = "Analysing with AI…";
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 15000);
+      var reportText = [report.name, "Batch " + report.batch, "Seller: " + report.seller,
+        "Category: " + report.category, report.details].join(". ");
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reportText: reportText }),
+        signal: controller.signal
+      }).then(function (response) {
+        if (!response.ok) throw new Error("endpoint returned " + response.status);
+        return response.json();
+      }).then(function (raw) {
+        var ai = validateAiResponse(raw);
+        if (!ai) throw new Error("extraction failed validation");
+        box.innerHTML = aiResultHTML(ai, rulesAnalysis);
+      }).catch(function (error) {
+        box.innerHTML = aiFallbackHTML(aiFallbackState(endpoint, error && error.message), rulesAnalysis);
+      }).finally(function () {
+        clearTimeout(timer);
+        aiButton.disabled = false; aiButton.textContent = "Analyse report with AI";
+      });
+    });
   }
 
   /* ----- Pharmacy verification flow ----- */

@@ -1,6 +1,6 @@
 "use strict";
 /* Run: node test.js */
-const { checkPack, verifyPharmacy, dashboardFor, checkUniqueCode, extractReportSignals, analyseReport, clusterReports, caseQueue, EXAMPLES, UNIQUE_CODE_EXAMPLES, DEMO_REPORT_POOL, PATTERN_EXAMPLE_REPORT, DASHBOARD, PHARMACIES } = require("./app.js");
+const { checkPack, verifyPharmacy, dashboardFor, checkUniqueCode, extractReportSignals, analyseReport, clusterReports, caseQueue, validateAiExtraction, validateAiResponse, aiEndpointIsUsable, aiFallbackState, EXAMPLES, UNIQUE_CODE_EXAMPLES, DEMO_REPORT_POOL, PATTERN_EXAMPLE_REPORT, DASHBOARD, PHARMACIES } = require("./app.js");
 const today = new Date("2026-12-24T12:00:00");
 let failures = 0, total = 0;
 function expect(label, got, want) {
@@ -76,5 +76,18 @@ expect("case queue escalated", queue.counts.escalated, 1);
 expect("case queue resolved", queue.counts.resolved, 1);
 expect("duplicate attempts sorted", queue.duplicateAttempts[0].attempts >= queue.duplicateAttempts[1].attempts, true);
 expect("pharmacy record has updated date", Boolean(PHARMACIES[0].updated && PHARMACIES[0].source), true);
+
+/* AI Report Intelligence validation and honest fallback */
+const goodAi = { medicine: "Paracare Paracetamol 500mg", batch: "PCM-99999", seller: "Roadside stall, Dugbe", location: "Dugbe, Ibadan", category: "Batch mismatch", warningIndicators: ["copied seal", "price far below normal"], summary: "Repeated unknown batch at an informal seller.", confidence: 0.86, extra: "stripped" };
+expect("AI extraction valid", validateAiExtraction(goodAi).batch, "PCM-99999");
+expect("AI extraction strips extra fields", validateAiExtraction(goodAi).extra, undefined);
+expect("AI extraction missing field fails", validateAiExtraction({ ...goodAi, batch: 123 }), null);
+expect("AI extraction bad indicators fail", validateAiExtraction({ ...goodAi, warningIndicators: "seal" }), null);
+expect("AI extraction confidence clamped", validateAiExtraction({ ...goodAi, confidence: 4 }).confidence, 1);
+expect("AI response valid", validateAiResponse({ source: "gemini", model: "gemini-2.5-flash", extraction: goodAi }).humanReviewRequired, true);
+expect("AI response wrong source fails", validateAiResponse({ source: "local", extraction: goodAi }), null);
+expect("AI endpoint https usable", aiEndpointIsUsable("https://medicheck-ai.example.workers.dev/analyse"), true);
+expect("AI endpoint http public rejected", aiEndpointIsUsable("http://example.com/analyse"), false);
+expect("AI fallback labelled unavailable", aiFallbackState("", "").label, "AI unavailable: local rules only");
 if (failures) { console.error(failures + " of " + total + " test(s) failed"); process.exit(1); }
 console.log("All " + total + " MediCheck logic tests passed.");

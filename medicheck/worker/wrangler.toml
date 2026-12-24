@@ -1,0 +1,8 @@
+name = "medicheck-ai"
+main = "worker.js"
+compatibility_date = "2026-12-24"
+
+# Do NOT put GEMINI_API_KEY here. Set it as a secret:
+#   wrangler secret put GEMINI_API_KEY
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"

@@ -62,7 +62,7 @@ Saving a report now runs a demo pattern analysis, and the regulator dashboard sh
 
 A one tap pattern example report is provided. It uses batch PCM-99999 from a roadside stall at Dugbe in Ibadan, which already appears in earlier demo reports, so the repeated pattern warning and high review priority are easy to see.
 
-Honest label: this analysis runs with transparent local rules in the browser over sample reports. It is not a live AI model, no AI model runs in this prototype, and it does not use live NAFDAC data. Real AI was evaluated and deliberately not added to the static GitHub Pages app, because a model API key must never be placed in browser code or public GitHub files. A production AI layer would call a secure server or serverless endpoint that keeps the key off the phone, then hand a structured summary to a human reviewer. The score is a prompt for human review, not proof against any seller. A production version could use a trained model on real regulator reports, with human review before any action. What this prototype proves is the flow: structured extraction, pattern matching across reports, and a risk summary a reviewer can act on.
+AI Report Intelligence is built as a separate layer. The frontend calls a secure Cloudflare Worker endpoint in `worker/`. The Worker holds the Gemini API key as a server secret, asks Gemini for structured JSON extraction of medicine, batch, seller, location, category, warning indicators, summary and confidence, validates that JSON, and returns it to the page. The deterministic rules engine then scores repeated patterns separately, and a human reviewer decides. No model API key is in frontend code or GitHub. Until the Worker is deployed with its secret, the live page has no configured endpoint, labels AI unavailable, and falls back to transparent local rules over sample reports. It never fakes an AI result. The local rules analysis does not use live NAFDAC data. The score is a prompt for human review, not proof against any seller. A production version could use a trained model on real regulator reports, with human review before any action. What this prototype proves is the flow: structured extraction, pattern matching across reports, and a risk summary a reviewer can act on.
 
 ### Accessibility and design
 
@@ -79,7 +79,7 @@ MediCheck does not diagnose illness. It does not prescribe medicine. It does not
 
 A green result does not prove a pack is genuine. It means the printed details match the registry the app checked against. The seal, spelling and print quality still need a human eye.
 
-The unique pack codes are simulated and were not issued by a manufacturer or by NAFDAC. Duplicate history is local to the current browser, so checks on another phone are not detected in this demo. Reports are analysed locally and are not transmitted to NAFDAC. The dashboard case queue and audit history are sample workflow records. The report pattern analysis uses transparent local rules over sample reports. It is not a live AI model, and no model API key is exposed in the browser.
+The unique pack codes are simulated and were not issued by a manufacturer or by NAFDAC. Duplicate history is local to the current browser, so checks on another phone are not detected in this demo. Reports are analysed locally and are not transmitted to NAFDAC. The dashboard case queue and audit history are sample workflow records. AI extraction requires the secure Cloudflare Worker in `worker/` to be deployed with a Gemini secret. Until then the page labels AI unavailable and uses transparent local rules over sample reports. No model API key is exposed in the browser or GitHub.
 
 This hackathon version uses a small demo registry, a sample pharmacy directory, a sample recall list and sample dashboard figures. The medicine names are generic, the registration numbers follow a DEMO-04 pattern, the licence numbers follow a DEMO-PCN pattern, and the prices and locations are plausible examples. None of it is a live NAFDAC database or live regulator data. History and reports stay in the browser on the device. Nothing is sent to a server.
 
@@ -100,7 +100,7 @@ node --check app.js
 node test.js
 ```
 
-The test suite has 54 tests. It covers every traffic light verdict, the duplicate scan warning, name and registration mismatch, unverified and roadside sellers, the three pharmacy verification states, dashboard scaling across the 7, 30 and 90 day windows, the unique code prototype in its green, amber and red states, and report signal extraction, pattern matching, risk scoring and repeated pattern clusters.
+The test suite has 64 tests. It covers every traffic light verdict, the duplicate scan warning, name and registration mismatch, unverified and roadside sellers, the three pharmacy verification states, dashboard scaling across the 7, 30 and 90 day windows, the unique code prototype in its green, amber and red states, and report signal extraction, pattern matching, risk scoring and repeated pattern clusters.
 
 ## How the verdict is decided
 
@@ -120,17 +120,18 @@ The checking logic lives in `checkPack()` in `app.js`. The unique code prototype
 - `index.html`: the page structure and content, including the pharmacy verification and regulator dashboard sections.
 - `styles.css`: the design. Mobile responsive, accessible focus and contrast, reduced motion support, no external fonts or libraries, works offline.
 - `app.js`: the demo registry, recall list, pharmacy directory, dashboard sample data, example packs, checking logic, charts and page behaviour.
-- `test.js`: 54 Node tests covering the verdict paths, unique code prototype, report pattern analysis, pharmacy verification and dashboard scaling, case queue counts, duplicate code attempts and pharmacy record source details.
+- `test.js`: 64 Node tests covering the verdict paths, unique code prototype, report pattern analysis, pharmacy verification and dashboard scaling, case queue counts, duplicate code attempts and pharmacy record source details.
 - `DEMO_SCRIPT.md`: the two to three minute demo script.
+- `worker/`: Cloudflare Worker for AI Report Intelligence. Deploy it and set `GEMINI_API_KEY` as a Worker secret. Never put the key in code.
 - `screenshots/`: desktop and mobile screenshots, including the scan simulation, pharmacy verification and regulator dashboard.
 
 ## What a full version would add
 
-A live connection to the regulator database, manufacturer issued unique codes checked on a secure server, real camera barcode and QR scanning, a shared duplicate scan signal across devices so cloned codes are spotted across towns, seller verification against the real register of pharmacies, report routing to the regulator with photo evidence, a trained report analysis model behind a secure server endpoint with human review, and a live dashboard fed by real checks and reports. The flow in this demo is the same flow those features would plug into.
+A live connection to the regulator database, manufacturer issued unique codes checked on a secure server, real camera barcode and QR scanning, a shared duplicate scan signal across devices so cloned codes are spotted across towns, seller verification against the real register of pharmacies, report routing to the regulator with photo evidence, the deployed AI Worker with its Gemini secret, plus human review, and a live dashboard fed by real checks and reports. The flow in this demo is the same flow those features would plug into.
 
 ## AI disclosure
 
-AI tools were used to help build this project, including writing and testing code and drafting documentation. The idea, the product decisions and the final review are by Joseph Olaniyi. All medicine, batch, registration, pharmacy, recall, unique code, report and dashboard data in this demo is sample data created for the hackathon. The report pattern analysis uses local rules in the browser. It is not a live AI model, and no AI model API key is placed in browser code. No real patient data is used anywhere in the app.
+AI tools were used to help build this project, including writing and testing code and drafting documentation. The idea, the product decisions and the final review are by Joseph Olaniyi. All medicine, batch, registration, pharmacy, recall, unique code, report and dashboard data in this demo is sample data created for the hackathon. AI extraction is designed to run through a secure Cloudflare Worker holding the Gemini key server side. Until that Worker is deployed, the page labels AI unavailable and falls back to local rules. No AI model API key is placed in browser code. No real patient data is used anywhere in the app.
 
 ## Credit
 
