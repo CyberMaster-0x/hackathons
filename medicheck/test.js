@@ -13,7 +13,8 @@ function expect(label, got, want) {
 expect("matching pack", checkPack(EXAMPLES.genuine, 0, today).verdict, "green");
 expect("expiring soon example", checkPack(EXAMPLES.expiring, 0, today).verdict, "amber");
 expect("expired pack", checkPack(EXAMPLES.expired, 0, today).verdict, "red");
-expect("fake batch", checkPack(EXAMPLES.fake, 0, today).verdict, "red");
+expect("registry mismatch pack", checkPack(EXAMPLES.fake, 0, today).verdict, "red");
+expect("red wording is registry mismatch not proven counterfeit", checkPack(EXAMPLES.fake, 0, today).reasons.some((r) => r.text.includes("registry mismatch") && r.text.includes("not proof")), true);
 expect("recalled pack", checkPack(EXAMPLES.recalled, 0, today).verdict, "red");
 expect("duplicate scan x1", checkPack(EXAMPLES.genuine, 1, today).verdict, "amber");
 expect("duplicate scan x3", checkPack(EXAMPLES.genuine, 3, today).verdict, "red");
@@ -29,6 +30,14 @@ expect("verified by licence only", verifyPharmacy("", "DEMO-PCN-LA-2210", "Lagos
 expect("found but unverified", verifyPharmacy("Sabon Gari Chemist", "DEMO-PCN-KN-3315", "Kano").status, "unverified");
 expect("unknown seller", verifyPharmacy("QuickBuy Drugs, WhatsApp seller", "", "Ibadan").status, "not-found");
 expect("pharmacy steps returned", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-OY-1042", "Ibadan").steps.length >= 4, true);
+/* GPT review fixes: strict pharmacy name, licence and city matching */
+expect("pharmacy correct name licence city is verified", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-OY-1042", "Ibadan").status, "verified");
+expect("pharmacy CityCare with Sunrise licence is unverified", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-LA-2210", "Ibadan").status, "unverified");
+expect("pharmacy correct licence wrong city is unverified", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-OY-1042", "Lagos").status, "unverified");
+expect("pharmacy no licence is not fully verified", verifyPharmacy("CityCare Pharmacy", "", "Ibadan").status, "unverified");
+expect("pharmacy mismatch is explained", verifyPharmacy("CityCare Pharmacy", "DEMO-PCN-LA-2210", "Ibadan").steps.some((x) => x.status === "fail" && x.text.includes("does not belong")), true);
+expect("duplicate code wording says local browser", checkUniqueCode(UNIQUE_CODE_EXAMPLES.valid, 1).summary.includes("local to the current browser"), true);
+expect("duplicate scan wording says another phone not detected", checkPack(EXAMPLES.genuine, 1, today).reasons.some((r) => r.text.includes("another phone are not detected")), true);
 /* Dashboard scaling */
 const d30 = dashboardFor(30), d7 = dashboardFor(7), d90 = dashboardFor(90);
 expect("dashboard 30d scans positive", d30.scans.green + d30.scans.amber + d30.scans.red > 0, true);

@@ -47,7 +47,9 @@ var EXAMPLES = {
    They were not issued by a manufacturer or by NAFDAC. In a production
    system each code would be issued by the manufacturer, printed under a
    scratch panel or inside a QR code, and checked on a secure server so a
-   copied code warns as soon as it is reused anywhere. */
+   copied code warns wherever it is reused. In this demo, duplicate
+   memory is local to the current browser only, so the same code checked
+   on another phone would not be detected here. */
 var UNIQUE_CODES = [
   { code: "MC-7K4P-9X2Q", name: "Paracare Paracetamol 500mg", batch: "PCM-24081", reg: "DEMO-04-8821", maker: "DemoPharm Ltd, Lagos", seededChecks: 0, firstChecked: "" },
   { code: "MC-3R8T-1B6N", name: "Paracare Paracetamol 500mg", batch: "PCM-24081", reg: "DEMO-04-8821", maker: "DemoPharm Ltd, Lagos", seededChecks: 2, firstChecked: "first checked in this demo story at Dugbe, Ibadan" },
@@ -132,20 +134,41 @@ function findPharmacy(seller) {
   return PHARMACIES.filter(function (p) { return s.indexOf(norm(p.name)) !== -1; })[0] || null;
 }
 
-/* Pharmacy / seller verification. Pure function so it can be tested. */
+/* Pharmacy / seller verification. Pure function so it can be tested.
+   Strict matching: when a name and a licence are both supplied, they must
+   belong to the same directory record, and the city must match that record.
+   A name on its own is never fully verified, because the licence was not
+   independently confirmed. */
 function verifyPharmacy(name, licence, city) {
   var n = norm(name), l = norm(licence), c = norm(city);
-  var match = PHARMACIES.filter(function (p) {
-    return (n && norm(p.name).indexOf(n) !== -1) || (n && n.indexOf(norm(p.name)) !== -1) ||
-           (l && norm(p.licence) === l);
-  })[0] || null;
+  var byName = n ? (PHARMACIES.filter(function (p) {
+    return norm(p.name).indexOf(n) !== -1 || n.indexOf(norm(p.name)) !== -1;
+  })[0] || null) : null;
+  var byLicence = l ? (PHARMACIES.filter(function (p) { return norm(p.licence) === l; })[0] || null) : null;
+  var match = byName || byLicence;
+  var licenceMismatch = !!(n && l && byName && norm(byName.licence) !== l);
+  var nameMismatch = !!(n && l && !byName && byLicence);
+  var cityMismatch = !!(c && match && norm(match.city) !== c);
   var steps = [];
-  var licenceLooksValid = /^DEMO-PCN-[A-Z]{2}-\d{4}$/.test(l) || (match && !l);
+  var licenceFormatOk = /^DEMO-PCN-[A-Z]{2}-\d{4}$/.test(l);
   steps.push({
     label: "Licence number format",
-    status: licenceLooksValid ? "pass" : "warn",
-    text: l ? (licenceLooksValid ? "The licence number follows the expected pattern." : "That licence number does not follow the expected pattern. Ask the seller to show the licence on the wall.")
-            : "No licence number given. A registered pharmacy should display its licence where customers can see it."
+    status: l ? (licenceFormatOk ? "pass" : "warn") : "warn",
+    text: l ? (licenceFormatOk ? "The licence number follows the expected pattern." : "That licence number does not follow the expected pattern. Ask the seller to show the licence on the wall.")
+            : "No licence number given, so the licence was not independently confirmed. A registered pharmacy should display its licence where customers can see it."
+  });
+  steps.push({
+    label: "Name and licence belong to the same record",
+    status: licenceMismatch || nameMismatch ? "fail" : (match && l ? "pass" : "warn"),
+    text: licenceMismatch
+      ? "Mismatch: licence " + l + " does not belong to " + byName.name + ". The directory licence for " + byName.name + " is " + byName.licence + (byLicence ? ", and " + l + " belongs to " + byLicence.name + " in " + byLicence.city : "") + ". Do not treat this seller as verified."
+      : nameMismatch
+        ? "Mismatch: licence " + l + " belongs to " + byLicence.name + ", not to the seller name entered. Do not treat this seller as verified."
+        : match && l
+          ? "The name and licence number match the same demo directory record: " + match.name + ", licence " + match.licence + "."
+          : match
+            ? match.name + " was found in the demo directory, but no licence number was supplied, so the licence was not independently confirmed."
+            : "No directory record matches the details entered."
   });
   steps.push({
     label: "Premises in the demo directory",
@@ -155,28 +178,38 @@ function verifyPharmacy(name, licence, city) {
   });
   steps.push({
     label: "Licence status",
-    status: match && match.status === "verified" ? "pass" : "fail",
+    status: match && match.status === "verified" && !licenceMismatch && !nameMismatch ? "pass" : "fail",
     text: match ? match.since + "." : "No licence status to check because the seller was not found."
   });
   steps.push({
     label: "Pharmacist on duty",
-    status: match && match.status === "verified" ? "pass" : "warn",
+    status: match && match.status === "verified" && !licenceMismatch && !nameMismatch ? "pass" : "warn",
     text: match ? match.pharmacist + "." : "Ask whether a registered pharmacist is on duty before you buy prescription medicine."
   });
   if (c && match) {
     steps.push({
       label: "Location matches the record",
-      status: norm(match.city) === c ? "pass" : "warn",
-      text: norm(match.city) === c ? "The city matches the directory record." : "You selected " + city + ", but the directory record is in " + match.city + ". Check you have the right branch."
+      status: cityMismatch ? "fail" : "pass",
+      text: cityMismatch ? "Mismatch: you selected " + city + ", but the directory record for " + match.name + " is in " + match.city + ". A different city means this is not verified as that record. Check you have the right branch and licence."
+                         : "The city matches the directory record."
     });
   }
-  var verified = !!(match && match.status === "verified");
+  var verified = !!(match && match.status === "verified" && l && licenceFormatOk &&
+    !licenceMismatch && !nameMismatch && !cityMismatch &&
+    (!n || byName === match) && norm(match.licence) === l);
+  var mismatch = licenceMismatch || nameMismatch || cityMismatch;
   return {
     status: verified ? "verified" : (match ? "unverified" : "not-found"),
-    title: verified ? "Verified seller (demo directory)" : (match ? "Seller found, but not verified" : "Seller not verified"),
+    title: verified ? "Verified seller (demo directory)"
+      : mismatch ? "Seller details do not match: not verified"
+      : (match ? "Seller found, but not fully verified" : "Seller not verified"),
     summary: verified
-      ? "This seller matches a verified record in the demo directory. Still keep your receipt and check the pack."
-      : "MediCheck cannot confirm this seller is registered. Prefer a registered pharmacy, ask for a receipt, and check the pack carefully.",
+      ? "The name, licence number and city all match the same verified record in the demo directory. Still keep your receipt and check the pack."
+      : mismatch
+        ? "The name, licence number or city do not agree with one directory record, so MediCheck cannot verify this seller. Ask to see the licence on the wall and prefer a registered pharmacy."
+        : match && !l
+          ? "This seller was found in the demo directory, but no licence number was supplied, so the licence was not independently confirmed. Ask to see the licence before you buy."
+          : "MediCheck cannot confirm this seller is registered. Prefer a registered pharmacy, ask for a receipt, and check the pack carefully.",
     pharmacy: match, steps: steps
   };
 }
@@ -216,9 +249,9 @@ function checkPack(input, priorScans, today) {
   if (found.exact) {
     add("pass", "Batch and registration number belong together for " + found.exact.name + " (" + found.exact.maker + ", " + found.exact.pack + "). Typical demo price " + found.exact.price + ". A price far below that is another warning sign.");
   } else if (found.byBatch || found.byReg) {
-    add("fail", "Mismatch: the batch and registration number do not belong to the same product in the registry. This is a strong fake-pack warning sign.");
+    add("fail", "Registry mismatch: the batch and registration number do not belong to the same product in the demo registry. That is a serious warning sign, but on its own it is not proof the pack is counterfeit.");
   } else if (found.byName) {
-    add("fail", "Unknown batch: " + norm(input.batch) + " is not a known batch for " + found.byName.name + ", and registration " + norm(input.reg) + " is not recognised.");
+    add("fail", "Unknown batch: " + norm(input.batch) + " is not a known batch for " + found.byName.name + ", and registration " + norm(input.reg) + " is not recognised. This is a registry mismatch, not proof on its own that the pack is counterfeit.");
   } else {
     add("warn", "Not in the demo registry: MediCheck cannot confirm this medicine, batch or registration number. Verify with a pharmacist before use.");
   }
@@ -227,11 +260,11 @@ function checkPack(input, priorScans, today) {
   }
 
   if (priorScans >= 3) {
-    add("fail", "Duplicate scan warning: this exact batch and registration have already been checked " + priorScans + " times on this device. Repeated scans can mean one genuine code has been copied onto many fake packs.");
+    add("fail", "Duplicate scan warning: this exact batch and registration have already been checked " + priorScans + " times on this device. Repeated checks in this browser can mean the same pack was checked again, or copied details are being reused. This demo only remembers checks in this browser, so checks on another phone are not detected here.");
   } else if (priorScans >= 1) {
-    add("warn", "Duplicate scan warning: this exact pack was already checked " + priorScans + (priorScans === 1 ? " time" : " times") + " on this device. If this is a different physical pack with the same details, treat it as suspicious.");
+    add("warn", "Duplicate scan warning: this exact pack was already checked " + priorScans + (priorScans === 1 ? " time" : " times") + " on this device. If this is a different physical pack with the same details, treat it as suspicious. This demo only remembers checks in this browser, so checks on another phone are not detected here.");
   } else {
-    add("pass", "First time this exact pack has been checked on this device.");
+    add("pass", "First time this exact pack has been checked in this browser. This demo does not detect checks made on another phone.");
   }
 
   var seller = norm(input.seller);
@@ -288,7 +321,7 @@ function normaliseCode(raw) {
 function checkUniqueCode(rawCode, priorLocalChecks) {
   priorLocalChecks = priorLocalChecks || 0;
   var code = normaliseCode(rawCode);
-  var disclosure = "Simulated prototype code. It was not issued by a manufacturer or by NAFDAC, and no server was contacted.";
+  var disclosure = "Simulated prototype code. It was not issued by a manufacturer or by NAFDAC, and no server was contacted. Duplicate history in this demo is local to the current browser, so a check on another phone would not be detected here.";
   if (!/^MC-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
     return {
       verdict: "red", status: "invalid", code: code,
@@ -319,7 +352,7 @@ function checkUniqueCode(rawCode, priorLocalChecks) {
     return {
       verdict: "amber", status: "duplicate", code: code,
       title: "Amber: this code was checked before",
-      summary: "This code matches " + found.name + " batch " + found.batch + ", but it has already been checked " + prior + (prior === 1 ? " time" : " times") + ". That can be the same pack checked again, or one code copied onto other packs. Pause and ask a registered pharmacist to verify the pack before use.",
+      summary: "This code matches " + found.name + " batch " + found.batch + ", but it has already been checked " + prior + (prior === 1 ? " time" : " times") + ". That can be the same pack checked again, or one code copied onto other packs. In this demo the duplicate history is local to the current browser, apart from the seeded demo example, so a check on another phone would not be detected here. Pause and ask a registered pharmacist to verify the pack before use.",
       reasons: [
         { status: "pass", text: "Registry match for " + found.name + ", batch " + found.batch + ", registration " + found.reg + " (" + found.maker + ")." },
         { status: "warn", text: "Duplicate warning: checked " + prior + (prior === 1 ? " time" : " times") + " before" + (found.firstChecked ? ", " + found.firstChecked : " on this device") + ". A copied code would warn in exactly this way." },
@@ -330,11 +363,11 @@ function checkUniqueCode(rawCode, priorLocalChecks) {
   }
   return {
     verdict: "green", status: "valid", code: code,
-    title: "Green: code matches and has not been checked before",
-    summary: "This code matches " + found.name + " batch " + found.batch + " in the demo registry, and it has not been checked before. That is a registry match, not proof the physical pack is genuine. Still check the seal, spelling and print quality, and keep your receipt.",
+    title: "Green: code matches, not checked before in this demo",
+    summary: "This code matches " + found.name + " batch " + found.batch + " in the demo registry, and it has not been checked before in this browser. That is a registry match, not proof the physical pack is genuine. Still check the seal, spelling and print quality, and keep your receipt.",
     reasons: [
       { status: "pass", text: "Registry match for " + found.name + ", batch " + found.batch + ", registration " + found.reg + " (" + found.maker + ")." },
-      { status: "pass", text: "First check recorded for this code. Checking it again will show the amber duplicate warning." },
+      { status: "pass", text: "First check recorded for this code in this browser. Checking it again here will show the amber duplicate warning. A check on another phone would not be detected in this demo." },
       { status: "warn", text: disclosure }
     ],
     product: found, priorChecks: 0
@@ -699,7 +732,7 @@ if (typeof document !== "undefined") {
         '</span><span><span class="sr-only">' + words[r.status] + ": </span>" + esc(r.text) + "</span></li>";
     }).join("");
     var next = {
-      green: "Keep your receipt and check the seal and print quality. If anyone checks this same code again, MediCheck will warn that it was checked before.",
+      green: "Keep your receipt and check the seal and print quality. If this same code is checked again in this browser, MediCheck will warn that it was checked before. This demo does not detect checks on another phone.",
       amber: "Ask a registered pharmacist to verify this pack. If this is not the same physical pack you checked before, treat the repeated code as suspicious and report it.",
       red: "Do not use this pack. Keep the pack and receipt, return it if it is safe to do so, report it below, and buy a replacement from a registered pharmacy."
     }[result.verdict];
@@ -883,7 +916,7 @@ if (typeof document !== "undefined") {
     $("chart-scans").innerHTML = donut.svg + '<ul class="chart-legend">' + donut.legend + "</ul>";
     var maxCat = Math.max.apply(null, d.reportsByCategory.map(function (r) { return r.count; }));
     $("chart-reports").innerHTML = barRows(d.reportsByCategory, "count", maxCat, "");
-    $("chart-reports").setAttribute("aria-label", "Bar chart of demo fake medicine reports by category. Highest: " +
+    $("chart-reports").setAttribute("aria-label", "Bar chart of demo suspected medicine reports by category. Highest: " +
       d.reportsByCategory[0].label + ", " + fmt(d.reportsByCategory[0].count) + " reports.");
     $("hotspot-list").innerHTML = d.hotspots.map(function (h) {
       var level = h.risk >= 70 ? "High" : h.risk >= 55 ? "Medium" : "Watch";
@@ -893,7 +926,7 @@ if (typeof document !== "undefined") {
         "<small>" + fmt(h.reports) + " demo reports in this window. Sample data for the hackathon, not an official warning about this area.</small></div>";
     }).join("");
     $("dashboard-reports").innerHTML =
-      '<table class="data-table"><caption class="sr-only">Recent demo fake medicine reports</caption><thead><tr>' +
+      '<table class="data-table"><caption class="sr-only">Recent demo suspected medicine reports, sample workflow records</caption><thead><tr>' +
       "<th scope=\"col\">Reference</th><th scope=\"col\">Medicine</th><th scope=\"col\">Place</th><th scope=\"col\">Category</th><th scope=\"col\">Status</th></tr></thead><tbody>" +
       d.recentReports.map(function (r) {
         return "<tr><td>" + esc(r.ref) + "</td><td><strong>" + esc(r.name) + "</strong><small>Batch " + esc(r.batch) + "</small></td><td>" +
@@ -909,7 +942,12 @@ if (typeof document !== "undefined") {
       (queue.duplicateAttempts.length ? '<ul class="pattern-list">' + queue.duplicateAttempts.map(function(x){
         return '<li><strong>'+esc(x.code)+'</strong> · '+esc(x.product)+' · '+esc(x.place)+' · '+x.attempts+' attempts · '+esc(x.status)+'</li>';}).join("") + '</ul>'
         : '<p class="muted">No duplicate attempts in this demo window.</p>') +
-      '<p class="fineprint">Simulated codes only. A repeated code is a signal for human review, not proof against a seller.</p>';
+      '<p class="fineprint">Sample workflow records only. Simulated codes only, and duplicate history in this demo is local to the current browser. A repeated code is a signal for human review, not proof against a seller.</p>';
+    var localReports = load(REPORT_KEY);
+    if (localReports.length) {
+      $("case-queue").innerHTML += '<h4 class="intel-subhead">Your local pending reports</h4><ul class="pattern-list">' +
+        localReports.map(function(r){ return '<li><strong>'+esc(r.ref)+'</strong> · '+esc(r.name)+' · Batch '+esc(r.batch)+' · Pending local review only. Not sent to NAFDAC.</li>'; }).join("") + '</ul>';
+    }
     $("audit-trail").innerHTML = '<ul class="pattern-list">' + d.auditTrail.map(function(x){
       return '<li><strong>'+esc(x.at)+'</strong> · '+esc(x.actor)+' · '+esc(x.action)+'</li>';}).join("") + '</ul>';
     $("dashboard-alerts").innerHTML = RECALLS.map(function (r) {
@@ -948,8 +986,9 @@ if (typeof document !== "undefined") {
     $("report-analysis").innerHTML = analysisHTML(analyseReport(newReport, priorReports),
       "Pattern analysis for report " + ref);
     renderIntelligence(newReport);
+    renderDashboard(Number($("dashboard-range").value));
     var ok = $("report-success");
-    ok.textContent = "Report saved with reference " + ref + ". Keep the pack and receipt, and share this reference with a pharmacist or the regulator.";
+    ok.textContent = "Report saved in this browser only with local reference " + ref + ". It has not been sent to NAFDAC or any regulator. Keep the pack and receipt, and share the details through official channels if you need action.";
     ok.hidden = false;
   });
 

@@ -21,7 +21,7 @@
     <a href="#pharmacy">Verify pharmacy</a>
     <a href="#dashboard">Regulator view</a>
     <a href="#recalls">Recalls</a>
-    <a class="nav-cta" href="#report">Report a fake</a>
+    <a class="nav-cta" href="#report">Report a suspected fake</a>
   </nav>
 </header>
 
@@ -81,7 +81,7 @@
       <button type="button" class="example ex-green" data-example="genuine" aria-pressed="false"><span aria-hidden="true">●</span><strong>Matching pack</strong><small>Paracare · known batch, in date, verified seller in demo directory</small></button>
       <button type="button" class="example ex-amber" data-example="expiring" aria-pressed="false"><span aria-hidden="true">●</span><strong>Expiring soon</strong><small>Omecare · amber, under 90 days left</small></button>
       <button type="button" class="example ex-red" data-example="expired" aria-pressed="false"><span aria-hidden="true">●</span><strong>Expired pack</strong><small>Expiry date has passed</small></button>
-      <button type="button" class="example ex-red" data-example="fake" aria-pressed="false"><span aria-hidden="true">●</span><strong>Fake batch</strong><small>Batch and registration do not match</small></button>
+      <button type="button" class="example ex-red" data-example="fake" aria-pressed="false"><span aria-hidden="true">●</span><strong>Registry mismatch</strong><small>Unknown batch, details do not match</small></button>
       <button type="button" class="example ex-red" data-example="recalled" aria-pressed="false"><span aria-hidden="true">●</span><strong>Recalled pack</strong><small>Malaria medicine on the recall list</small></button>
     </div>
 
@@ -159,7 +159,7 @@
     <div class="section-head">
       <p class="eyebrow">Step 1B: unique pack code prototype</p>
       <h2 id="code-title">Check the unique code on the pack</h2>
-      <p>In a full version, each pack would carry its own code under a scratch panel or inside a QR code, issued by the manufacturer. Checking that code would show whether it matches the registry and whether anyone has checked it before. A copied code would start warning as soon as it was reused.</p>
+      <p>In a full version, each pack would carry its own code under a scratch panel or inside a QR code, issued by the manufacturer. Checking that code on a secure server would show whether it matches the registry and whether anyone has checked it before, so a copied code would warn wherever it was reused. In this demo, duplicate memory is local to the current browser only, so the same code checked on another phone would not be detected here.</p>
       <p><strong>This is a simulated prototype.</strong> The demo codes below were invented for this hackathon. They were not issued by a manufacturer or by NAFDAC, and no server is contacted. A production version would need manufacturer issued codes and a secure server check.</p>
     </div>
     <div class="examples examples-3" role="group" aria-label="Example unique codes">
@@ -172,12 +172,12 @@
         <h2>Enter a unique code</h2>
         <label for="f-code">Unique pack code
           <input id="f-code" name="code" autocomplete="off" placeholder="e.g. MC-7K4P-9X2Q" aria-describedby="code-help">
-          <small id="code-help">Type the code exactly as shown. Spaces do not matter. Checking the valid demo code a second time shows the duplicate warning, because this browser remembers codes checked here.</small>
+          <small id="code-help">Type the code exactly as shown. Spaces do not matter. Checking the valid demo code a second time in this browser shows the duplicate warning, because this browser remembers codes checked here. A check on another phone would not be detected in this demo.</small>
         </label>
         <p id="code-error" class="form-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-wide" type="submit">Check this code →</button>
         <button type="button" id="code-reset" class="btn btn-outline btn-wide">Reset demo codes on this device</button>
-        <p class="fineprint">Simulated codes only. Green means the code matches the demo registry and has not been checked before. It does not prove the physical pack is genuine.</p>
+        <p class="fineprint">Simulated codes only. Green means the code matches the demo registry and has not been checked before in this browser. It does not prove the physical pack is genuine, and duplicate detection here does not cover other phones.</p>
       </form>
       <div id="code-result" class="card result result-empty" aria-live="polite" aria-label="Unique code check result">
         <p class="result-kicker">Unique code prototype</p>
@@ -193,7 +193,7 @@
     <div class="section-head"><p class="eyebrow">How it works</p><h2 id="how-title">Three checks, one clear answer</h2></div>
     <div class="steps">
       <article><span aria-hidden="true">1</span><h3>Enter the pack</h3><p>Name, batch, expiry, registration number and seller. In a full version, a camera scan and a live regulator database would replace typing.</p></article>
-      <article><span aria-hidden="true">2</span><h3>We check it</h3><p>Expiry, recall list, whether the batch and registration belong together, whether the unique code has been checked before, and whether the seller matches the demo directory.</p></article>
+      <article><span aria-hidden="true">2</span><h3>We check it</h3><p>Expiry, recall list, whether the batch and registration belong together, whether the unique code has been checked before in this browser, and whether the seller name, licence and city all match the same demo directory record.</p></article>
       <article><span aria-hidden="true">3</span><h3>You decide safely</h3><p>Green means a registry match, not proof a pack is genuine. Amber means pause and verify. Red means do not use it. Return it, report it, and buy from a registered pharmacy.</p></article>
     </div>
   </section>
@@ -245,7 +245,7 @@
       <div>
         <p class="eyebrow">For regulators and pharmacists</p>
         <h2 id="dashboard-title">Regulator dashboard</h2>
-        <p>Every patient check and report becomes a safety signal. This view shows how a regulator or pharmacy network could spot fake medicine patterns early. <strong>All figures below are demo sample data.</strong></p>
+        <p>In a full version, patient checks and reports sent to a regulator could become safety signals. This prototype view shows how a regulator or pharmacy network could spot suspicious medicine patterns early. <strong>All figures, cases and audit records below are sample workflow records. Reports saved here are analysed locally in this browser and are not transmitted to NAFDAC or any regulator.</strong></p>
       </div>
       <label class="range-label" for="dashboard-range">Time window
         <select id="dashboard-range" aria-label="Dashboard time window">
@@ -258,7 +258,7 @@
 
     <div class="kpis" aria-label="Demo dashboard headline figures">
       <div class="kpi"><strong id="kpi-scans">0</strong><span>pack scans</span></div>
-      <div class="kpi"><strong id="kpi-reports">0</strong><span>fake reports</span></div>
+      <div class="kpi"><strong id="kpi-reports">0</strong><span>suspected reports</span></div>
       <div class="kpi kpi-red"><strong id="kpi-red-rate">0%</strong><span>red results</span></div>
       <div class="kpi"><strong id="kpi-recalls">0</strong><span>active demo recalls</span></div>
     </div>
@@ -272,7 +272,7 @@
       </article>
       <article class="card chart-card">
         <h3>Reports by category</h3>
-        <p class="muted">What people reported. Batch mismatch is the most common fake sign in this sample.</p>
+        <p class="muted">What people reported. Batch mismatch is the most common warning sign in this sample.</p>
         <div id="chart-reports" class="bar-chart" role="img" aria-label="Bar chart of demo reports by category"></div>
       </article>
       <article class="card chart-card">
@@ -290,22 +290,22 @@
     <article class="card table-card" aria-labelledby="intel-title">
       <h3 id="intel-title">Report intelligence prototype <span class="demo-tag">demo pattern analysis</span></h3>
       <p class="muted">Each report is turned into structured signals for product, batch, seller, location and category, then compared with earlier demo reports. Repeated batches, sellers and locations are surfaced with a risk score, so a person can decide what to review first.</p>
-      <p class="fineprint"><strong>Honest label:</strong> this runs with transparent local rules in your browser over sample reports. It is not a live AI model and it does not use live NAFDAC data. A production version could use a trained model on real regulator reports, with human review before any action.</p>
+      <p class="fineprint"><strong>Honest label:</strong> this runs with transparent local rules in your browser over sample reports. It is not a live AI model and it does not use live NAFDAC data. No AI model runs in this prototype and no model API key is placed in the browser. A production version would need a secure server endpoint for any trained model, with human review before any action.</p>
       <div id="intel-latest" aria-live="polite"></div>
       <h4 class="intel-subhead">Repeated patterns in demo reports</h4>
       <div id="intel-patterns" class="intel-grid"></div>
     </article>
 
     <article class="card table-card">
-      <h3>Case queue and audit history <span class="demo-tag">demo data</span></h3>
-      <p class="muted">Reports by review state, repeated unique code attempts, and the reviewer actions recorded against demo cases. A person makes every decision. The pattern score only sets review order.</p>
+      <h3>Case queue and audit history <span class="demo-tag">sample workflow records</span></h3>
+      <p class="muted">Sample reports by review state, repeated unique code attempts, and sample reviewer actions. These are not live regulator cases. A report you save below is analysed locally and does not automatically become a regulator case in this queue. In a full version, a person would make every decision and the pattern score would only set review order.</p>
       <div id="case-queue"></div>
       <h4 class="intel-subhead">Audit history</h4>
       <div id="audit-trail"></div>
     </article>
 
     <article class="card table-card">
-      <h3>Recent fake medicine reports <span class="demo-tag">demo data</span></h3>
+      <h3>Recent suspected medicine reports <span class="demo-tag">sample workflow records</span></h3>
       <div class="table-wrap" id="dashboard-reports"></div>
     </article>
   </section>
@@ -326,7 +326,7 @@
     <div class="checker-grid">
       <form id="report-form" class="card">
         <h2 id="report-title">Report a suspected fake</h2>
-        <p class="muted">Your last checked pack is filled in for you. In this demo the report is saved on this device and given a reference number you can copy and share with a pharmacist or regulator. Saving also runs the demo pattern analysis, so you can see how the report compares with earlier demo reports.</p>
+        <p class="muted">Your last checked pack is filled in for you. In this demo the report is saved only in this browser and given a local reference number. It is not sent to NAFDAC or any regulator. Saving also runs the demo pattern analysis locally, so you can see how the report compares with earlier demo reports. For real action, keep the pack and receipt and report through official channels.</p>
         <button type="button" id="report-pattern-example" class="btn btn-outline btn-small">Load a pattern example report</button>
         <p class="fineprint">The pattern example uses a batch, seller and location that already appear in the demo reports, so the repeated pattern warning is easy to see.</p>
         <label for="r-name">Medicine name <input id="r-name" required placeholder="Medicine name"></label>
@@ -350,7 +350,7 @@
       </form>
       <div class="card">
         <h2>My reports</h2>
-        <p class="muted">Saved only in this browser.</p>
+        <p class="muted">Saved only in this browser. Nothing here has been sent to NAFDAC or any regulator.</p>
         <div id="report-list" class="list-empty">No reports yet.</div>
         <div id="report-analysis" aria-live="polite"></div>
       </div>
@@ -373,7 +373,9 @@
       <li>It does not replace NAFDAC, a registered pharmacist, or a doctor. For a real concern, keep the pack and report it through official channels.</li>
       <li>The registry, pharmacy directory, recalls and dashboard figures in this demo are sample data. They are not live regulator records.</li>
       <li>The unique pack codes are simulated. They were not issued by a manufacturer or by NAFDAC. A real system would need manufacturer issued codes checked on a secure server.</li>
-      <li>The report pattern analysis uses transparent local rules over sample reports. It is not a live AI model, and its risk score is a prompt for human review, not proof against any seller.</li>
+      <li>The report pattern analysis uses transparent local rules over sample reports. It is not a live AI model, and its risk score is a prompt for human review, not proof against any seller. No AI model runs in this prototype, and no model API key is placed in the browser. A production AI layer would need a secure server endpoint so keys stay off the phone and out of public code.</li>
+      <li>Duplicate pack and unique code history is local to the current browser in this demo. The same details checked on another phone would not be detected here. A production version would need a shared secure verification service.</li>
+      <li>Reports are analysed locally and are not transmitted to NAFDAC. The dashboard figures, case queue and audit history are sample workflow records, not live regulator cases.</li>
     </ul>
   </section>
 </main>
