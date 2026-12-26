@@ -147,7 +147,7 @@
 
   /* ---------- rendering ---------- */
   function riskClass(level) { return level.toLowerCase(); }
-  function meterColor(score) { return score >= 85 ? "var(--red)" : score >= 65 ? "#ff8a3d" : score >= 35 ? "var(--amber)" : "var(--accent)"; }
+  function meterColor(score) { return score >= 85 ? "var(--red)" : score >= 65 ? "#ea580c" : score >= 35 ? "var(--amber)" : "var(--accent)"; }
 
   function visibleActions() {
     return state.actions.filter(a => {
@@ -395,7 +395,7 @@
   }
 
   /* ---------- charts (inline SVG, no external libraries) ---------- */
-  const CHART_COLORS = { Low: "#b7e94c", Medium: "#ffb224", High: "#ff8a3d", Critical: "#ff6b5e",
+  const CHART_COLORS = { Low: "#b7e94c", Medium: "#ffb224", High: "#ea580c", Critical: "#ff6b5e",
     pending: "#ffb224", approved: "#b7e94c", blocked: "#ff6b5e" };
 
   function renderCharts() {
@@ -457,9 +457,9 @@
         `<svg viewBox="0 0 320 148" class="chart-svg" role="img" aria-label="Money protected rises to ${L.formatMoney(maxM)} over ${series.length} blocked payments">` +
         `<line x1="36" y1="118" x2="306" y2="118" class="chart-axis"></line>` +
         `<line x1="36" y1="14" x2="36" y2="118" class="chart-axis"></line>` +
-        `<polygon points="44,118 ${pts} ${px(series.length - 1)},118" fill="rgba(255,178,36,.18)"></polygon>` +
-        `<polyline points="${pts}" fill="none" stroke="#ffb224" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>` +
-        series.map((p2, i) => `<circle cx="${px(i)}" cy="${py(p2.total)}" r="5" fill="#ffb224"><title>${esc(p2.title)}: +${L.formatMoney(p2.amount)}, total ${L.formatMoney(p2.total)}</title></circle>`).join("") +
+        `<polygon points="44,118 ${pts} ${px(series.length - 1)},118" fill="rgba(245,158,11,.16)"></polygon>` +
+        `<polyline points="${pts}" fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>` +
+        series.map((p2, i) => `<circle cx="${px(i)}" cy="${py(p2.total)}" r="5" fill="#d97706"><title>${esc(p2.title)}: +${L.formatMoney(p2.amount)}, total ${L.formatMoney(p2.total)}</title></circle>`).join("") +
         `<text x="${Math.min(px(series.length - 1), 238)}" y="${Math.max(py(maxM) - 10, 14)}" class="chart-value">${L.formatMoney(maxM)}</text>` +
         `<text x="44" y="138" class="chart-label">first block</text>` +
         `<text x="238" y="138" class="chart-label">latest block</text></svg>`;
