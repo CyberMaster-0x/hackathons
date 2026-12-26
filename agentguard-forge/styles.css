@@ -599,3 +599,23 @@ footer strong{color:#fff}
 .hero-queue{isolation:isolate;background:#fff}
 .hero-queue-row,.hero-queue-head,.hero-queue-foot{background:#fff;position:relative;z-index:1}
 .hero-queue-foot{background:var(--bg-soft)}
+
+/* V4 layout balance: full width queue and inspector, no wasted side space */
+main{max-width:1560px;padding-left:clamp(16px,2vw,32px);padding-right:clamp(16px,2vw,32px)}
+.layout{grid-template-columns:minmax(400px,.92fr) minmax(560px,1.28fr);align-items:stretch;width:100%}
+.queue-panel,.inspector{height:100%;min-width:0;display:flex;flex-direction:column}
+.queue-panel .queue{flex:1;max-height:none;align-content:start}
+.inspector #inspectorBody{flex:1;min-width:0}
+@media(min-width:1121px){
+  .inspector .checks{grid-template-columns:1fr 1fr}
+  .inspector .shield-box,.inspector .decision-row,.inspector .blocked-note{grid-column:1/-1}
+}
+@media(max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .queue-panel,.inspector{height:auto}
+  .queue-panel .queue{max-height:560px}
+}
+@media(max-width:760px){
+  main{padding-left:14px;padding-right:14px}
+  .queue-panel .queue{max-height:none}
+}
