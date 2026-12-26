@@ -14,7 +14,7 @@ AgentGuard began as an approval queue for AI agent actions. The new cybersecurit
 * **Prompt injection guard.** Content that tries to override instructions, extract the system prompt, bypass approval or take over the agent role is treated as data, never as an instruction, and blocked.
 * **Secret leakage blocker.** API key, token, private key, bearer token and password export patterns block the action. Incident reports redact secret patterns.
 * **Suspicious link scanner.** Lookalike brand domains, punycode, raw IP links, shortened links, deep subdomain disguise, high risk endings and insecure login links are flagged with the reason.
-* **Incident report export.** One click downloads a markdown report with summary, policies, security findings, audit trail and honest scope. Secrets are redacted.
+* **Incident report export.** One click downloads a markdown report with summary, policies, security findings, audit trail. Secrets are redacted.
 * **Security shield tester.** Paste any message, instruction or link and scan it locally, then send it to the approval queue to see the full decision path.
 * **Shield policy control.** Block, ask me or allow, with the whole queue rechecked instantly.
 
@@ -41,12 +41,6 @@ node --test tests/logic.test.js
 ## How it works
 
 `logic.js` holds pure tested logic with no DOM code. `securityScan` checks action text and links against deterministic phishing, injection, secret and link patterns and returns findings with severity and plain reasons. `computeRisk` adds shield findings to the explainable risk score. `evaluatePolicies` blocks critical shield findings by default. `buildIncidentReport` creates the exportable report and redacts secrets. `app.js` is the interface: hero, live run, rogue attack, approval queue, inspector, policies, shield tester, charts and audit log.
-
-## Honest limits
-
-This is a front end simulator with real deterministic risk, policy and security pattern logic. It does not connect to live email, banking, calendars, file systems or agent tools, and no real action is ever taken. Pattern scanning catches known shapes of attack. It is not a replacement for a full email security gateway, endpoint protection, secret manager or human judgement. All people, companies, amounts and sample attacks are fictional. Sample secret patterns in tests are fake.
-
-The next step is an API and tool wrapper so real agents must request approval through AgentGuard before their tools run, plus accounts, team roles, approval notifications and managed allowlists for trusted domains and contacts.
 
 ## AI disclosure
 

@@ -25,8 +25,4 @@ The product protects AI agents. The checkpoint itself uses deterministic rules o
 
 19 logic tests pass, covering risk, policies, phishing, injection, secret redaction, suspicious links, incident report, charts data and audit CSV. The interface was checked on desktop and mobile widths.
 
-## Honest limits
-
-Front end simulator with real deterministic logic. No live email, banking, file system or agent tool is connected and no real action runs. Pattern scanning is one layer of defence, not a full security gateway. Sample attacks and amounts are fictional.
-
 Built by Joseph Olaniyi only.

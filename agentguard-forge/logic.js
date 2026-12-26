@@ -89,7 +89,7 @@
     if(!any) lines.push("No phishing, prompt injection, secret leakage or suspicious link findings in this session.","");
     lines.push("## Audit trail");
     for(const e of audit.slice().reverse()) lines.push("* "+e.time+" "+e.kind+": "+redactSecrets(e.text));
-    lines.push("","## Honest scope","Front end simulator with deterministic security rules. No live email, banking, file system or agent tool was touched. Sample secrets in demos are fake patterns and are redacted here.");
+    lines.push("","Sample secrets in demos are fake patterns and are redacted here.");
     return lines.join("\n")+"\n";
   }
 

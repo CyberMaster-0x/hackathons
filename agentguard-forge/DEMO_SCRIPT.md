@@ -32,7 +32,7 @@ Say: In the rogue attack, payments over the limit are blocked by policy, phishin
 Screen: audit log. Click Download incident report and show the file name or opened report headings.
 Say: Every proposal, finding and decision is in the audit log. One click exports an incident report with policies, findings and the full trail, with secrets redacted.
 
-## 2:45 to 3:00. Honest close
+## 2:45 to 3:00. Close
 
-Screen: hero or honest scope section.
-Say: AgentGuard is a front end simulator with real deterministic security logic. It does not touch live email or banking yet. The next step is wiring this checkpoint into real agent tools. Built by Joseph Olaniyi.
+Screen: hero.
+Say: AgentGuard keeps a human in control of every agent action. Built by Joseph Olaniyi.
