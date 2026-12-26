@@ -25,4 +25,4 @@ The product protects AI agents. The checkpoint itself uses deterministic rules o
 
 19 logic tests pass, covering risk, policies, phishing, injection, secret redaction, suspicious links, incident report, charts data and audit CSV. The interface was checked on desktop and mobile widths.
 
-Built by Joseph Olaniyi only.
+Built by [Joseph Olaniyi](https://www.linkedin.com/in/-josepholaniyi/).

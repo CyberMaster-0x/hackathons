@@ -80,7 +80,7 @@
   function buildIncidentReport(input){
     const actions=(input&&input.actions)||[]; const audit=(input&&input.audit)||[]; const policies=(input&&input.policies)||{};
     const stats=computeStats(actions);
-    const lines=["# AgentGuard incident report","","Generated: "+((input&&input.generatedAt)||new Date().toISOString()),"Built by Joseph Olaniyi.","",
+    const lines=["# AgentGuard incident report","","Generated: "+((input&&input.generatedAt)||new Date().toISOString()),"Built by [Joseph Olaniyi](https://www.linkedin.com/in/-josepholaniyi/).","",
       "## Summary","Pending: "+stats.pending,"Approved: "+stats.approved,"Blocked: "+stats.blocked,"Money protected: "+formatMoney(stats.moneyProtected),"",
       "## Policies","Spend limit: "+formatMoney(policies.spendLimit||100),"Security shield: "+(policies.securityShield||"block"),"",
       "## Security findings"];

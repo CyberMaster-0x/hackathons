@@ -4,7 +4,7 @@
 
 AgentGuard is a human approval layer and cybersecurity shield between AI agents and the real world. Agents can send email, spend money, delete files and share data. They can also be tricked by phishing messages, prompt injection, secret leakage and suspicious links hidden inside the content they read. AgentGuard makes every proposed action wait in a queue, scores it for risk, scans it with the security shield, checks it against policies the human set, and lets the human approve it, edit it or block it. Everything is written to an audit log and can be exported as an incident report.
 
-Built by Joseph Olaniyi only.
+Built by [Joseph Olaniyi](https://www.linkedin.com/in/-josepholaniyi/).
 
 ## What is new for ForgeHacks
 
