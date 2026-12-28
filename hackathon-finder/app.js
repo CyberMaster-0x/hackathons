@@ -3,14 +3,14 @@
 export const SAMPLE_NOTE = "Sample data checked 28 December 2026. Verify prize, deadline and eligibility on the official page before you join.";
 
 export const HACKATHONS = [
-  { id:"open-agentic-web", name:"Open Agentic Web Challenge", prize:15000, prizeType:"cash", deadline:"2027-01-12T08:59:00+01:00", deadlineLabel:"12 Jan 2027, 8:59am Lagos", nigeria:true, solo:true, student:"open", themes:["ai agents","web","infrastructure"], required:"Agentic website with a public manifest", risk:"Live site must pass conformance checks without you present.", url:"https://cognizant-agenticweb.devpost.com/" },
-  { id:"cosmo", name:"Cosmo Hacks", prize:1700, prizeType:"cash", deadline:"2027-01-18T23:59:00+01:00", deadlineLabel:"18 Jan 2027", nigeria:true, solo:true, student:"check", themes:["ai","web"], required:"Check official rules", risk:"Not joined yet. Confirm eligibility first.", url:"https://devpost.com/hackathons" },
-  { id:"neighborhood", name:"Neighborhood Hacks", prize:660, prizeType:"cash", deadline:"2027-01-19T06:45:00+01:00", deadlineLabel:"19 Jan 2027, 6:45am Lagos", nigeria:true, solo:true, student:"students", themes:["social good","web"], required:"Current students", risk:"Gift cards sit beside the cash. Student status must be honest.", url:"https://devpost.com/hackathons" },
-  { id:"hackthefashion", name:"HackTheFashion", prize:5000, prizeType:"cash", deadline:"2027-01-22T00:45:00+01:00", deadlineLabel:"22 Jan 2027, 12:45am Lagos", nigeria:true, solo:true, student:"open", themes:["ai","fashion"], required:"Clothsy API for prize eligibility", risk:"Virtual Try On API was halted. Access is unconfirmed.", url:"https://devpost.com/hackathons" },
-  { id:"learn-ar", name:"Learn AR with SPECS", prize:2500, prizeType:"cash", deadline:"2027-01-25T23:59:00+01:00", deadlineLabel:"25 Jan 2027", nigeria:true, solo:true, student:"check", themes:["ar","education"], required:"Check official rules", risk:"Not joined yet. Confirm hardware needs first.", url:"https://devpost.com/hackathons" },
-  { id:"twilio", name:"Twilio Voice AI", prize:30000, prizeType:"cash headline", deadline:"2027-01-26T02:00:00+01:00", deadlineLabel:"26 Jan 2027, 2:00am Lagos", nigeria:true, solo:true, student:"open", themes:["voice ai","ai agents"], required:"Dialable Twilio number and a live call demo", risk:"Identity verification comes before any number purchase.", url:"https://devpost.com/hackathons" },
-  { id:"ventureforge", name:"VentureForge", prize:2000, prizeType:"credits", deadline:"2027-01-04T02:00:00+01:00", deadlineLabel:"4 Jan 2027, 2:00am Lagos", nigeria:true, solo:true, student:"check", themes:["ai","web"], required:"Momen platform", risk:"Headline is platform credit, not cash.", url:"https://devpost.com/hackathons" },
-  { id:"silicon-valley", name:"Silicon Valley Buildathon", prize:500, prizeType:"cash", deadline:"2026-12-29T05:45:00+01:00", deadlineLabel:"29 Dec 2026, 5:45am Lagos", nigeria:true, solo:true, student:"students", themes:["ai","education"], required:"Students above legal majority", risk:"Build and judging dates already passed. Late entry may not be judged.", url:"https://silicon-valley-buildathon.devpost.com/" },
+  { id:"open-agentic-web", name:"Open Agentic Web Challenge", prizeCurrency:"USD", prize:15000, prizeType:"cash", deadline:"2027-01-12T08:59:00+01:00", deadlineLabel:"12 Jan 2027, 8:59am Lagos", nigeria:true, solo:true, student:"open", themes:["ai agents","web","infrastructure"], required:"Agentic website with a public manifest", risk:"Live site must pass conformance checks without you present.", url:"https://cognizant-agenticweb.devpost.com/" },
+  { id:"cosmo", name:"Cosmo Hacks", prizeCurrency:"USD", prize:1700, prizeType:"cash", deadline:"2027-01-18T23:59:00+01:00", deadlineLabel:"18 Jan 2027", nigeria:true, solo:true, student:"check", themes:["ai","web"], required:"Check official rules", risk:"Not joined yet. Confirm eligibility first.", url:"https://devpost.com/hackathons" },
+  { id:"neighborhood", name:"Neighborhood Hacks", prizeCurrency:"USD", prize:660, prizeType:"cash", deadline:"2027-01-19T06:45:00+01:00", deadlineLabel:"19 Jan 2027, 6:45am Lagos", nigeria:true, solo:true, student:"students", themes:["social good","web"], required:"Current students", risk:"Gift cards sit beside the cash. Student status must be honest.", url:"https://devpost.com/hackathons" },
+  { id:"hackthefashion", name:"HackTheFashion", prizeCurrency:"USD", prize:5000, prizeType:"cash", deadline:"2027-01-22T00:45:00+01:00", deadlineLabel:"22 Jan 2027, 12:45am Lagos", nigeria:true, solo:true, student:"open", themes:["ai","fashion"], required:"Clothsy API for prize eligibility", risk:"Virtual Try On API was halted. Access is unconfirmed.", url:"https://devpost.com/hackathons" },
+  { id:"learn-ar", name:"Learn AR with SPECS", prizeCurrency:"USD", prize:2500, prizeType:"cash", deadline:"2027-01-25T23:59:00+01:00", deadlineLabel:"25 Jan 2027", nigeria:true, solo:true, student:"check", themes:["ar","education"], required:"Check official rules", risk:"Not joined yet. Confirm hardware needs first.", url:"https://devpost.com/hackathons" },
+  { id:"twilio", name:"Twilio Voice AI", prizeCurrency:"USD", prize:30000, prizeType:"cash headline", deadline:"2027-01-26T02:00:00+01:00", deadlineLabel:"26 Jan 2027, 2:00am Lagos", nigeria:true, solo:true, student:"open", themes:["voice ai","ai agents"], required:"Dialable Twilio number and a live call demo", risk:"Identity verification comes before any number purchase.", url:"https://devpost.com/hackathons" },
+  { id:"ventureforge", name:"VentureForge", prizeCurrency:"USD", prize:2000, prizeType:"credits", deadline:"2027-01-04T02:00:00+01:00", deadlineLabel:"4 Jan 2027, 2:00am Lagos", nigeria:true, solo:true, student:"check", themes:["ai","web"], required:"Momen platform", risk:"Headline is platform credit, not cash.", url:"https://devpost.com/hackathons" },
+  { id:"silicon-valley", name:"Silicon Valley Buildathon", prizeCurrency:"USD", prize:500, prizeType:"cash", deadline:"2026-12-29T05:45:00+01:00", deadlineLabel:"29 Dec 2026, 5:45am Lagos", nigeria:true, solo:true, student:"students", themes:["ai","education"], required:"Students above legal majority", risk:"Build and judging dates already passed. Late entry may not be judged.", url:"https://silicon-valley-buildathon.devpost.com/" },
 ];
 
 export function daysLeft(h, now = new Date()) {
@@ -26,7 +26,7 @@ export function searchHackathons({ query = "", cashOnly = false, nigeriaOnly = f
     if (q && !(h.name + " " + h.themes.join(" ")).toLowerCase().includes(q)) return false;
     return true;
   }).sort((a,b) => new Date(a.deadline) - new Date(b.deadline))
-    .map(h => ({ ...h, daysLeft: daysLeft(h, now), sample: true }));
+    .map(h => ({ ...h, prizeLabel: money(h.prize), daysLeft: daysLeft(h, now), sample: true }));
 }
 export function eligibility(h) {
   const flags = [];
@@ -34,11 +34,11 @@ export function eligibility(h) {
   if (h.student === "students") flags.push("Student gate. Confirm your status honestly.");
   if (h.student === "check") flags.push("Eligibility not fully checked in sample data.");
   flags.push(h.risk);
-  return { id: h.id, name: h.name, nigeria: h.nigeria, solo: h.solo, flags, verdict: h.prizeType.startsWith("cash") ? "Worth a closer look" : "Skip if you need cash" };
+  return { id: h.id, name: h.name, prize: h.prize, prizeCurrency: h.prizeCurrency, prizeLabel: money(h.prize), prizeType: h.prizeType, nigeria: h.nigeria, solo: h.solo, flags, verdict: h.prizeType.startsWith("cash") ? "Worth a closer look" : "Skip if you need cash" };
 }
 export function planEntry(h, now = new Date()) {
   const d = daysLeft(h, now);
-  return { id: h.id, name: h.name, daysLeft: d, steps: [
+  return { id: h.id, name: h.name, prize: h.prize, prizeCurrency: h.prizeCurrency, prizeLabel: money(h.prize), prizeType: h.prizeType, daysLeft: d, steps: [
     "Read the official rules and confirm Nigeria eligibility, team size and required technology.",
     "Pick one idea that fits the judging criteria and can be demoed in under three minutes.",
     "Build the smallest working version first, then polish the page and the story.",
@@ -62,7 +62,7 @@ export const App = { page: {
   catalogIds: () => HACKATHONS.map(h => h.id),
 }};
 
-function money(n){ return "$" + n.toLocaleString("en-US"); }
+export function money(n){ return "$" + n.toLocaleString("en-US") + " USD"; }
 function renderApproval(rec){
   const el = document.querySelector("#approval-status");
   if (el) el.textContent = "Approval requested for " + rec.name + ". Nothing has been joined. A human decides next.";

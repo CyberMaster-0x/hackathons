@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
-import { searchHackathons, eligibility, planEntry, HACKATHONS, App } from "../app.js";
+import { searchHackathons, eligibility, planEntry, HACKATHONS, App, money } from "../app.js";
 
 const now = new Date("2026-12-28T12:00:00+01:00");
 let passed = 0;
@@ -58,5 +58,20 @@ check("no keys in published files", () => {
     const s = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.ok(!/sk-[A-Za-z0-9]{20,}/.test(s), f);
   }
+});
+
+check("prizes are labelled US dollars, never naira", () => {
+  assert.equal(money(15000), "$15,000 USD");
+  const r = searchHackathons({ now });
+  assert.ok(r.every(h => h.prizeCurrency === "USD" && h.prizeLabel.startsWith("$") && h.prizeLabel.endsWith(" USD")));
+  assert.equal(r.find(h => h.id === "open-agentic-web").prizeLabel, "$15,000 USD");
+  const e = eligibility(HACKATHONS[0]);
+  assert.equal(e.prizeLabel, "$15,000 USD");
+  const n = JSON.parse(readFileSync(new URL("../hackathon_finder.network.json", import.meta.url)));
+  for (const a of n.tools.filter(t => t.instructions)) {
+    assert.match(a.instructions, /US dollars \(USD\)/);
+    assert.match(a.instructions, /Never present a prize in naira/);
+  }
+  assert.ok(!JSON.stringify(r).includes("\u20a6"));
 });
 console.log(passed + " tests passed, 0 failures");

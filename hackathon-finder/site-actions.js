@@ -17,7 +17,7 @@ export class SiteActions {
   static registerActions(actions) {
     actions.register({
       name: "search_hackathons",
-      description: "Search the sample hackathon set by theme, cash only, Nigeria eligibility, solo and days left. Returns soonest first with prize type, deadline in Lagos time and risk notes. Sample data checked 28 December 2026, verify on the official page before joining.",
+      description: "Search the sample hackathon set by theme, cash only, Nigeria eligibility, solo and days left. Returns soonest first with prizeLabel in US dollars (USD), prize type, deadline in Lagos time and risk notes. Sample data checked 28 December 2026, verify on the official page before joining.",
       effect: "read", inputSchema: FILTER_SCHEMA,
       execute: (args) => App.page.search(args),
     });
