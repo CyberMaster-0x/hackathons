@@ -240,7 +240,7 @@ export async function fetchLiveListings(fetchFn = fetch) {
   // Snapshot carries MLH, ETHGlobal and HackerEarth, which have no browser friendly API.
   let snap = null;
   try {
-    snap = await fetchJson(new URL("live.json", import.meta.url).href, fetchFn);
+    snap = await fetchJson(new URL("live.json?v=20261228c", import.meta.url).href, fetchFn);
     const snapRows = [].concat((snap.listings||[]).map(normalizeGeneric),
       listings.length ? [] : (snap.hackathons||[]).map(normalizeDevpost));
     if (snapRows.length) { listings = listings.concat(snapRows);
@@ -260,10 +260,10 @@ export function ensureLive(fetchFn) {
   if (livePromise && Date.now() - liveAt < 10 * 60 * 1000) return livePromise;
   liveAt = Date.now();
   livePromise = fetchLiveListings(fetchFn).then(({ listings, source }) => {
-    state.listings = listings; state.source = source;
+    state.listings = listings && listings.length ? listings : HACKATHONS; state.source = source;
     if (typeof document !== "undefined") render();
     return source;
-  });
+  }).catch(() => { state.listings = HACKATHONS; if (typeof document !== "undefined") render(); return state.source; });
   return livePromise;
 }
 export function findListing(id) { return currentListings().find(x => x.id === id) || HACKATHONS.find(x => x.id === id); }
@@ -294,11 +294,11 @@ function renderApproval(rec){
 }
 function render(){
   if (!document.querySelector("#search")) return;
-  const q = document.querySelector("#search").value;
-  const cash = document.querySelector("#f-cash").checked;
-  const country = document.querySelector("#f-country").value;
-  const solo = document.querySelector("#f-solo").checked;
-  const soon = document.querySelector("#f-soon").checked;
+  const q = document.querySelector("#search")?.value || "";
+  const cash = !!document.querySelector("#f-cash")?.checked;
+  const country = document.querySelector("#f-country")?.value || "";
+  const solo = !!document.querySelector("#f-solo")?.checked;
+  const soon = !!document.querySelector("#f-soon")?.checked;
   const results = searchHackathons({ query:q, cashOnly:cash, country, soloOnly:solo, withinDays: soon ? 30 : 0 });
   const list = document.querySelector("#results");
   list.innerHTML = results.length ? "" : "<p class='empty'>No listings match. Loosen one filter.</p>";
@@ -324,7 +324,7 @@ function render(){
   list.querySelectorAll("[data-join]").forEach(b => b.addEventListener("click", () => confirmJoin(b.dataset.join)));
 }
 function showPlan(id){
-  const h = findListing(id); if (!h) return; const p = planEntry(h, new Date(), document.querySelector("#f-country").value);
+  const h = findListing(id); if (!h) return; const p = planEntry(h, new Date(), document.querySelector("#f-country")?.value || "");
   const el = document.querySelector("#plan");
   el.innerHTML = `<h3>Plan for ${h.name}</h3><p>${p.daysLeft} days left. ${p.approval}</p><ol>${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;
   el.scrollIntoView({ behavior:"smooth", block:"nearest" });
@@ -344,10 +344,10 @@ if (typeof document !== "undefined"){
     render();
     ensureLive();
     ["#search","#f-cash","#f-country","#f-solo","#f-soon"].forEach(s =>
-      document.querySelector(s).addEventListener("input", render));
-    document.querySelector("#find-btn").addEventListener("click", () =>
+      document.querySelector(s)?.addEventListener("input", render));
+    document.querySelector("#find-btn")?.addEventListener("click", () =>
       document.querySelector("#results-heading").scrollIntoView({ behavior:"smooth" }));
-    document.querySelector("#how-btn").addEventListener("click", () =>
+    document.querySelector("#how-btn")?.addEventListener("click", () =>
       document.querySelector("#how").scrollIntoView({ behavior:"smooth" }));
   });
 }

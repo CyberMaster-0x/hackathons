@@ -1,6 +1,6 @@
 // Mounts the Open Agentic browser runtime in the assistant section.
-import { App } from "./app.js";
-import { ChatFollow } from "./chat-follow.js";
+import { App } from "./app.js?v=20261228c";
+import { ChatFollow } from "./chat-follow.js?v=20261228c";
 
 export class AssistantMount {
   static GREETING = "Tell me your skills, country and how soon you want to build. I search live multi source listings, flag non cash prizes and eligibility gates, and plan your entry. Joining always waits for your approval.";
