@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Hackathon Finder Agent. Find cash hackathons you can enter from your country, with eligibility flags and a human approval gate before joining.">
 <title>Hackathon Finder Agent</title>
-<link rel="stylesheet" href="styles.css?v=20261228f">
+<link rel="stylesheet" href="styles.css?v=20261228g">
 <script type="module" src="app.js?v=20261228c"></script>
 <script type="module" src="site.js?v=20261228e"></script>
-<script type="module" src="telegram.js?v=20261228f"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="#">Hackathon <span>Finder</span></a>
-  <nav aria-label="Main"><a href="#results-heading">Shortlist</a><a href="#telegram">Telegram alerts</a><a href="#how">How it works</a><a href="#assistant">Ask the agent</a></nav>
+  <nav aria-label="Main"><a href="#results-heading">Shortlist</a><a href="#how">How it works</a><a href="#assistant">Ask the agent</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -50,21 +49,6 @@
   <div id="approval-status" role="status" aria-live="polite"></div>
   <section id="plan" class="plan" aria-live="polite"></section>
 
-  <section id="telegram" class="telegram">
-    <h2>Get alerts on Telegram</h2>
-    <p>Set your preferences once. The bot sends new matching hackathons and deadline reminders 7, 3 and 1 day before closing. Every alert asks first. Approve opens the official page, and you register there yourself. Nothing is joined for you.</p>
-    <div class="tg-form">
-      <label>Your country <select id="tg-country" aria-label="Your country for Telegram alerts"></select></label>
-      <label>Keywords <input id="tg-keywords" type="text" placeholder="ai, voice, web"></label>
-      <label>Minimum prize, USD <input id="tg-min" type="number" min="0" step="100" value="0"></label>
-      <label>Closing within days <input id="tg-days" type="number" min="1" max="180" value="30"></label>
-      <label><input id="tg-cash" type="checkbox" checked> Cash only</label>
-      <label><input id="tg-solo" type="checkbox"> Solo friendly</label>
-    </div>
-    <button id="tg-subscribe" class="primary" type="button">Subscribe on Telegram</button>
-    <p id="tg-status" role="status"></p>
-    <p class="meta">In Telegram: /matches for matches now, /prefs to change preferences, /stop to turn alerts off.</p>
-  </section>
 
   <section id="how" class="how">
     <h2>How it works</h2>
