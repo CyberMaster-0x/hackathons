@@ -48,10 +48,10 @@ function pageListings(events, source, urlFor, onlineTest) {
     const online = onlineTest ? onlineTest(e, loc) : /online|virtual|remote/i.test(loc + " " + e.name);
     out.push(normalizeGeneric({ id, name: e.name.trim(), source, deadline,
       url: urlFor(e), location: online ? "Online" : (loc || "In person"),
-      nigeria: online ? "unknown" : false,
+      access: online ? "online" : "in-person",
       themes: [source === "ethglobal" ? "web3 ethereum" : source === "mlh" ? "student beginner" : "coding challenge"],
-      risk: online ? "Confirm Nigeria eligibility in the official rules before building."
-                   : "In person event. Confirm travel, visa and Nigeria eligibility before building." }));
+      risk: online ? "Confirm eligibility for your country in the official rules before building."
+                   : "In person event. Confirm venue country, travel and visa rules before building." }));
   }
   return out;
 }

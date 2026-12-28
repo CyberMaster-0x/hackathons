@@ -1,6 +1,6 @@
 # Hackathon Finder Agent
 
-An agentic website for the Open Agentic Web Challenge. A person, or another agent, asks for cash hackathons they can enter from Nigeria. Three agents search, check eligibility and plan the entry. Joining always waits for human approval.
+An agentic website for the Open Agentic Web Challenge. A person, or another agent, asks for cash hackathons they can enter from their country. Three agents search, check eligibility and plan the entry. Joining always waits for human approval.
 
 Live site: https://cybermaster-0x.github.io/hackathons/hackathon-finder/
 
@@ -12,7 +12,7 @@ Built by Joseph Olaniyi. Design first in Figma, clean product UI. AI assisted bu
 
 Live listings are merged and deduplicated from six sources. Devpost, DoraHacks and Unstop public APIs are fetched in the visitor browser. MLH, ETHGlobal and HackerEarth have no browser friendly API, so an hourly GitHub Actions job refreshes a same origin snapshot, `live.json`, which also covers browsers that block the direct fetches. If every live route fails, clearly labelled sample data checked 28 December 2026 is shown and never presented as live. The tool result states the source mode, fetched time and per source status.
 
-Listing data often does not carry country eligibility, team size or student gates. Unknown Nigeria eligibility is flagged, never claimed as eligible. Known Nigeria exclusions and offline or in person events are dropped by the Nigeria filter. Headline prizes can mix cash with credits, tokens or other rewards, and prizes stay in their listed currency. Every listing must be verified on its official page before joining. The join action records an approval request in a demo store only. It never registers anyone, agrees to rules, or submits.
+Listing data often does not carry country eligibility, team size or student gates. Country defaults to Any country. The visitor selects their country; unknown eligibility for that country is flagged, never claimed as eligible. Known exclusions for the selected country and in person events in another country are dropped by the country filter. Headline prizes can mix cash with credits, tokens or other rewards, and prizes stay in their listed currency. Every listing must be verified on its official page before joining. The join action records approval in a demo store, shows a success message, and opens the official page so the visitor registers there. It never registers anyone, agrees to rules, or submits.
 
 ## The three agents
 
@@ -22,7 +22,7 @@ Listing data often does not carry country eligibility, team size or student gate
 
 ## Grounded actions
 
-- `website_search_hackathons` searches the live multi source set by theme, cash only, Nigeria, solo and days left.
+- `website_search_hackathons` searches the live multi source set by theme, cash only, visitor country, solo and days left.
 - `website_filter_eligibility` returns flags and a plain verdict per listing.
 - `website_plan_entry` builds a dated entry plan for one listing.
 - `website_request_join_approval` is marked irreversible, so the browser asks first. Demo store only.
@@ -41,9 +41,9 @@ Serve the folder over HTTP so the manifest and network load with CORS, for examp
 
 ## Demo script, under three minutes
 
-1. Ask for cash hackathons from Nigeria closing soon that fit AI agents.
-2. Show a non cash or invite only listing flagged, and a known Nigeria exclusion dropped by the Nigeria filter.
+1. Ask for cash hackathons from your country closing soon that fit AI agents, naming your country.
+2. Show a non cash or invite only listing flagged, and a known country exclusion dropped after selecting that country.
 3. Show live listings from more than one source ranked with deadline, days left, source and risk.
 4. Open its build plan.
-5. Click request join approval and show the human gate stopping the agent.
+5. Click request join approval, show the human gate, then the success message opening the official page.
 6. Show `agent-manifest.json` so other agents can call `hackathon_finder` as a peer.

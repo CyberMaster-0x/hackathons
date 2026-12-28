@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Hackathon Finder Agent. Find cash hackathons you can enter from Nigeria, with eligibility flags and a human approval gate before joining.">
+<meta name="description" content="Hackathon Finder Agent. Find cash hackathons you can enter from your country, with eligibility flags and a human approval gate before joining.">
 <title>Hackathon Finder Agent</title>
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="app.js"></script>
@@ -18,7 +18,7 @@
   <section class="hero">
     <div>
       <h1>Find hackathons worth your time.</h1>
-      <p class="lede">Cash or credits, Nigeria eligibility, student gates and real deadlines in Lagos time. The agent shortlists. You approve before anything is joined.</p>
+      <p class="lede">Cash or credits, eligibility for your country, student gates and real deadlines. The agent shortlists. You approve before anything is joined.</p>
       <div class="hero-actions">
         <button id="find-btn" class="primary" type="button">Find my hackathons</button>
         <button id="how-btn" type="button">How it works</button>
@@ -27,7 +27,7 @@
     <div class="panel" aria-label="Shortlist preview">
       <p class="panel-title">Soonest cash match</p>
       <p class="panel-name">Open Agentic Web Challenge</p>
-      <p class="panel-meta">$15,000 cash · closes 12 Jan 2027, 8:59am Lagos</p>
+      <p class="panel-meta">$15,000 cash · closes 12 Jan 2027</p>
       <p class="panel-flag">Needs a live agentic website that passes conformance checks.</p>
       <p class="panel-flag warn">Headline prizes can mix cash with credits. The finder flags them before you build.</p>
     </div>
@@ -37,7 +37,7 @@
     <label class="search">Search themes or names
       <input id="search" type="search" placeholder="Try ai agents, voice, fashion">
     </label>
-    <label><input id="f-nigeria" type="checkbox"> Nigeria eligible</label>
+    <label class="country">Your country <select id="f-country" aria-label="Your country"></select></label>
     <label><input id="f-cash" type="checkbox"> Cash only</label>
     <label><input id="f-solo" type="checkbox"> Solo friendly</label>
     <label><input id="f-soon" type="checkbox"> Closing within 30 days</label>
@@ -46,14 +46,14 @@
   <h2 id="results-heading">Shortlist</h2>
   <p id="count" role="status"></p>
   <div id="results" class="grid"></div>
-  <p id="approval-status" role="status"></p>
+  <div id="approval-status" role="status" aria-live="polite"></div>
   <section id="plan" class="plan" aria-live="polite"></section>
 
   <section id="how" class="how">
     <h2>How it works</h2>
     <ol>
       <li><strong>Finder</strong> takes your skills, country and deadline window, then searches live listings merged from Devpost, DoraHacks, Unstop, MLH, ETHGlobal and HackerEarth, deduplicated.</li>
-      <li><strong>Eligibility</strong> flags non cash headline prizes, invite only gates, known Nigeria exclusions, and anything Devpost listing data does not carry, like country eligibility and team size.</li>
+      <li><strong>Eligibility</strong> flags non cash headline prizes, invite only gates, known country exclusions for the country you select, and anything listing data does not carry, like country eligibility and team size.</li>
       <li><strong>Planner</strong> ranks soonest first and writes a build plan to the deadline.</li>
       <li><strong>You approve.</strong> Joining, agreeing to rules and submitting always wait for a human.</li>
     </ol>
@@ -62,7 +62,7 @@
 
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Ask the Hackathon Finder</h2>
-    <p>Try: find cash hackathons from Nigeria closing soon that fit AI agents. Your messages go to the model provider you choose below. Anything irreversible asks you first.</p>
+    <p>Try: find cash hackathons I can enter from my country, closing soon, that fit AI agents. Tell it your country. Your messages go to the model provider you choose below. Anything irreversible asks you first.</p>
     <p id="assistant-status" role="status">Connecting the assistant. If this message stays, use the filters above.</p>
     <div id="agent-app">
       <div data-ns-slot="header"></div>

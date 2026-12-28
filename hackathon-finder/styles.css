@@ -24,6 +24,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #99f6
 .controls label{font-weight:600;display:flex;gap:8px;align-items:center}
 .controls .search{flex-direction:column;align-items:start;gap:6px;flex:1;min-width:240px}
 .controls input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px}
+.controls select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .controls input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal)}
 h2{font-size:28px;margin:40px 0 6px;letter-spacing:-.01em}
 #count{color:var(--muted);margin:0 0 18px}
@@ -39,7 +40,9 @@ h2{font-size:28px;margin:40px 0 6px;letter-spacing:-.01em}
 .risk{margin:10px 0 16px}
 .card-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
 .empty{color:var(--muted)}
-#approval-status{font-weight:650;color:var(--teal-dark)}
+#approval-status:empty{display:none}
+#approval-status{margin:18px 0;padding:16px 18px;border:1px solid #99f6e4;border-radius:12px;background:#f0fdfa;color:var(--teal-dark);font-weight:600}
+#approval-status a{color:var(--teal-dark);font-weight:800}
 .plan{margin-top:24px}.plan:empty{display:none}
 .plan{border:1px solid var(--line);border-radius:14px;padding:8px 24px 18px;background:var(--soft)}
 .how ol{max-width:44em}.how li{margin:8px 0}

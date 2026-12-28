@@ -34,8 +34,9 @@ check("plan has approval rule", () => {
 });
 check("join approval is demo only", () => {
   const r = App.page.requestJoinApproval({ id: "cosmo" });
-  assert.equal(r.ok, true);
-  assert.match(r.note, /No registration/);
+  assert.equal(r.ok, true); assert.equal(r.success, true);
+  assert.match(r.url, /^https:\/\//);
+  assert.match(r.note, /official page to register yourself/);
   assert.equal(App.page.requestJoinApproval({ id: "nope" }).ok, false);
 });
 check("manifest shape", () => {
@@ -60,7 +61,7 @@ check("no keys in published files", () => {
   }
 });
 
-check("prizes are labelled US dollars, never naira", () => {
+check("prizes keep listed currency, never converted", () => {
   assert.equal(money(15000), "$15,000 USD");
   const r = searchHackathons({ now });
   assert.ok(r.every(h => h.prizeCurrency === "USD" && h.prizeLabel.startsWith("$") && h.prizeLabel.endsWith(" USD")));
@@ -70,7 +71,7 @@ check("prizes are labelled US dollars, never naira", () => {
   const n = JSON.parse(readFileSync(new URL("../hackathon_finder.network.json", import.meta.url)));
   for (const a of n.tools.filter(t => t.instructions)) {
     assert.match(a.instructions, /US dollars \(USD\)/);
-    assert.match(a.instructions, /Never present a prize in naira/);
+    assert.match(a.instructions, /Never convert the amount/); assert.ok(!/Nigeria|Lagos/.test(a.instructions));
   }
   assert.ok(!JSON.stringify(r).includes("\u20a6"));
 });
@@ -87,16 +88,19 @@ const raw = (over={}) => ({ id:1, title:"Test AI Hack", url:"https://test-ai.dev
 check("normalize live listing", () => {
   const h = normalizeDevpost(raw());
   assert.equal(h.id, "test-ai"); assert.equal(h.prize, 5000); assert.equal(h.prizeType, "cash headline");
-  assert.equal(h.nigeria, "unknown"); assert.equal(h.sample, false);
-  const e = eligibility(h);
-  assert.ok(e.flags.some(f => f.includes("Nigeria eligibility is not in")));
+  assert.equal(h.access, "online"); assert.equal(h.sample, false);
+  assert.ok(eligibility(h).flags.some(f => f.includes("Country eligibility is not in")));
+  assert.ok(eligibility(h, "India").flags.some(f => f.includes("India eligibility is not in")));
   assert.equal(normalizeDevpost(raw({prize_amount:'$<span data-currency-value>0</span>', prizes_counts:{cash:0,other:3}})).prizeType, "non cash");
 });
-check("known Nigeria exclusions dropped by nigeria filter", () => {
+check("country defaults any, known exclusions only for selected country", () => {
   const pico = normalizeDevpost(raw({ url:"https://pico-space-program.devpost.com/" }));
-  assert.equal(pico.nigeria, false);
-  const r = searchHackathons({ nigeriaOnly:true, now }, [pico, normalizeDevpost(raw())]);
+  assert.deepEqual(pico.excludedCountries, ["Nigeria"]);
+  assert.equal(searchHackathons({ now }, [pico]).length, 1);
+  assert.equal(searchHackathons({ country:"India", now }, [pico]).length, 1);
+  const r = searchHackathons({ country:"Nigeria", now }, [pico, normalizeDevpost(raw())]);
   assert.deepEqual(r.map(x=>x.id), ["test-ai"]);
+  assert.equal(r[0].country, "Nigeria"); assert.equal(r[0].countryStatus, "unknown");
 });
 const stub = (handler) => async (url) => handler(String(url));
 check("fetch live direct", async () => {});
@@ -120,14 +124,14 @@ console.log("live tests done, total " + passed + " checks");
 import { normalizeDoraHacks, normalizeUnstop, dedupeListings } from "../app.js";
 check("dorahacks normalize", () => {
   const h = normalizeDoraHacks({ uname:"agents-onchain", title:"Agents Onchain", bonus_price:25000, end_time:1798761600, participation_form:"Virtual", hackers_count:500, field:[{name:"AI"}] });
-  assert.equal(h.id, "dora-agents-onchain"); assert.equal(h.prizeType, "cash headline"); assert.equal(h.nigeria, "unknown");
+  assert.equal(h.id, "dora-agents-onchain"); assert.equal(h.prizeType, "cash headline"); assert.equal(h.access, "online");
   assert.match(eligibility(h).flags.join(" "), /tokens/);
 });
 check("unstop normalize inr and offline", () => {
   const h = normalizeUnstop({ id:9, title:"Campus Hack", region:"offline", end_date:"2027-01-20T00:00:00+05:30", seo_url:"https://unstop.com/hackathons/campus-hack-9", organisation:{name:"IIT"}, prizes:[{cash:50000,currencyCode:"INR"},{cash:25000,currencyCode:"INR"}], skills:[{skill_name:"AI"}] });
-  assert.equal(h.prize, 75000); assert.equal(h.prizeCurrency, "INR"); assert.equal(h.nigeria, false);
+  assert.equal(h.prize, 75000); assert.equal(h.prizeCurrency, "INR"); assert.equal(h.access, "in-person"); assert.equal(h.eventCountry, "India");
   assert.ok(searchHackathons({cashOnly:true,now},[h])[0].prizeLabel.endsWith(" INR"));
-  assert.equal(searchHackathons({nigeriaOnly:true,now},[h]).length, 0);
+  assert.equal(searchHackathons({country:"United Kingdom",now},[h]).length, 0); assert.equal(searchHackathons({country:"India",now},[h]).length, 1); assert.equal(searchHackathons({now},[h]).length, 1);
 });
 check("dedupe across sources", () => {
   const a = normalizeDevpost(raw({ title:"AI Agents Hackathon 2027", url:"https://ai-agents.devpost.com/", submission_period_dates:"Dec 01, 2026 - Jan 20, 2027" }));
