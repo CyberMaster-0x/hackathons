@@ -75,3 +75,74 @@ check("prizes are labelled US dollars, never naira", () => {
   assert.ok(!JSON.stringify(r).includes("\u20a6"));
 });
 console.log(passed + " tests passed, 0 failures");
+
+import { normalizeDevpost, parseDeadline, fetchLiveListings } from "../app.js";
+import { readFileSync as read2 } from "node:fs";
+check("devpost deadline shapes", () => {
+  assert.equal(parseDeadline("Nov 11, 2026 - Jan 11, 2027").deadline.slice(0,10), "2027-01-11");
+  assert.equal(parseDeadline("Dec 01 - 31, 2026").deadline.slice(0,10), "2026-12-31");
+  assert.equal(parseDeadline("Dec 08 - 29, 2026").deadline.slice(0,10), "2026-12-29");
+});
+const raw = (over={}) => ({ id:1, title:"Test AI Hack", url:"https://test-ai.devpost.com/", submission_period_dates:"Dec 01, 2026 - Jan 20, 2027", time_left_to_submission:"23 days left", prize_amount:'$<span data-currency-value>5,000</span>', prizes_counts:{cash:2,other:1}, themes:[{name:"Machine Learning/AI"}], registrations_count:10, organization_name:"Org", invite_only:false, ...over });
+check("normalize live listing", () => {
+  const h = normalizeDevpost(raw());
+  assert.equal(h.id, "test-ai"); assert.equal(h.prize, 5000); assert.equal(h.prizeType, "cash headline");
+  assert.equal(h.nigeria, "unknown"); assert.equal(h.sample, false);
+  const e = eligibility(h);
+  assert.ok(e.flags.some(f => f.includes("Nigeria eligibility is not in")));
+  assert.equal(normalizeDevpost(raw({prize_amount:'$<span data-currency-value>0</span>', prizes_counts:{cash:0,other:3}})).prizeType, "non cash");
+});
+check("known Nigeria exclusions dropped by nigeria filter", () => {
+  const pico = normalizeDevpost(raw({ url:"https://pico-space-program.devpost.com/" }));
+  assert.equal(pico.nigeria, false);
+  const r = searchHackathons({ nigeriaOnly:true, now }, [pico, normalizeDevpost(raw())]);
+  assert.deepEqual(r.map(x=>x.id), ["test-ai"]);
+});
+const stub = (handler) => async (url) => handler(String(url));
+check("fetch live direct", async () => {});
+const liveDirect = await fetchLiveListings(stub(async () => ({ ok:true, json: async () => ({ hackathons:[raw()], meta:{ total_count:1 } }) })));
+check("fetch live direct result", () => { assert.equal(liveDirect.source.mode, "live"); assert.equal(liveDirect.listings[0].name, "Test AI Hack"); });
+const liveSnap = await fetchLiveListings(stub(async (url) => url.includes("live.json")
+  ? { ok:true, json: async () => ({ fetchedAt:"2026-12-28T14:28:00Z", hackathons:[raw()] }) }
+  : { ok:false, status:403, json: async () => ({}) }));
+check("fetch snapshot fallback labelled", () => { assert.equal(liveSnap.source.mode, "snapshot"); assert.equal(liveSnap.source.perSource.snapshot.ok, true); });
+const liveSample = await fetchLiveListings(stub(async () => { throw new Error("blocked"); }));
+check("fetch sample fallback labelled", () => { assert.equal(liveSample.source.mode, "sample"); assert.match(liveSample.source.note, /Sample data/); assert.ok(liveSample.listings.every(h => h.sample)); });
+check("seeded snapshot has real listings", () => {
+  const snap = JSON.parse(read2(new URL("../live.json", import.meta.url), "utf8"));
+  assert.ok(snap.hackathons.length >= 20);
+  const names = snap.hackathons.map(h => h.title);
+  assert.ok(names.includes("Open Agentic Web Challenge") && names.includes("Twilio Voice AI Hackathon"));
+  const norm = snap.hackathons.map(normalizeDevpost);
+  assert.ok(norm.every(h => h.deadline && h.url.startsWith("https://")));
+});
+console.log("live tests done, total " + passed + " checks");
+
+import { normalizeDoraHacks, normalizeUnstop, dedupeListings } from "../app.js";
+check("dorahacks normalize", () => {
+  const h = normalizeDoraHacks({ uname:"agents-onchain", title:"Agents Onchain", bonus_price:25000, end_time:1798761600, participation_form:"Virtual", hackers_count:500, field:[{name:"AI"}] });
+  assert.equal(h.id, "dora-agents-onchain"); assert.equal(h.prizeType, "cash headline"); assert.equal(h.nigeria, "unknown");
+  assert.match(eligibility(h).flags.join(" "), /tokens/);
+});
+check("unstop normalize inr and offline", () => {
+  const h = normalizeUnstop({ id:9, title:"Campus Hack", region:"offline", end_date:"2027-01-20T00:00:00+05:30", seo_url:"https://unstop.com/hackathons/campus-hack-9", organisation:{name:"IIT"}, prizes:[{cash:50000,currencyCode:"INR"},{cash:25000,currencyCode:"INR"}], skills:[{skill_name:"AI"}] });
+  assert.equal(h.prize, 75000); assert.equal(h.prizeCurrency, "INR"); assert.equal(h.nigeria, false);
+  assert.ok(searchHackathons({cashOnly:true,now},[h])[0].prizeLabel.endsWith(" INR"));
+  assert.equal(searchHackathons({nigeriaOnly:true,now},[h]).length, 0);
+});
+check("dedupe across sources", () => {
+  const a = normalizeDevpost(raw({ title:"AI Agents Hackathon 2027", url:"https://ai-agents.devpost.com/", submission_period_dates:"Dec 01, 2026 - Jan 20, 2027" }));
+  const b = normalizeDoraHacks({ uname:"ai-agents", title:"AI Agents Hack", bonus_price:9000, end_time:Date.parse("2027-01-20T23:59:59Z")/1000, participation_form:"Virtual" });
+  const c = normalizeUnstop({ id:3, title:"Other Hack", region:"online", end_date:"2027-01-20T00:00:00+05:30", seo_url:"https://unstop.com/hackathons/other-3", prizes:[{cash:100,currencyCode:"USD"}] });
+  const out = dedupeListings([a,b,c]);
+  assert.equal(out.length, 2);
+  const merged = out.find(x => x.sources.length === 2);
+  assert.deepEqual(merged.sources.sort(), ["devpost","dorahacks"]);
+});
+check("seeded snapshot multi source", () => {
+  const snap = JSON.parse(read2(new URL("../live.json", import.meta.url), "utf8"));
+  const sources = new Set(snap.listings.map(x => x.source));
+  assert.ok(sources.has("unstop") && sources.has("ethglobal"));
+  assert.ok(snap.hackathons.length >= 20);
+});
+console.log("multi source tests done, total " + passed + " checks");

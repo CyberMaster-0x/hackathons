@@ -1,44 +1,64 @@
-// Hackathon Finder Agent. Sample data, checked 28 December 2026.
-// Live checking is not claimed. Every listing must be verified on its own page before joining.
-export const SAMPLE_NOTE = "Sample data checked 28 December 2026. Verify prize, deadline and eligibility on the official page before you join.";
+// Hackathon Finder Agent. Live Devpost listings first, hourly snapshot second,
+// labelled sample data last. Every listing must be verified on its own page before joining.
+export const SAMPLE_NOTE = "Sample data checked 28 December 2026, shown only because live Devpost data could not be loaded. Verify prize, deadline and eligibility on the official page before you join.";
+export const LIVE_NOTE = "Live listings merged and deduplicated from Devpost, DoraHacks and Unstop public APIs in the visitor browser, plus MLH, ETHGlobal and HackerEarth through the hourly snapshot. Listing data often does not carry country eligibility, team size or student gates, so confirm Nigeria eligibility, solo entry and required technology in the official rules before joining. Headline prizes can mix cash with credits or other rewards, and prizes stay in their listed currency.";
+export const DORAHACKS_API = "https://dorahacks.io/api/hackathon/?status=ongoing&page=1";
+export const DORAHACKS_UPCOMING_API = "https://dorahacks.io/api/hackathon/?status=upcoming&page=1";
+export const UNSTOP_API = "https://unstop.com/api/public/opportunity/search-result?opportunity=hackathons&per_page=50&oppstatus=open";
+export const DEVPOST_API = "https://devpost.com/api/hackathons?challenge_type%5B%5D=online&status%5B%5D=open&status%5B%5D=upcoming&order_by=deadline&per_page=50";
+// Researched 28 December 2026: Nigeria excluded or not eligible for solo entry.
+export const KNOWN_NIGERIA_EXCLUDED = {
+  "pico-space-program": "Nigeria was not eligible for solo entry when checked on 28 December 2026.",
+  "nebiusaibuilderhackathon": "Nigeria was not on the eligible country list when checked on 28 December 2026.",
+};
 
 export const HACKATHONS = [
-  { id:"open-agentic-web", name:"Open Agentic Web Challenge", prizeCurrency:"USD", prize:15000, prizeType:"cash", deadline:"2027-01-12T08:59:00+01:00", deadlineLabel:"12 Jan 2027, 8:59am Lagos", nigeria:true, solo:true, student:"open", themes:["ai agents","web","infrastructure"], required:"Agentic website with a public manifest", risk:"Live site must pass conformance checks without you present.", url:"https://cognizant-agenticweb.devpost.com/" },
-  { id:"cosmo", name:"Cosmo Hacks", prizeCurrency:"USD", prize:1700, prizeType:"cash", deadline:"2027-01-18T23:59:00+01:00", deadlineLabel:"18 Jan 2027", nigeria:true, solo:true, student:"check", themes:["ai","web"], required:"Check official rules", risk:"Not joined yet. Confirm eligibility first.", url:"https://devpost.com/hackathons" },
-  { id:"neighborhood", name:"Neighborhood Hacks", prizeCurrency:"USD", prize:660, prizeType:"cash", deadline:"2027-01-19T06:45:00+01:00", deadlineLabel:"19 Jan 2027, 6:45am Lagos", nigeria:true, solo:true, student:"students", themes:["social good","web"], required:"Current students", risk:"Gift cards sit beside the cash. Student status must be honest.", url:"https://devpost.com/hackathons" },
-  { id:"hackthefashion", name:"HackTheFashion", prizeCurrency:"USD", prize:5000, prizeType:"cash", deadline:"2027-01-22T00:45:00+01:00", deadlineLabel:"22 Jan 2027, 12:45am Lagos", nigeria:true, solo:true, student:"open", themes:["ai","fashion"], required:"Clothsy API for prize eligibility", risk:"Virtual Try On API was halted. Access is unconfirmed.", url:"https://devpost.com/hackathons" },
-  { id:"learn-ar", name:"Learn AR with SPECS", prizeCurrency:"USD", prize:2500, prizeType:"cash", deadline:"2027-01-25T23:59:00+01:00", deadlineLabel:"25 Jan 2027", nigeria:true, solo:true, student:"check", themes:["ar","education"], required:"Check official rules", risk:"Not joined yet. Confirm hardware needs first.", url:"https://devpost.com/hackathons" },
-  { id:"twilio", name:"Twilio Voice AI", prizeCurrency:"USD", prize:30000, prizeType:"cash headline", deadline:"2027-01-26T02:00:00+01:00", deadlineLabel:"26 Jan 2027, 2:00am Lagos", nigeria:true, solo:true, student:"open", themes:["voice ai","ai agents"], required:"Dialable Twilio number and a live call demo", risk:"Identity verification comes before any number purchase.", url:"https://devpost.com/hackathons" },
-  { id:"ventureforge", name:"VentureForge", prizeCurrency:"USD", prize:2000, prizeType:"credits", deadline:"2027-01-04T02:00:00+01:00", deadlineLabel:"4 Jan 2027, 2:00am Lagos", nigeria:true, solo:true, student:"check", themes:["ai","web"], required:"Momen platform", risk:"Headline is platform credit, not cash.", url:"https://devpost.com/hackathons" },
-  { id:"silicon-valley", name:"Silicon Valley Buildathon", prizeCurrency:"USD", prize:500, prizeType:"cash", deadline:"2026-12-29T05:45:00+01:00", deadlineLabel:"29 Dec 2026, 5:45am Lagos", nigeria:true, solo:true, student:"students", themes:["ai","education"], required:"Students above legal majority", risk:"Build and judging dates already passed. Late entry may not be judged.", url:"https://silicon-valley-buildathon.devpost.com/" },
+  { id:"open-agentic-web", name:"Open Agentic Web Challenge", prizeCurrency:"USD", prize:15000, prizeType:"cash", deadline:"2027-01-12T08:59:00+01:00", deadlineLabel:"12 Jan 2027, 8:59am Lagos", nigeria:true, solo:true, student:"open", themes:["ai agents","web","infrastructure"], required:"Agentic website with a public manifest", risk:"Live site must pass conformance checks without you present.", url:"https://cognizant-agenticweb.devpost.com/", sample:true },
+  { id:"cosmo", name:"Cosmo Hacks", prizeCurrency:"USD", prize:1700, prizeType:"cash", deadline:"2027-01-18T23:59:00+01:00", deadlineLabel:"18 Jan 2027", nigeria:true, solo:true, student:"check", themes:["ai","web"], required:"Check official rules", risk:"Not joined yet. Confirm eligibility first.", url:"https://devpost.com/hackathons", sample:true },
+  { id:"neighborhood", name:"Neighborhood Hacks", prizeCurrency:"USD", prize:660, prizeType:"cash", deadline:"2027-01-19T06:45:00+01:00", deadlineLabel:"19 Jan 2027, 6:45am Lagos", nigeria:true, solo:true, student:"students", themes:["social good","web"], required:"Current students", risk:"Gift cards sit beside the cash. Student status must be honest.", url:"https://devpost.com/hackathons", sample:true },
+  { id:"hackthefashion", name:"HackTheFashion", prizeCurrency:"USD", prize:5000, prizeType:"cash", deadline:"2027-01-22T00:45:00+01:00", deadlineLabel:"22 Jan 2027, 12:45am Lagos", nigeria:true, solo:true, student:"open", themes:["ai","fashion"], required:"Clothsy API for prize eligibility", risk:"Virtual Try On API was halted. Access is unconfirmed.", url:"https://devpost.com/hackathons", sample:true },
+  { id:"learn-ar", name:"Learn AR with SPECS", prizeCurrency:"USD", prize:2500, prizeType:"cash", deadline:"2027-01-25T23:59:00+01:00", deadlineLabel:"25 Jan 2027", nigeria:true, solo:true, student:"check", themes:["ar","education"], required:"Check official rules", risk:"Not joined yet. Confirm hardware needs first.", url:"https://devpost.com/hackathons", sample:true },
+  { id:"twilio", name:"Twilio Voice AI", prizeCurrency:"USD", prize:30000, prizeType:"cash headline", deadline:"2027-01-26T02:00:00+01:00", deadlineLabel:"26 Jan 2027, 2:00am Lagos", nigeria:true, solo:true, student:"open", themes:["voice ai","ai agents"], required:"Dialable Twilio number and a live call demo", risk:"Identity verification comes before any number purchase.", url:"https://devpost.com/hackathons", sample:true },
+  { id:"ventureforge", name:"VentureForge", prizeCurrency:"USD", prize:2000, prizeType:"credits", deadline:"2027-01-04T02:00:00+01:00", deadlineLabel:"4 Jan 2027, 2:00am Lagos", nigeria:true, solo:true, student:"check", themes:["ai","web"], required:"Momen platform", risk:"Headline is platform credit, not cash.", url:"https://devpost.com/hackathons", sample:true },
+  { id:"silicon-valley", name:"Silicon Valley Buildathon", prizeCurrency:"USD", prize:500, prizeType:"cash", deadline:"2026-12-29T05:45:00+01:00", deadlineLabel:"29 Dec 2026, 5:45am Lagos", nigeria:true, solo:true, student:"students", themes:["ai","education"], required:"Students above legal majority", risk:"Build and judging dates already passed. Late entry may not be judged.", url:"https://silicon-valley-buildathon.devpost.com/", sample:true },
 ];
 
 export function daysLeft(h, now = new Date()) {
   return Math.ceil((new Date(h.deadline) - now) / 86400000);
 }
-export function searchHackathons({ query = "", cashOnly = false, nigeriaOnly = false, soloOnly = false, withinDays = 0, now = new Date() } = {}) {
+export const state = { listings: null, source: { mode: "sample", fetchedAt: null, note: SAMPLE_NOTE } };
+export function currentListings(){ return state.listings || HACKATHONS; }
+export function searchHackathons({ query = "", cashOnly = false, nigeriaOnly = false, soloOnly = false, withinDays = 0, now = new Date() } = {}, listings = currentListings()) {
   const q = query.trim().toLowerCase();
-  return HACKATHONS.filter(h => {
+  return listings.filter(h => {
     if (cashOnly && !h.prizeType.startsWith("cash")) return false;
-    if (nigeriaOnly && !h.nigeria) return false;
-    if (soloOnly && !h.solo) return false;
+    if (nigeriaOnly && h.nigeria === false) return false;
+    if (soloOnly && h.solo === false) return false;
     if (withinDays && (daysLeft(h, now) < 0 || daysLeft(h, now) > withinDays)) return false;
-    if (q && !(h.name + " " + h.themes.join(" ")).toLowerCase().includes(q)) return false;
+    if (q && !(h.name + " " + (h.organization || "") + " " + h.themes.join(" ")).toLowerCase().includes(q)) return false;
     return true;
   }).sort((a,b) => new Date(a.deadline) - new Date(b.deadline))
-    .map(h => ({ ...h, prizeLabel: money(h.prize), daysLeft: daysLeft(h, now), sample: true }));
+    .map(h => ({ ...h, prizeLabel: money(h.prize, h.prizeCurrency), daysLeft: daysLeft(h, now), sample: h.sample === true }));
 }
 export function eligibility(h) {
   const flags = [];
   if (!h.prizeType.startsWith("cash")) flags.push("Prize is " + h.prizeType + ", not cash.");
+  if (h.prizeType === "cash headline") flags.push("Headline prize can mix cash with credits or other rewards. Check the prize breakdown.");
+  if (h.inviteOnly) flags.push("Invite only. " + (h.inviteNote || "You need an invitation to enter."));
+  if (h.nigeria === false) flags.push("Nigeria eligibility: excluded. " + (h.nigeriaNote || ""));
+  if (h.nigeria === "unknown") flags.push("Nigeria eligibility is not in the listing data. Confirm it in the official rules before building.");
+  if (h.solo === "unknown") flags.push("Team size is not in the listing data. Confirm solo entry in the rules.");
   if (h.student === "students") flags.push("Student gate. Confirm your status honestly.");
-  if (h.student === "check") flags.push("Eligibility not fully checked in sample data.");
-  flags.push(h.risk);
-  return { id: h.id, name: h.name, prize: h.prize, prizeCurrency: h.prizeCurrency, prizeLabel: money(h.prize), prizeType: h.prizeType, nigeria: h.nigeria, solo: h.solo, flags, verdict: h.prizeType.startsWith("cash") ? "Worth a closer look" : "Skip if you need cash" };
+  if (h.student === "check") flags.push("Student or age gate not in the listing data. Check the rules.");
+  if (h.risk) flags.push(h.risk);
+  const verdict = !h.prizeType.startsWith("cash") ? "Skip if you need cash"
+    : h.inviteOnly || h.nigeria === false ? "Skip unless the gate opens for you"
+    : "Worth a closer look, confirm eligibility first";
+  return { id: h.id, name: h.name, url: h.url, prize: h.prize, prizeCurrency: h.prizeCurrency, prizeLabel: money(h.prize, h.prizeCurrency), prizeType: h.prizeType, nigeria: h.nigeria, solo: h.solo, inviteOnly: !!h.inviteOnly, sample: h.sample === true, flags, verdict };
 }
 export function planEntry(h, now = new Date()) {
   const d = daysLeft(h, now);
-  return { id: h.id, name: h.name, prize: h.prize, prizeCurrency: h.prizeCurrency, prizeLabel: money(h.prize), prizeType: h.prizeType, daysLeft: d, steps: [
+  return { id: h.id, name: h.name, url: h.url, prize: h.prize, prizeCurrency: h.prizeCurrency, prizeLabel: money(h.prize, h.prizeCurrency), prizeType: h.prizeType, daysLeft: d, steps: [
     "Read the official rules and confirm Nigeria eligibility, team size and required technology.",
     "Pick one idea that fits the judging criteria and can be demoed in under three minutes.",
     "Build the smallest working version first, then polish the page and the story.",
@@ -47,27 +67,194 @@ export function planEntry(h, now = new Date()) {
   ], approval: "A human must approve before joining, agreeing to rules, or submitting." };
 }
 
+const MONTHS = { Jan:0, Feb:1, Mar:2, Apr:3, May:4, Jun:5, Jul:6, Aug:7, Sep:8, Oct:9, Nov:10, Dec:11 };
+export function parseDeadline(period) {
+  // Devpost shapes: "Nov 11, 2026 - Jan 11, 2027", "Dec 01 - 31, 2026", "Dec 08 - 29, 2026"
+  const parts = String(period || "").split(" - ");
+  if (parts.length < 2) return null;
+  const start = parts[0].trim(), end = parts[parts.length - 1].trim();
+  const grab = (t) => { const m = t.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})(?:,\s*(\d{4}))?/); return m ? { mon: MONTHS[m[1]], day: +m[2], year: m[3] ? +m[3] : null } : null; };
+  const s0 = grab(start); let e = grab(end);
+  if (!e) { const m = end.match(/^(\d{1,2})(?:,\s*(\d{4}))?$/); if (m && s0) e = { mon: s0.mon, day: +m[1], year: m[2] ? +m[2] : s0.year }; }
+  if (!e) return null;
+  if (!e.year) e.year = s0 && s0.year ? s0.year + (e.mon < s0.mon ? 1 : 0) : new Date().getUTCFullYear();
+  const d = new Date(Date.UTC(e.year, e.mon, e.day, 23, 59, 59));
+  const label = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return { deadline: d.toISOString(), deadlineLabel: label + " (Devpost closing date, check exact time)" };
+}
+export function normalizeDevpost(h) {
+  const url = /^https:\/\/[a-z0-9-]+\.devpost\.com\/?$/i.test(h.url || "") ? h.url : "https://devpost.com/hackathons";
+  const slug = (url.match(/https:\/\/([a-z0-9-]+)\.devpost\.com/i) || [])[1] || ("devpost-" + h.id);
+  const prizeMatch = String(h.prize_amount || "").match(/data-currency-value>([\d,]+)/);
+  const prize = prizeMatch ? parseInt(prizeMatch[1].replace(/,/g, ""), 10) : 0;
+  const cash = (h.prizes_counts && h.prizes_counts.cash) || 0;
+  const other = (h.prizes_counts && h.prizes_counts.other) || 0;
+  const dl = parseDeadline(h.submission_period_dates) || { deadline: new Date(Date.now() + 86400000).toISOString(), deadlineLabel: h.time_left_to_submission || "Check official page" };
+  const excluded = KNOWN_NIGERIA_EXCLUDED[slug];
+  return {
+    id: slug, name: String(h.title || "Untitled hackathon").trim(), organization: h.organization_name || "",
+    prizeCurrency: "USD", prize, prizeType: cash > 0 && prize > 0 ? (other > 0 ? "cash headline" : "cash") : "non cash",
+    deadline: dl.deadline, deadlineLabel: dl.deadlineLabel, timeLeftLabel: h.time_left_to_submission || "",
+    nigeria: excluded ? false : "unknown", nigeriaNote: excluded || "",
+    solo: "unknown", student: "check", inviteOnly: !!h.invite_only,
+    inviteNote: h.eligibility_requirement_invite_only_description || "",
+    themes: (h.themes || []).map(t => String(t.name || "").toLowerCase()),
+    required: "Check official rules for required technology and team size.",
+    risk: excluded ? excluded : "Confirm Nigeria eligibility in the official rules before building.", location: "Online",
+    registrations: h.registrations_count || 0, url, sample: false, source: "devpost",
+  };
+}
+export function slugify(t){ return String(t||"hackathon").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60) || "hackathon"; }
+function isoLabel(iso){ const d=new Date(iso); return isNaN(d) ? "Check official page" : d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}) + " (closing date, check exact time)"; }
+function baseListing(o){ return { prizeCurrency:"USD", prize:0, prizeType:"non cash", nigeria:"unknown", solo:"unknown", student:"check", inviteOnly:false, themes:[], required:"Check official rules for required technology and team size.", risk:"Confirm Nigeria eligibility in the official rules before building.", registrations:0, sample:false, location:"Online", organization:"", ...o }; }
+export function normalizeDoraHacks(h){
+  const uname = h.uname || h.slug || slugify(h.title || h.name);
+  const end = h.end_time || h.endTime || h.submission_end_time || h.deadline;
+  const deadline = typeof end === "number" ? new Date(end * (end < 1e12 ? 1000 : 1)).toISOString() : (end || new Date(Date.now()+86400000).toISOString());
+  const prize = Number(h.bonus_price || h.prize_pool || h.total_prize || 0) || 0;
+  const virtual = /virtual|online/i.test(h.participation_form || h.location || "Virtual");
+  return baseListing({ id:"dora-"+uname, name:String(h.title||h.name||"Untitled hackathon").trim(), organization:h.organizer_name||h.organization||"",
+    prize, prizeType: prize>0 ? "cash headline" : "non cash", deadline, deadlineLabel: isoLabel(deadline),
+    nigeria: virtual ? "unknown" : false, location: virtual ? "Online" : (h.participation_form||"In person"),
+    themes: [].concat(h.field||[], h.tags||[]).map(t=>String(t.name||t).toLowerCase()),
+    registrations: h.hackers_count||h.participants_count||0,
+    risk: virtual ? "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules." : "In person event. Confirm travel and Nigeria eligibility before building.",
+    url:"https://dorahacks.io/hackathon/"+uname, source:"dorahacks" });
+}
+export function normalizeUnstop(h){
+  const prizes = Array.isArray(h.prizes) ? h.prizes : [];
+  const cashPrizes = prizes.filter(x => Number(x.cash) > 0);
+  const currency = (cashPrizes[0] && cashPrizes[0].currencyCode) || "INR";
+  const prize = cashPrizes.filter(x => (x.currencyCode||currency) === currency).reduce((a,x)=>a+Number(x.cash||0),0);
+  const online = /online/i.test(h.region || "");
+  const deadline = h.end_date || new Date(Date.now()+86400000).toISOString();
+  const team = h.regnRequirements || {};
+  return baseListing({ id:"unstop-"+h.id, name:String(h.title||"Untitled hackathon").trim(),
+    organization:(h.organisation && h.organisation.name) || "", prize, prizeCurrency: currency,
+    prizeType: prize>0 ? "cash" : "non cash", deadline, deadlineLabel: isoLabel(deadline),
+    nigeria: online ? "unknown" : false, location: online ? "Online" : (h.region || "In person, India"),
+    solo: team.min_team_size === 1 || team.max_team_size === 1 ? true : "unknown",
+    themes: (h.skills||[]).map(x=>String(x.skill_name||x.skill||"").toLowerCase()).filter(Boolean).slice(0,6),
+    registrations: h.registerCount || h.reg_count || 0,
+    risk: online ? "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules." : "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+    url: /^https:\/\/unstop\.com\//.test(h.seo_url||"") ? h.seo_url : "https://unstop.com/hackathons", source:"unstop" });
+}
+// Rows already normalized by the hourly snapshot script (MLH, ETHGlobal, HackerEarth).
+export function normalizeGeneric(h){
+  return baseListing({ ...h, id: h.id || (h.source+"-"+slugify(h.name)), deadlineLabel: h.deadlineLabel || isoLabel(h.deadline), sample:false });
+}
+export function dedupeListings(listings){
+  const byKey = new Map();
+  for (const h of listings) {
+    const titleKey = slugify(h.name).split("-").filter(w => !/^(19|20)\d\d$/.test(w) && w !== "hackathon" && w !== "hack").join("-");
+    const key = titleKey + "|" + String(h.deadline||"").slice(0,10);
+    const prev = byKey.get(key);
+    if (!prev) { byKey.set(key, { ...h, sources:[h.source] }); continue; }
+    const richer = (h.prize||0) > (prev.prize||0) || (h.registrations||0) > (prev.registrations||0) ? h : prev;
+    byKey.set(key, { ...richer, sources:[...new Set([...(prev.sources||[prev.source]), h.source])] });
+  }
+  return [...byKey.values()].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+}
+async function fetchJson(url, fetchFn, timeoutMs = 9000) {
+  const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
+  try {
+    const r = await fetchFn(url, { headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined });
+    if (!r || !r.ok) throw new Error("HTTP " + (r && r.status));
+    return await r.json();
+  } finally { if (timer) clearTimeout(timer); }
+}
+export async function fetchLiveListings(fetchFn = fetch) {
+  const perSource = {};
+  const jobs = [
+    ["devpost", async () => {
+      const first = await fetchJson(DEVPOST_API, fetchFn);
+      let rows = Array.isArray(first.hackathons) ? first.hackathons : [];
+      const total = (first.meta && first.meta.total_count) || rows.length;
+      for (let page = 2; rows.length < total && page <= 4; page++) {
+        const next = await fetchJson(DEVPOST_API + "&page=" + page, fetchFn);
+        if (!Array.isArray(next.hackathons) || !next.hackathons.length) break;
+        rows = rows.concat(next.hackathons);
+      }
+      if (!rows.length) throw new Error("no listings");
+      return rows.map(normalizeDevpost);
+    }],
+    ["dorahacks", async () => {
+      const rows = [];
+      for (const url of [DORAHACKS_API, DORAHACKS_UPCOMING_API]) {
+        const data = await fetchJson(url, fetchFn);
+        const list = data.results || data.data || data.hackathons || [];
+        if (Array.isArray(list)) rows.push(...list);
+      }
+      const out = rows.filter(h => h.uname || h.slug).map(normalizeDoraHacks);
+      if (!out.length) throw new Error("no listings");
+      return out;
+    }],
+    ["unstop", async () => {
+      const data = await fetchJson(UNSTOP_API, fetchFn);
+      const rows = (data.data && data.data.data) || [];
+      if (!rows.length) throw new Error("no listings");
+      return rows.map(normalizeUnstop);
+    }],
+  ];
+  const settled = await Promise.allSettled(jobs.map(([,fn]) => fn()));
+  let listings = [];
+  settled.forEach((r,i) => { const name = jobs[i][0];
+    if (r.status === "fulfilled") { perSource[name] = { ok:true, count:r.value.length }; listings = listings.concat(r.value); }
+    else perSource[name] = { ok:false, error:String(r.reason && r.reason.message || r.reason) };
+  });
+  // Snapshot carries MLH, ETHGlobal and HackerEarth, which have no browser friendly API.
+  let snap = null;
+  try {
+    snap = await fetchJson(new URL("live.json", import.meta.url).href, fetchFn);
+    const snapRows = [].concat((snap.listings||[]).map(normalizeGeneric),
+      listings.length ? [] : (snap.hackathons||[]).map(normalizeDevpost));
+    if (snapRows.length) { listings = listings.concat(snapRows);
+      perSource.snapshot = { ok:true, count:snapRows.length, fetchedAt:snap.fetchedAt||null }; }
+  } catch (e) { perSource.snapshot = { ok:false, error:String(e.message||e) }; }
+  if (listings.length) {
+    const deduped = dedupeListings(listings);
+    const liveCount = ["devpost","dorahacks","unstop"].filter(k => perSource[k] && perSource[k].ok).length;
+    return { listings: deduped, source: { mode: liveCount ? "live" : "snapshot", fetchedAt: new Date().toISOString(), note: LIVE_NOTE, total: deduped.length, perSource } };
+  }
+  return { listings: HACKATHONS, source: { mode: "sample", fetchedAt: null, note: SAMPLE_NOTE, perSource } };
+}
+let livePromise = null, liveAt = 0;
+export function ensureLive(fetchFn) {
+  if (typeof window === "undefined" && !fetchFn) return Promise.resolve(state.source);
+  if (livePromise && Date.now() - liveAt < 10 * 60 * 1000) return livePromise;
+  liveAt = Date.now();
+  livePromise = fetchLiveListings(fetchFn).then(({ listings, source }) => {
+    state.listings = listings; state.source = source;
+    if (typeof document !== "undefined") render();
+    return source;
+  });
+  return livePromise;
+}
+export function findListing(id) { return currentListings().find(x => x.id === id) || HACKATHONS.find(x => x.id === id); }
+
 const approvals = [];
 export const App = { page: {
-  search: (args) => ({ ok:true, sampleNote: SAMPLE_NOTE, results: searchHackathons(args || {}) }),
-  filterEligibility: (args) => ({ ok:true, sampleNote: SAMPLE_NOTE, results: searchHackathons(args || {}).map(eligibility) }),
-  plan: (args) => { const h = HACKATHONS.find(x => x.id === (args||{}).id); return h ? { ok:true, ...planEntry(h) } : { ok:false, reason:"Unknown hackathon id. Search first and use an id from the results.", field:"id" }; },
-  requestJoinApproval: (args) => { const h = HACKATHONS.find(x => x.id === (args||{}).id);
-    if (!h) return { ok:false, reason:"Unknown hackathon id.", field:"id" };
+  search: async (args) => { await ensureLive(); return { ok:true, source: state.source, note: state.source.note, results: searchHackathons(args || {}) }; },
+  filterEligibility: async (args) => { await ensureLive(); return { ok:true, source: state.source, note: state.source.note, results: searchHackathons(args || {}).map(eligibility) }; },
+  plan: async (args) => { await ensureLive(); const h = findListing((args||{}).id); return h ? { ok:true, source: state.source, ...planEntry(h) } : { ok:false, reason:"Unknown hackathon id. Search first and use an id from the results.", field:"id" }; },
+  requestJoinApproval: (args) => { const h = findListing((args||{}).id);
+    if (!h) return { ok:false, reason:"Unknown hackathon id. Search first and use an id from the results.", field:"id" };
     const rec = { id: h.id, name: h.name, status:"approval requested, nothing joined", at: new Date().toISOString() };
     approvals.push(rec); if (typeof document !== "undefined") renderApproval(rec);
     return { ok:true, ...rec, note:"Demo store only. No registration, no rules agreed, no submission." }; },
-  checkJoin: (args) => { const h = HACKATHONS.find(x => x.id === (args||{}).id);
-    return h ? { ok:true, name:h.name } : { ok:false, reason:"Unknown hackathon id.", field:"id" }; },
-  catalogIds: () => HACKATHONS.map(h => h.id),
+  checkJoin: (args) => { const h = findListing((args||{}).id);
+    return h ? { ok:true, name:h.name } : { ok:false, reason:"Unknown hackathon id. Search first and use an id from the results.", field:"id" }; },
+  catalogIds: () => currentListings().map(h => h.id),
 }};
 
-export function money(n){ return "$" + n.toLocaleString("en-US") + " USD"; }
+export function money(n, currency = "USD"){ const sym = { USD:"$", INR:"\u20B9", EUR:"\u20AC", GBP:"\u00A3" }[currency] || ""; return sym + Number(n||0).toLocaleString("en-US") + " " + currency; }
 function renderApproval(rec){
   const el = document.querySelector("#approval-status");
   if (el) el.textContent = "Approval requested for " + rec.name + ". Nothing has been joined. A human decides next.";
 }
 function render(){
+  if (!document.querySelector("#search")) return;
   const q = document.querySelector("#search").value;
   const cash = document.querySelector("#f-cash").checked;
   const ng = document.querySelector("#f-nigeria").checked;
@@ -75,31 +262,37 @@ function render(){
   const soon = document.querySelector("#f-soon").checked;
   const results = searchHackathons({ query:q, cashOnly:cash, nigeriaOnly:ng, soloOnly:solo, withinDays: soon ? 30 : 0 });
   const list = document.querySelector("#results");
-  list.innerHTML = results.length ? "" : "<p class='empty'>No sample listings match. Loosen one filter.</p>";
+  list.innerHTML = results.length ? "" : "<p class='empty'>No listings match. Loosen one filter.</p>";
   for (const h of results){
     const card = document.createElement("article"); card.className = "card";
-    card.innerHTML = `<div class="card-top"><h3></h3><span class="badge ${h.prizeType.startsWith("cash") ? "cash" : "credit"}">${h.prizeType.startsWith("cash") ? "Cash" : "Credits"}</span></div>
+    card.innerHTML = `<div class="card-top"><h3></h3><span class="badge ${h.prizeType.startsWith("cash") ? "cash" : "credit"}">${h.prizeType.startsWith("cash") ? "Cash" : "Non cash"}</span></div>
       <p class="prize">${money(h.prize)} <span>${h.prizeType}</span></p>
       <p class="meta">Closes ${h.deadlineLabel} · ${h.daysLeft} days left</p>
       <p class="meta">Needs: ${h.required}</p>
+      <p class="meta">${h.nigeria === false ? "Nigeria: excluded, see risk" : h.nigeria === "unknown" ? "Nigeria: confirm in official rules" : "Nigeria eligible in sample data"}${h.inviteOnly ? " · Invite only" : ""}${h.registrations ? " · " + h.registrations.toLocaleString("en-US") + " registered" : ""}</p>
+      <p class="meta">${h.location || "Online"} · Source: ${(h.sources||[h.source||"sample"]).join(", ")}</p>
+      <p class="meta"><a href="${h.url}" target="_blank" rel="noopener">Official page</a></p>
       <p class="risk">${h.risk}</p>
       <div class="card-actions"><button type="button" data-plan="${h.id}">Build plan</button>
       <button type="button" class="primary" data-join="${h.id}">Request join approval</button></div>`;
     card.querySelector("h3").textContent = h.name;
     list.append(card);
   }
-  document.querySelector("#count").textContent = results.length + " sample listings, soonest first";
+  const srcLabel = state.source.mode === "live" ? "live listings, Devpost, DoraHacks, Unstop and snapshot sources merged" : state.source.mode === "snapshot" ? "snapshot listings" : "sample listings (live data unavailable)";
+  document.querySelector("#count").textContent = results.length + " " + srcLabel + ", soonest first";
+  const status = document.querySelector("#data-status");
+  if (status) status.textContent = state.source.note + (state.source.fetchedAt ? " Fetched " + new Date(state.source.fetchedAt).toLocaleString("en-GB", { timeZone: "Africa/Lagos" }) + " Lagos time." : "");
   list.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => showPlan(b.dataset.plan)));
   list.querySelectorAll("[data-join]").forEach(b => b.addEventListener("click", () => confirmJoin(b.dataset.join)));
 }
 function showPlan(id){
-  const h = HACKATHONS.find(x => x.id === id); const p = planEntry(h);
+  const h = findListing(id); if (!h) return; const p = planEntry(h);
   const el = document.querySelector("#plan");
   el.innerHTML = `<h3>Plan for ${h.name}</h3><p>${p.daysLeft} days left. ${p.approval}</p><ol>${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;
   el.scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
 function confirmJoin(id){
-  const h = HACKATHONS.find(x => x.id === id);
+  const h = findListing(id); if (!h) return;
   const dlg = document.querySelector("#join-dialog");
   document.querySelector("#join-text").textContent = "Request approval to join " + h.name + "? This records a request in a demo store only. It does not register you, agree to rules, or submit anything.";
   dlg.showModal();
@@ -109,6 +302,7 @@ function confirmJoin(id){
 if (typeof document !== "undefined"){
   document.addEventListener("DOMContentLoaded", () => {
     render();
+    ensureLive();
     ["#search","#f-cash","#f-nigeria","#f-solo","#f-soon"].forEach(s =>
       document.querySelector(s).addEventListener("input", render));
     document.querySelector("#find-btn").addEventListener("click", () =>

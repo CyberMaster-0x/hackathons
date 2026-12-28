@@ -23,14 +23,14 @@
         <button id="find-btn" class="primary" type="button">Find my hackathons</button>
         <button id="how-btn" type="button">How it works</button>
       </div>
-      <p class="sample-note">Sample data checked 28 December 2026. Verify prize, deadline and eligibility on the official page before you join. Live checking is not claimed yet.</p>
+      <p class="sample-note" id="data-status" role="status">Loading live listings from Devpost, DoraHacks, Unstop, MLH, ETHGlobal and HackerEarth. If live data cannot load, an hourly snapshot or clearly labelled sample data is shown instead.</p>
     </div>
     <div class="panel" aria-label="Shortlist preview">
       <p class="panel-title">Soonest cash match</p>
       <p class="panel-name">Open Agentic Web Challenge</p>
       <p class="panel-meta">$15,000 cash · closes 12 Jan 2027, 8:59am Lagos</p>
       <p class="panel-flag">Needs a live agentic website that passes conformance checks.</p>
-      <p class="panel-flag warn">VentureForge headline is credit, not cash. Flagged and filtered out.</p>
+      <p class="panel-flag warn">Headline prizes can mix cash with credits. The finder flags them before you build.</p>
     </div>
   </section>
 
@@ -53,8 +53,8 @@
   <section id="how" class="how">
     <h2>How it works</h2>
     <ol>
-      <li><strong>Finder</strong> takes your skills, country and deadline window, then searches the sample set.</li>
-      <li><strong>Eligibility</strong> flags credit prizes, student gates, required technology and late entry risks.</li>
+      <li><strong>Finder</strong> takes your skills, country and deadline window, then searches live listings merged from Devpost, DoraHacks, Unstop, MLH, ETHGlobal and HackerEarth, deduplicated.</li>
+      <li><strong>Eligibility</strong> flags non cash headline prizes, invite only gates, known Nigeria exclusions, and anything Devpost listing data does not carry, like country eligibility and team size.</li>
       <li><strong>Planner</strong> ranks soonest first and writes a build plan to the deadline.</li>
       <li><strong>You approve.</strong> Joining, agreeing to rules and submitting always wait for a human.</li>
     </ol>
@@ -78,7 +78,7 @@
     </div>
   </section>
 </main>
-<footer>Built by <a href="https://www.linkedin.com/in/-josepholaniyi/">Joseph Olaniyi</a> · Sample data, verify before joining · AI assisted build, disclosed for the Open Agentic Web Challenge</footer>
+<footer>Built by <a href="https://www.linkedin.com/in/-josepholaniyi/">Joseph Olaniyi</a> · Live multi source data, verify eligibility before joining · AI assisted build, disclosed for the Open Agentic Web Challenge</footer>
 
 <dialog id="join-dialog" aria-labelledby="join-title">
   <h2 id="join-title">Approval gate</h2>
