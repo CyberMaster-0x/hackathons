@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hackathon Finder Agent. Find cash hackathons you can enter from Nigeria, with eligibility flags and a human approval gate before joining.">
+<title>Hackathon Finder Agent</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Hackathon <span>Finder</span></a>
+  <nav aria-label="Main"><a href="#results-heading">Shortlist</a><a href="#how">How it works</a><a href="#assistant">Ask the agent</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Find hackathons worth your time.</h1>
+      <p class="lede">Cash or credits, Nigeria eligibility, student gates and real deadlines in Lagos time. The agent shortlists. You approve before anything is joined.</p>
+      <div class="hero-actions">
+        <button id="find-btn" class="primary" type="button">Find my hackathons</button>
+        <button id="how-btn" type="button">How it works</button>
+      </div>
+      <p class="sample-note">Sample data checked 28 December 2026. Verify prize, deadline and eligibility on the official page before you join. Live checking is not claimed yet.</p>
+    </div>
+    <div class="panel" aria-label="Shortlist preview">
+      <p class="panel-title">Soonest cash match</p>
+      <p class="panel-name">Open Agentic Web Challenge</p>
+      <p class="panel-meta">$15,000 cash · closes 12 Jan 2027, 8:59am Lagos</p>
+      <p class="panel-flag">Needs a live agentic website that passes conformance checks.</p>
+      <p class="panel-flag warn">VentureForge headline is credit, not cash. Flagged and filtered out.</p>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Filters">
+    <label class="search">Search themes or names
+      <input id="search" type="search" placeholder="Try ai agents, voice, fashion">
+    </label>
+    <label><input id="f-nigeria" type="checkbox" checked> Nigeria eligible</label>
+    <label><input id="f-cash" type="checkbox" checked> Cash only</label>
+    <label><input id="f-solo" type="checkbox"> Solo friendly</label>
+    <label><input id="f-soon" type="checkbox"> Closing within 30 days</label>
+  </section>
+
+  <h2 id="results-heading">Shortlist</h2>
+  <p id="count" role="status"></p>
+  <div id="results" class="grid"></div>
+  <p id="approval-status" role="status"></p>
+  <section id="plan" class="plan" aria-live="polite"></section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Finder</strong> takes your skills, country and deadline window, then searches the sample set.</li>
+      <li><strong>Eligibility</strong> flags credit prizes, student gates, required technology and late entry risks.</li>
+      <li><strong>Planner</strong> ranks soonest first and writes a build plan to the deadline.</li>
+      <li><strong>You approve.</strong> Joining, agreeing to rules and submitting always wait for a human.</li>
+    </ol>
+    <p>Other agents can call this site through its public manifest at <a href="agent-manifest.json">agent-manifest.json</a>. The network runs in the visitor browser with their own model key. No key is stored on this site.</p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Hackathon Finder</h2>
+    <p>Try: find cash hackathons from Nigeria closing soon that fit AI agents. Your messages go to the model provider you choose below. Anything irreversible asks you first.</p>
+    <p id="assistant-status" role="status">Connecting the assistant. If this message stays, use the filters above.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-tools">
+        <div data-ns-slot="agents"></div>
+        <details class="assistant-settings">
+          <summary>AI model settings</summary>
+          <div data-ns-slot="settings"></div>
+        </details>
+      </div>
+      <div data-ns-slot="chat"></div>
+    </div>
+  </section>
+</main>
+<footer>Built by <a href="https://www.linkedin.com/in/-josepholaniyi/">Joseph Olaniyi</a> · Sample data, verify before joining · AI assisted build, disclosed for the Open Agentic Web Challenge</footer>
+
+<dialog id="join-dialog" aria-labelledby="join-title">
+  <h2 id="join-title">Approval gate</h2>
+  <p id="join-text"></p>
+  <div class="dialog-actions">
+    <button id="join-cancel" type="button">Not now</button>
+    <button id="join-confirm" class="primary" type="button">Request approval</button>
+  </div>
+</dialog>
+</body>
+</html>

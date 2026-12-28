@@ -1,0 +1,80 @@
+{
+  "brand": "Hackathon Finder Agent",
+  "networks": [
+    {
+      "name": "hackathon_finder",
+      "front_man": "finder",
+      "hocon": "./hackathon_finder.network.json",
+      "description": "Find cash hackathons you can enter from Nigeria, check eligibility flags, plan your entry, and request human approval before joining. Sample data checked 28 December 2026.",
+      "tags": [
+        "agentified-website",
+        "hackathons",
+        "eligibility"
+      ],
+      "sample_queries": [
+        "Find cash hackathons I can enter from Nigeria, closing soon, that fit AI agents and cybersecurity.",
+        "Which of these prizes are credits, not cash?",
+        "Plan my entry for the Open Agentic Web Challenge.",
+        "Request approval to join Cosmo Hacks."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Page local actions only, with visitor confirmation before the irreversible join approval request."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hackathon_finder",
+    "front_man": "finder",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hackathon_finder",
+        "front_man": "finder",
+        "aliases": [
+          "hackathon_finder",
+          "finder"
+        ],
+        "url": "hackathon_finder"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_hackathons",
+      "filter_eligibility",
+      "plan_entry",
+      "request_join_approval"
+    ]
+  }
+}

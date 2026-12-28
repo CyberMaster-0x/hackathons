@@ -1,0 +1,47 @@
+# Hackathon Finder Agent
+
+An agentic website for the Open Agentic Web Challenge. A person, or another agent, asks for cash hackathons they can enter from Nigeria. Three agents search, check eligibility and plan the entry. Joining always waits for human approval.
+
+Live site: https://cybermaster-0x.github.io/hackathons/hackathon-finder/
+
+Manifest: https://cybermaster-0x.github.io/hackathons/hackathon-finder/agent-manifest.json
+
+Built by Joseph Olaniyi. Design first in Figma, clean product UI. AI assisted build, disclosed.
+
+## Honest scope
+
+Sample data checked 28 December 2026, drawn from hackathons already tracked for the builder. Live Devpost checking is not claimed and does not run yet. Every listing must be verified on its official page before joining. The join action records an approval request in a demo store only. It never registers anyone, agrees to rules, or submits.
+
+## The three agents
+
+1. Finder, the front agent. Takes the request, delegates, returns the shortlist soonest first.
+2. Eligibility. Flags credit prizes, student gates, required technology and late entry risks.
+3. Planner. Ranks by deadline, cash and fit, writes the build plan, requests approval before any join.
+
+## Grounded actions
+
+- `website_search_hackathons` searches the sample set by theme, cash only, Nigeria, solo and days left.
+- `website_filter_eligibility` returns flags and a plain verdict per listing.
+- `website_plan_entry` builds a dated entry plan for one listing.
+- `website_request_join_approval` is marked irreversible, so the browser asks first. Demo store only.
+
+## Open Agentic Web fit
+
+Public `agent-manifest.json` at the site base, one network named `hackathon_finder`, front agent `finder`, resolved network file with no substitutions, browser runtime with bring your own key, closed peer policy, no API keys in published files, consent before the irreversible action. The runtime and bridge come from the official agentic web example under Apache 2.0. See `RUNTIME_LICENSE.txt` and `runtime/LICENSE.txt`.
+
+## Run locally
+
+Serve the folder over HTTP so the manifest and network load with CORS, for example `npx serve .` then open the printed address. The filters work without a model key. The assistant needs the visitor key in AI model settings.
+
+## Tests
+
+`node tests/logic.test.mjs` covers cash filtering, ordering, eligibility flags, the approval gate, manifest shape, network references and a secret scan of published files.
+
+## Demo script, under three minutes
+
+1. Ask for cash hackathons from Nigeria closing soon that fit AI agents.
+2. Show VentureForge rejected because the headline is credit, not cash.
+3. Show the Open Agentic Web Challenge ranked with deadline, days left and risk.
+4. Open its build plan.
+5. Click request join approval and show the human gate stopping the agent.
+6. Show `agent-manifest.json` so other agents can call `hackathon_finder` as a peer.

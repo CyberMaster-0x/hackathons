@@ -1,0 +1,4 @@
+{
+  "networks": [{ "name": "hackathon_finder" }],
+  "actions": { "version": 1, "module": "./bridge-actions.js" }
+}

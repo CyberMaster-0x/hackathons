@@ -1,0 +1,70 @@
+// Mounts the Open Agentic browser runtime in the assistant section.
+import { App } from "./app.js";
+import { ChatFollow } from "./chat-follow.js";
+
+export class AssistantMount {
+  static GREETING = "Tell me your skills, country and how soon you want to build. I search the sample set, flag credit prizes and student gates, and plan your entry. Joining always waits for your approval.";
+
+  static async start() {
+    const status = document.querySelector("#assistant-status");
+    const siteBase = new URL("./", import.meta.url).href;
+    try {
+      const { boot } = await import("./runtime/index.js");
+      const booted = await boot("#agent-app", {
+        originUrl: siteBase,
+        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+      });
+      AssistantMount.engine = booted.engine;
+      AssistantMount.defaultReview = booted.engine.onActionConfirm;
+      booted.engine.onActionConfirm = AssistantMount.review;
+      ChatFollow.start(document.querySelector("#agent-app"));
+      const needsKey = !booted.engine.mockLLM && !booted.engine.publisherFundedLLM
+        && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
+      status.textContent = needsKey
+        ? "Assistant needs your AI provider key. Add it in AI model settings below. The filters above work without a key."
+        : "Assistant connected to this page.";
+      if (!needsKey) {
+        const first = document.querySelector("#ns-msgs .ns-msg.bot");
+        if (first) first.textContent = AssistantMount.GREETING;
+      }
+      return booted.engine;
+    } catch (error) {
+      status.textContent = "The assistant could not load. The filters above still work.";
+      console.error("Assistant startup failed", error);
+      return null;
+    }
+  }
+
+  // Own confirmation words for the join approval gate. Everything else uses the runtime dialog.
+  static async review(items) {
+    const own = items.length === 1 && items[0].action === "request_join_approval"
+      && items[0].origin === new URL(document.URL).origin;
+    if (!own) return AssistantMount.defaultReview(items);
+    const check = App.page.checkJoin(items[0].arguments || {});
+    if (!check.ok) throw new Error(check.reason);
+    return new Promise((resolve) => {
+      const dialog = document.createElement("dialog");
+      dialog.setAttribute("aria-labelledby", "join-review-title");
+      const heading = document.createElement("h2");
+      heading.id = "join-review-title";
+      heading.textContent = "Request approval to join " + check.name + "?";
+      const sentence = document.createElement("p");
+      sentence.textContent = "This records a request in a demo store only. It does not register you, agree to rules, or submit anything. A human decides next.";
+      const confirm = document.createElement("button");
+      confirm.textContent = "Request approval";
+      confirm.className = "primary";
+      confirm.addEventListener("click", () => dialog.close("confirm"));
+      const decline = document.createElement("button");
+      decline.textContent = "Do not request";
+      decline.addEventListener("click", () => dialog.close("decline"));
+      dialog.append(heading, sentence, decline, confirm);
+      dialog.addEventListener("close", () => { dialog.remove(); resolve(dialog.returnValue === "confirm"); });
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
+}
+
+if (typeof window !== "undefined") {
+  await AssistantMount.start();
+}
