@@ -110,11 +110,10 @@ const liveSample = await fetchLiveListings(stub(async () => { throw new Error("b
 check("fetch sample fallback labelled", () => { assert.equal(liveSample.source.mode, "sample"); assert.match(liveSample.source.note, /Sample data/); assert.ok(liveSample.listings.every(h => h.sample)); });
 check("seeded snapshot has real listings", () => {
   const snap = JSON.parse(read2(new URL("../live.json", import.meta.url), "utf8"));
-  assert.ok(snap.hackathons.length >= 20);
-  const names = snap.hackathons.map(h => h.title);
+  assert.ok(snap.listings.length >= 100);
+  const names = snap.listings.map(h => h.name);
   assert.ok(names.includes("Open Agentic Web Challenge") && names.includes("Twilio Voice AI Hackathon"));
-  const norm = snap.hackathons.map(normalizeDevpost);
-  assert.ok(norm.every(h => h.deadline && h.url.startsWith("https://")));
+  assert.ok(snap.listings.every(h => h.deadline && h.url.startsWith("https://")));
 });
 console.log("live tests done, total " + passed + " checks");
 
@@ -142,7 +141,7 @@ check("dedupe across sources", () => {
 check("seeded snapshot multi source", () => {
   const snap = JSON.parse(read2(new URL("../live.json", import.meta.url), "utf8"));
   const sources = new Set(snap.listings.map(x => x.source));
-  assert.ok(sources.has("unstop") && sources.has("ethglobal"));
-  assert.ok(snap.hackathons.length >= 20);
+  for (const src of ["devpost","dorahacks","unstop","mlh","ethglobal","hackerearth"]) assert.ok(sources.has(src), src);
+  assert.ok(snap.listings.length >= 100);
 });
 console.log("multi source tests done, total " + passed + " checks");

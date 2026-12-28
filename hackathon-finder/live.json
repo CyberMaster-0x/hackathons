@@ -1,678 +1,4456 @@
 {
- "fetchedAt": "2026-12-28T14:28:00Z",
- "source": "Seeded 28 Dec 2026 from live Devpost and Unstop fetches plus ETHGlobal upcoming list. Hourly GitHub Actions refresh replaces this with the full multi source set: Devpost, DoraHacks, Unstop, MLH, ETHGlobal, HackerEarth.",
- "total": 20,
- "hackathons": [
-  {
-   "id": 32026,
-   "title": "Open Agentic Web Challenge",
-   "url": "https://cognizant-agenticweb.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "14 days left",
-   "submission_period_dates": "Nov 11, 2026 - Jan 11, 2027",
-   "themes": [
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Web"
-    },
-    {
-     "name": "Social Good"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>10,000</span>",
-   "prizes_counts": {
-    "cash": 3,
-    "other": 1
-   },
-   "registrations_count": 10138,
-   "organization_name": "Cognizant",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
+ "fetchedAt": "2026-12-28T14:51:25.305Z",
+ "source": "Multi source snapshot: Devpost, DoraHacks, Unstop, MLH, ETHGlobal, HackerEarth",
+ "perSource": {
+  "devpost": {
+   "ok": true,
+   "count": 74
   },
-  {
-   "id": 31893,
-   "title": "Twilio Voice AI Hackathon",
-   "url": "https://twilio.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "28 days left",
-   "submission_period_dates": "Dec 01, 2026 - Jan 25, 2027",
-   "themes": [
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Communication"
-    },
-    {
-     "name": "Voice skills"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>30,000</span>",
-   "prizes_counts": {
-    "cash": 5,
-    "other": 0
-   },
-   "registrations_count": 9083,
-   "organization_name": "Twilio",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
+  "dorahacks": {
+   "ok": true,
+   "count": 8
   },
-  {
-   "id": 31571,
-   "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
-   "url": "https://cloud9.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "15 days left",
-   "submission_period_dates": "Nov 17, 2026 - Jan 12, 2027",
-   "themes": [
-    {
-     "name": "Databases"
-    },
-    {
-     "name": "Gaming"
-    },
-    {
-     "name": "Machine Learning/AI"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>25,000</span>",
-   "prizes_counts": {
-    "cash": 7,
-    "other": 0
-   },
-   "registrations_count": 6554,
-   "organization_name": "Cloud9",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
+  "unstop": {
+   "ok": true,
+   "count": 50
   },
-  {
-   "id": 30455,
-   "title": "Cosmo Hacks 2026",
-   "url": "https://cosmohacks.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "21 days left",
-   "submission_period_dates": "Dec 19, 2026 - Jan 18, 2027",
-   "themes": [
-    {
-     "name": "Beginner Friendly"
-    },
-    {
-     "name": "Open Ended"
-    },
-    {
-     "name": "Education"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>1,700</span>",
-   "prizes_counts": {
-    "cash": 1,
-    "other": 0
-   },
-   "registrations_count": 4803,
-   "organization_name": "Cosmo Hacks",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
+  "ethglobal": {
+   "ok": true,
+   "count": 4
   },
-  {
-   "id": 31886,
-   "title": "Build with AI - PICO Space Program",
-   "url": "https://pico-space-program.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "about 1 month left",
-   "submission_period_dates": "Nov 18, 2026 - Feb 01, 2027",
-   "themes": [
-    {
-     "name": "AR/VR"
-    },
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Web"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>66,000</span>",
-   "prizes_counts": {
-    "cash": 31,
-    "other": 0
-   },
-   "registrations_count": 2258,
-   "organization_name": "XR Bootcamp",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
+  "mlh": {
+   "ok": true,
+   "count": 24
   },
-  {
-   "id": 32197,
-   "title": "Nebius AI Builder Hackathon",
-   "url": "https://nebiusaibuilderhackathon.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "2 months left",
-   "submission_period_dates": "Dec 18, 2026 - Mar 11, 2027",
-   "themes": [
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Beginner Friendly"
-    },
-    {
-     "name": "Robotic Process Automation"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>50,000</span>",
-   "prizes_counts": {
-    "cash": 4,
-    "other": 2
-   },
-   "registrations_count": 2866,
-   "organization_name": "nebius",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32231,
-   "title": "Zyrelyx Global AI Hackathon",
-   "url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "3 days left",
-   "submission_period_dates": "Dec 01 - 31, 2026",
-   "themes": [
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Open Ended"
-    },
-    {
-     "name": "Web"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>15,000</span>",
-   "prizes_counts": {
-    "cash": 3,
-    "other": 0
-   },
-   "registrations_count": 1621,
-   "organization_name": "Zyrelyx",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 30740,
-   "title": "Code for Humanity",
-   "url": "https://code-for-humanity.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "18 days left",
-   "submission_period_dates": "Jul 16, 2026 - Jan 15, 2027",
-   "themes": [
-    {
-     "name": "Education"
-    },
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Web"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>0</span>",
-   "prizes_counts": {
-    "cash": 0,
-    "other": 5
-   },
-   "registrations_count": 1369,
-   "organization_name": "nill",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32103,
-   "title": "Syntax Hacks 2026",
-   "url": "https://syntax-hacks-2026.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "20 days left",
-   "submission_period_dates": "Dec 14, 2026 - Jan 17, 2027",
-   "themes": [
-    {
-     "name": "Open Ended"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>0</span>",
-   "prizes_counts": {
-    "cash": 0,
-    "other": 21
-   },
-   "registrations_count": 1242,
-   "organization_name": "Syntax Hacks Team",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32423,
-   "title": "Learn AR with SPECS",
-   "url": "https://learn-specs.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "28 days left",
-   "submission_period_dates": "Dec 22, 2026 - Jan 25, 2027",
-   "themes": [
-    {
-     "name": "AR/VR"
-    },
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Design"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>2,500</span>",
-   "prizes_counts": {
-    "cash": 3,
-    "other": 0
-   },
-   "registrations_count": 608,
-   "organization_name": "Devpost",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32228,
-   "title": "ConstructEd 2026",
-   "url": "https://constructed-2026.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "about 15 hours left",
-   "submission_period_dates": "Dec 08 - 29, 2026",
-   "themes": [
-    {
-     "name": "Education"
-    },
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Open Ended"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>500</span>",
-   "prizes_counts": {
-    "cash": 3,
-    "other": 0
-   },
-   "registrations_count": 964,
-   "organization_name": "LeapOn",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32230,
-   "title": "HackTheFashion Global'26",
-   "url": "https://hackthefashion-global-26.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "24 days left",
-   "submission_period_dates": "Dec 08, 2026 - Jan 21, 2027",
-   "themes": [
-    {
-     "name": "AR/VR"
-    },
-    {
-     "name": "Beginner Friendly"
-    },
-    {
-     "name": "Machine Learning/AI"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>5,000</span>",
-   "prizes_counts": {
-    "cash": 3,
-    "other": 0
-   },
-   "registrations_count": 901,
-   "organization_name": "AI SKILLS LAB KIET",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32060,
-   "title": "Silicon Valley Buildathon",
-   "url": "https://silicon-valley-buildathon.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "about 14 hours left",
-   "submission_period_dates": "Nov 08 - Dec 28, 2026",
-   "themes": [
-    {
-     "name": "Open Ended"
-    },
-    {
-     "name": "Beginner Friendly"
-    },
-    {
-     "name": "Low/No Code"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>500</span>",
-   "prizes_counts": {
-    "cash": 1,
-    "other": 9
-   },
-   "registrations_count": 844,
-   "organization_name": "Silicon Hacks Team",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 31905,
-   "title": "Teens in AI Global Challenge 2027",
-   "url": "https://teens-in-ai.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "about 2 months left",
-   "submission_period_dates": "Nov 15, 2026 - Feb 15, 2027",
-   "themes": [
-    {
-     "name": "Databases"
-    },
-    {
-     "name": "Web"
-    },
-    {
-     "name": "Beginner Friendly"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>0</span>",
-   "prizes_counts": {
-    "cash": 0,
-    "other": 10
-   },
-   "registrations_count": 697,
-   "organization_name": "Teens in AI",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 30764,
-   "title": "Syntax Summit",
-   "url": "https://syntax-summit.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "17 days left",
-   "submission_period_dates": "Jul 18, 2026 - Jan 14, 2027",
-   "themes": [
-    {
-     "name": "DevOps"
-    },
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Robotic Process Automation"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>0</span>",
-   "prizes_counts": {
-    "cash": 0,
-    "other": 6
-   },
-   "registrations_count": 592,
-   "organization_name": "Syntax Summit Team",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 31108,
-   "title": "InnovArt 2027: Art and Technology Hack Day",
-   "url": "https://innovart2027.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "5 days left",
-   "submission_period_dates": "Aug 23, 2026 - Jan 02, 2027",
-   "themes": [
-    {
-     "name": "Music/Art"
-    },
-    {
-     "name": "Beginner Friendly"
-    },
-    {
-     "name": "Open Ended"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>0</span>",
-   "prizes_counts": {
-    "cash": 0,
-    "other": 14
-   },
-   "registrations_count": 589,
-   "organization_name": "Binnovative",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32071,
-   "title": "AWS Partnerships re:Imagined - Agents and Automations Hackathon",
-   "url": "https://awspartnerautomation.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "23 days left",
-   "submission_period_dates": "Nov 18, 2026 - Jan 20, 2027",
-   "themes": [
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Enterprise"
-    },
-    {
-     "name": "Productivity"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>40,000</span>",
-   "prizes_counts": {
-    "cash": 5,
-    "other": 0
-   },
-   "registrations_count": 244,
-   "organization_name": "Amazon",
-   "invite_only": true,
-   "eligibility_requirement_invite_only_description": "AWS Partner employees with active APN membership"
-  },
-  {
-   "id": 31873,
-   "title": "HackOut! 2027",
-   "url": "https://hackout-branchout.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "about 1 month left",
-   "submission_period_dates": "Nov 03, 2026 - Feb 01, 2027",
-   "themes": [
-    {
-     "name": "Quantum"
-    },
-    {
-     "name": "Beginner Friendly"
-    },
-    {
-     "name": "Social Good"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>3,000</span>",
-   "prizes_counts": {
-    "cash": 7,
-    "other": 0
-   },
-   "registrations_count": 570,
-   "organization_name": "BranchOut!",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32134,
-   "title": "Dev Winter of Creativity",
-   "url": "https://devwoc.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "about 8 hours left",
-   "submission_period_dates": "Dec 02 - 28, 2026",
-   "themes": [
-    {
-     "name": "Enterprise"
-    },
-    {
-     "name": "Low/No Code"
-    },
-    {
-     "name": "Productivity"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>0</span>",
-   "prizes_counts": {
-    "cash": 0,
-    "other": 7
-   },
-   "registrations_count": 320,
-   "organization_name": "Hackspire AI",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
-  },
-  {
-   "id": 32282,
-   "title": "UrbanForge: Engineering Tomorrow's Cities",
-   "url": "https://urbanforge.devpost.com/",
-   "displayed_location": {
-    "icon": "globe",
-    "location": "Online"
-   },
-   "open_state": "open",
-   "time_left_to_submission": "about 6 hours left",
-   "submission_period_dates": "Dec 01 - 28, 2026",
-   "themes": [
-    {
-     "name": "Beginner Friendly"
-    },
-    {
-     "name": "Machine Learning/AI"
-    },
-    {
-     "name": "Social Good"
-    }
-   ],
-   "prize_amount": "$<span data-currency-value>0</span>",
-   "prizes_counts": {
-    "cash": 0,
-    "other": 6
-   },
-   "registrations_count": 281,
-   "organization_name": "GlobalInnovationLeague",
-   "invite_only": false,
-   "eligibility_requirement_invite_only_description": null
+  "hackerearth": {
+   "ok": true,
+   "count": 4
   }
- ],
+ },
+ "total": 163,
  "listings": [
   {
-   "id": "unstop-1842258",
-   "name": "Speed Demon II: Golden Gate Grand Prix",
-   "organization": "Hackathon Raptors",
+   "id": "urbanforge",
+   "name": "UrbanForge: Engineering Tomorrow's Cities",
+   "organization": "GlobalInnovationLeague",
    "prizeCurrency": "USD",
-   "prize": 2000,
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2026-12-28T23:59:59.000Z",
+   "deadlineLabel": "28 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 5 hours left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "machine learning/ai",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 281,
+   "url": "https://urbanforge.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "devwoc",
+   "name": "Dev Winter of Creativity",
+   "organization": "Hackspire AI",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2026-12-28T23:59:59.000Z",
+   "deadlineLabel": "28 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 8 hours left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "enterprise",
+    "low/no code",
+    "productivity"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 320,
+   "url": "https://devwoc.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "silicon-valley-buildathon",
+   "name": "Silicon Valley Buildathon",
+   "organization": "Silicon Hacks Team",
+   "prizeCurrency": "USD",
+   "prize": 500,
+   "prizeType": "cash headline",
+   "deadline": "2026-12-28T23:59:59.000Z",
+   "deadlineLabel": "28 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 14 hours left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "open ended",
+    "beginner friendly",
+    "low/no code"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 845,
+   "url": "https://silicon-valley-buildathon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "evensonarisnord",
+   "name": "evensonarisnord",
+   "organization": "HoustonHacks2026",
+   "prizeCurrency": "USD",
+   "prize": 150,
    "prizeType": "cash",
-   "deadline": "2027-02-01T15:00:00.000Z",
-   "deadlineLabel": "1 Feb 2027 (closing date, check exact time)",
+   "deadline": "2026-12-29T14:51:17.416Z",
+   "deadlineLabel": "Upcoming",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "communication",
+    "databases"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 204,
+   "url": "https://evensonarisnord.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "brewhacks-2027",
+   "name": "BrewHacks 2027",
+   "organization": "COFFEE at UC Davis",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2026-12-29T14:51:17.417Z",
+   "deadlineLabel": "Upcoming",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "low/no code",
+    "iot"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 1,
+   "url": "https://brewhacks-2027.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 10000,
+   "prizeType": "cash headline",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "blockchain",
+    "soroban",
+    "rust",
+    "defi",
+    "payments",
+    "stablecoins",
+    "ai agents",
+    "zk",
+    "stellar",
+    "soroban"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules.",
+   "registrations": 2371,
+   "sample": false,
+   "location": "Online",
+   "organization": "Stellar Development Foundation",
+   "id": "dora-stellar-hacks-full-orbit",
+   "name": "Stellar Hacks: Full Orbit",
+   "deadline": "2026-12-29T20:00:00.000Z",
+   "deadlineLabel": "29 Dec 2026 (closing date, check exact time)",
+   "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit",
+   "source": "dorahacks",
+   "sources": [
+    "dorahacks"
+   ]
+  },
+  {
+   "id": "constructed-2026",
+   "name": "ConstructEd 2026",
+   "organization": "LeapOn",
+   "prizeCurrency": "USD",
+   "prize": 500,
+   "prizeType": "cash",
+   "deadline": "2026-12-29T23:59:59.000Z",
+   "deadlineLabel": "29 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 15 hours left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "education",
+    "machine learning/ai",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 964,
+   "url": "https://constructed-2026.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 15,
+   "sample": false,
+   "location": "Online",
+   "organization": "ABES Engineering College",
+   "id": "unstop-1883172",
+   "name": "DV Python Debugging Test",
+   "deadline": "2026-12-30T09:35:00+05:30",
+   "deadlineLabel": "30 Dec 2026 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/dv-python-debugging-test-abes-engineering-college-1883172",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "neuro-quest",
+   "name": "NeuroQuest - Exploring the Science of the Mind",
+   "organization": "GlobalInnovationLeague",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2026-12-30T23:59:59.000Z",
+   "deadlineLabel": "30 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "1 day left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "health",
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 251,
+   "url": "https://neuro-quest.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "cracklehacks",
+   "name": "CrackleHacks",
+   "organization": "Hyperlattice",
+   "prizeCurrency": "USD",
+   "prize": 335,
+   "prizeType": "cash",
+   "deadline": "2026-12-30T23:59:59.000Z",
+   "deadlineLabel": "30 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "2 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "education",
+    "gaming",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 194,
+   "url": "https://cracklehacks.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "algorand",
+    "web3",
+    "blockchain",
+    "crypto",
+    "ai",
+    "agentic commerce",
+    "x402",
+    "payments",
+    "algorand"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules.",
+   "registrations": 304,
+   "sample": false,
+   "location": "Online",
+   "organization": "Algorand",
+   "id": "dora-algobharat-regional-hack",
+   "name": "AlgoBharat Regional Hackathons",
+   "deadline": "2026-12-31T18:29:00.000Z",
+   "deadlineLabel": "31 Dec 2026 (closing date, check exact time)",
+   "url": "https://dorahacks.io/hackathon/algobharat-regional-hack",
+   "source": "dorahacks",
+   "sources": [
+    "dorahacks"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
    "nigeria": "unknown",
    "solo": true,
    "student": "check",
    "inviteOnly": false,
    "themes": [
-    "optimisation",
-    "programming languages"
+    "hackerearth",
+    "hackathon"
    ],
-   "required": "Teams of 1 to 4, GitHub repository linked on speeddemon.dev.",
-   "risk": "Open to participants worldwide per the listing. Confirm prize payout to Nigeria in the official rules.",
-   "registrations": 0,
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Prize is not in the HackerEarth listing feed. Confirm prize, cash value and Nigeria eligibility on the official page.",
+   "registrations": 2588,
    "sample": false,
    "location": "Online",
-   "url": "https://unstop.com/hackathons/speed-demon-ii-golden-gate-grand-prix-hackathon-raptors-1842258",
-   "source": "unstop"
+   "organization": "Google Operations Center India (GOC)",
+   "id": "hackerearth-google-operations-center-codequest-full-stack-developer-specialist-2",
+   "name": "Full Stack Developer Specialist – Applied AI and Engineering",
+   "deadline": "2026-12-31T18:29:00.000Z",
+   "deadlineLabel": "31 Dec 2026 (closing date, check exact time)",
+   "url": "https://www.hackerearth.com/challenges/hackathon/google-operations-center-codequest-full-stack-developer-specialist-2/",
+   "source": "hackerearth",
+   "sources": [
+    "hackerearth"
+   ]
   },
   {
-   "id": "ethglobal-cannes-2027",
-   "name": "ETHGlobal Cannes 2027",
-   "organization": "ETHGlobal",
    "prizeCurrency": "USD",
    "prize": 0,
    "prizeType": "non cash",
-   "deadline": "2027-04-16T23:59:59.000Z",
-   "deadlineLabel": "16 Apr 2027 (closing date, check exact time)",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "hackerearth",
+    "hackathon"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Prize is not in the HackerEarth listing feed. Confirm prize, cash value and Nigeria eligibility on the official page.",
+   "registrations": 3052,
+   "sample": false,
+   "location": "Online",
+   "organization": "Google Operations Center India (GOC)",
+   "id": "hackerearth-google-operations-center-codequest-front-end-developer-specialist",
+   "name": "Developer Specialist (Front-End)",
+   "deadline": "2026-12-31T18:29:00.000Z",
+   "deadlineLabel": "31 Dec 2026 (closing date, check exact time)",
+   "url": "https://www.hackerearth.com/challenges/hackathon/google-operations-center-codequest-front-end-developer-specialist/",
+   "source": "hackerearth",
+   "sources": [
+    "hackerearth"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 60,
+   "sample": false,
+   "location": "offline",
+   "organization": "VNIT Ventures Vault Foundation (V3F)",
+   "id": "unstop-1889657",
+   "name": "Wellness Vault – National Health-Tech Hackathon | ₹1.5 Lakh Prize Pool + 18-Month Incubation Opportunity",
+   "deadline": "2027-01-01T00:00:00+05:30",
+   "deadlineLabel": "31 Dec 2026 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/wellness-vault-national-health-tech-hackathon-rs15-lakh-prize-pool-18-month-incubation-opportunity-vnit-ventu-1889657",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "zyrelyx-global-ai-hackathon",
+   "name": "Zyrelyx Global AI Hackathon",
+   "organization": "Zyrelyx",
+   "prizeCurrency": "USD",
+   "prize": 15000,
+   "prizeType": "cash",
+   "deadline": "2026-12-31T23:59:59.000Z",
+   "deadlineLabel": "31 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "3 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai",
+    "open ended",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 1622,
+   "url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "ecwoc",
+   "name": "Global Open source competition (Elite Coders Winter of Code)",
+   "organization": "elite coders",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2026-12-31T23:59:59.000Z",
+   "deadlineLabel": "31 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "3 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "low/no code",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 187,
+   "url": "https://ecwoc.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "csai-research-winter-26",
+   "name": "CSAI RESEARCH | WINTER 26",
+   "organization": "Cal Poly San Luis Obispo",
+   "prizeCurrency": "USD",
+   "prize": 1000,
+   "prizeType": "cash headline",
+   "deadline": "2026-12-31T23:59:59.000Z",
+   "deadlineLabel": "31 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "3 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 102,
+   "url": "https://csai-research-winter-26.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "305codefestdec2026",
+   "name": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
+   "organization": "COLORSTACKatFIU",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2026-12-31T23:59:59.000Z",
+   "deadlineLabel": "31 Dec 2026 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "4 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "cybersecurity",
+    "education"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 142,
+   "url": "https://305codefestdec2026.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 174,
+   "sample": false,
+   "location": "Online",
+   "organization": "LGTM",
+   "id": "unstop-1887611",
+   "name": "Hack The New Year 2027",
+   "deadline": "2027-01-01T13:00:00+05:30",
+   "deadlineLabel": "1 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/hack-the-new-year-2027-lgtm-1887611",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "innovart2027",
+   "name": "InnovArt 2027: Art and Technology Hack Day",
+   "organization": "Binnovative",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-02T23:59:59.000Z",
+   "deadlineLabel": "2 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "5 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "music/art",
+    "beginner friendly",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 589,
+   "url": "https://innovart2027.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 13,
+   "sample": false,
+   "location": "offline",
+   "organization": "VIT Bhopal University (VIT), Bhopal",
+   "id": "unstop-1882095",
+   "name": "UNBound 1.0: 24-Hour Hackathon",
+   "deadline": "2027-01-03T15:00:00+05:30",
+   "deadlineLabel": "3 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/unbound-10-24-hour-hackathon-vit-bhopal-university-vit-bhopal-1882095",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "hackthecure",
+   "name": "HackTheCure",
+   "organization": "HackTheCure",
+   "prizeCurrency": "USD",
+   "prize": 1900,
+   "prizeType": "cash headline",
+   "deadline": "2027-01-03T23:59:59.000Z",
+   "deadlineLabel": "3 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "6 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "health",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 179,
+   "url": "https://hackthecure.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "uec-buildfest",
+   "name": "UEC BuildFest",
+   "organization": "not yet",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-03T23:59:59.000Z",
+   "deadlineLabel": "3 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "6 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "blockchain",
+    "cybersecurity",
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 5,
+   "url": "https://uec-buildfest.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "ventureforge",
+   "name": "VentureForge: Winter Break Startup Challenge",
+   "organization": "GlobalInnovationLeague",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-03T23:59:59.000Z",
+   "deadlineLabel": "3 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "6 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "low/no code",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 49,
+   "url": "https://ventureforge.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "aqxanalyticsfive",
+   "name": "AQX Sports Analytics Data Bowl 5.0",
+   "organization": "Devpost",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-05T23:59:59.000Z",
+   "deadlineLabel": "5 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "8 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "databases",
+    "gaming"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 74,
+   "url": "https://aqxanalyticsfive.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 70,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "Vellore Institute of Technology (VIT), Chennai",
+   "id": "unstop-1894842",
+   "name": "MechNova: New Year Edition",
+   "deadline": "2027-01-06T18:00:00+05:30",
+   "deadlineLabel": "6 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 1500,
+   "prizeType": "cash headline",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "open source",
+    "trading",
+    "crypto",
+    "backtesting",
+    "quant",
+    "good first issue",
+    "c#",
+    ".net",
+    "algorithmic trading"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules.",
+   "registrations": 725,
+   "sample": false,
+   "location": "Online",
+   "organization": "Bytex",
+   "id": "dora-bytex-trading-engine",
+   "name": "Bytex Open-Source Trading Engine Hackathon",
+   "deadline": "2027-01-06T23:59:00.000Z",
+   "deadlineLabel": "6 Jan 2027 (closing date, check exact time)",
+   "url": "https://dorahacks.io/hackathon/bytex-trading-engine",
+   "source": "dorahacks",
+   "sources": [
+    "dorahacks"
+   ]
+  },
+  {
+   "id": "codethecure-winter-hackathon",
+   "name": "CodeTheCure Winter Hackathon: Advancing the Future of Oncology",
+   "organization": "CodeTheCure",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-06T23:59:59.000Z",
+   "deadlineLabel": "6 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "9 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "education",
+    "health",
+    "beginner friendly"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 218,
+   "url": "https://codethecure-winter-hackathon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 15,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "Dr D Y Patil Technical Campus",
+   "id": "unstop-1897608",
+   "name": "Punehacks",
+   "deadline": "2027-01-09T00:00:00+05:30",
+   "deadlineLabel": "8 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/punehacks-dr-d-y-patil-technical-campus-1897608",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 277,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "E-Cell, IIT Bombay",
+   "id": "unstop-1892683",
+   "name": "FirstCheq's Build with AI challenge || Entrepreneurship Cel,",
+   "deadline": "2027-01-10T00:00:00+05:30",
+   "deadlineLabel": "9 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/firstcheqs-build-with-ai-challenge-entrepreneurship-cel-e-cell-iit-bombay-1892683",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 10,
+   "sample": false,
+   "location": "offline",
+   "organization": "Bharati Vidyapeeth Deemed University Department of Engineering and Technology, Navi Mumbai",
+   "id": "unstop-1888850",
+   "name": "CineSynth (🎬 AI Wizarding Film Challenge)",
+   "deadline": "2027-01-10T00:00:00+05:30",
+   "deadlineLabel": "9 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/cinesynth-ai-wizarding-film-challenge-alkemy-bharati-vidyapeeth-deemed-university-department-of-engineering-a-1888850",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 3000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 52,
+   "sample": false,
+   "location": "Online",
+   "organization": "Bharati Vidyapeeth Deemed University Department of Engineering and Technology, Navi Mumbai",
+   "id": "unstop-1888814",
+   "name": "CTF – Capture The Flag",
+   "deadline": "2027-01-10T00:00:00+05:30",
+   "deadlineLabel": "9 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/ctf-capture-the-flag-alkemy-bharati-vidyapeeth-deemed-university-department-of-engineering-and-technology-nav-1888814",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Montreal, Quebec",
+   "organization": "",
+   "id": "mlh-br-beufhx-10-0",
+   "name": "BrébeufHx 10.0",
+   "source": "mlh",
+   "deadline": "2027-01-09T23:30:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "9 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 31,
+   "sample": false,
+   "location": "Online",
+   "organization": "Indian Institute of Technology (IIT), Dharwad",
+   "id": "unstop-1888781",
+   "name": "BitHunt 5.0",
+   "deadline": "2027-01-10T07:30:00+05:30",
+   "deadlineLabel": "10 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/bithunt-50-indian-institute-of-technology-iit-dharwad-1888781",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 80000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 20,
+   "sample": false,
+   "location": "offline",
+   "organization": "Ceptra Labs",
+   "id": "unstop-1892403",
+   "name": "Flat Hack 605",
+   "deadline": "2027-01-10T12:00:00+05:30",
+   "deadlineLabel": "10 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/flat-hack-605-ceptra-labs-1892403",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Isla Vista, CA",
+   "organization": "",
+   "id": "mlh-sb-hacks-xiii",
+   "name": "SB Hacks XIII",
+   "source": "mlh",
+   "deadline": "2027-01-10T17:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "10 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "London, Ontario",
+   "organization": "",
+   "id": "mlh-shehacks-11",
+   "name": "SheHacks+ 11",
+   "source": "mlh",
+   "deadline": "2027-01-10T20:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "10 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Chennai, Tamil Nadu",
+   "organization": "",
+   "id": "mlh-defy-27",
+   "name": "DeFy'27",
+   "source": "mlh",
+   "deadline": "2027-01-10T21:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "10 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Toronto, Ontario",
+   "organization": "",
+   "id": "mlh-hack-canada-2027",
+   "name": "Hack Canada 2027",
+   "source": "mlh",
+   "deadline": "2027-01-10T22:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "10 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Hamilton, Ontario",
+   "organization": "",
+   "id": "mlh-deltahacks",
+   "name": "DeltaHacks",
+   "source": "mlh",
+   "deadline": "2027-01-10T23:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "10 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "id": "ai-in-finance-investing",
+   "name": "AI in Finance: Investing & Financial Decisions",
+   "organization": "Open Health AI Collective",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-10T23:59:59.000Z",
+   "deadlineLabel": "10 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "14 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "fintech",
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 190,
+   "url": "https://ai-in-finance-investing.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "lyfehacks",
+   "name": "LyfeHacks 2027",
+   "organization": "Nerds Room Singapore",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-10T23:59:59.000Z",
+   "deadlineLabel": "10 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "design",
+    "lifehacks"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 16,
+   "url": "https://lyfehacks.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "checkpoint-1",
+   "name": "checkpoint 1 — games for good",
+   "organization": "Checkpoint",
+   "prizeCurrency": "USD",
+   "prize": 18221,
+   "prizeType": "cash",
+   "deadline": "2027-01-10T23:59:59.000Z",
+   "deadlineLabel": "10 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "gaming",
+    "machine learning/ai",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 459,
+   "url": "https://checkpoint-1.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 1500,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 13,
+   "sample": false,
+   "location": "Online",
+   "organization": "Anil Neerukonda Institute of Technology and Sciences",
+   "id": "unstop-1892385",
+   "name": "CodeQuest",
+   "deadline": "2027-01-11T15:03:00+05:30",
+   "deadlineLabel": "11 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/codequest-anil-neerukonda-institute-of-technology-and-sciences-1892385",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 11,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "IIT Dharwad",
+   "id": "unstop-1881869",
+   "name": "DevHack 8.0",
+   "deadline": "2027-01-11T23:59:00+05:30",
+   "deadlineLabel": "11 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/devhack-80-parsec-70-iit-dharwad-1881869",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 2500,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 9,
+   "sample": false,
+   "location": "Online",
+   "organization": "Skill Learners",
+   "id": "unstop-1896177",
+   "name": "Ideathon",
+   "deadline": "2027-01-12T00:00:00+05:30",
+   "deadlineLabel": "11 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/ideathon-skill-learners-1896177",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "cognizant-agenticweb",
+   "name": "Open Agentic Web Challenge",
+   "organization": "Cognizant",
+   "prizeCurrency": "USD",
+   "prize": 10000,
+   "prizeType": "cash headline",
+   "deadline": "2027-01-11T23:59:59.000Z",
+   "deadlineLabel": "11 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "14 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai",
+    "web",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 10145,
+   "url": "https://cognizant-agenticweb.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 21,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "IIT Dharwad",
+   "id": "unstop-1877977",
+   "name": "Starquest",
+   "deadline": "2027-01-12T23:59:00+05:30",
+   "deadlineLabel": "12 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/starquest-parsec-70-iit-dharwad-1877977",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "nus-fintech-summit-2027",
+   "name": "NUS FinTech Summit 2027",
+   "organization": "NUS Fintech Society",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-12T23:59:59.000Z",
+   "deadlineLabel": "12 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "15 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "fintech"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 191,
+   "url": "https://nus-fintech-summit-2027.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "cloud9",
+   "name": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+   "organization": "Cloud9",
+   "prizeCurrency": "USD",
+   "prize": 25000,
+   "prizeType": "cash",
+   "deadline": "2027-01-12T23:59:59.000Z",
+   "deadlineLabel": "12 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "15 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "databases",
+    "gaming",
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 6568,
+   "url": "https://cloud9.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 500000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 14,
+   "sample": false,
+   "location": "Online",
+   "organization": "Zetheta Algorithms Pvt. Ltd",
+   "id": "unstop-1897053",
+   "name": "Marketing Strategy IdeaThon 2027 | Hackathon by Zetheta | ₹5 Lakhs Worth of Internship Stipends",
+   "deadline": "2027-01-14T00:00:00+05:30",
+   "deadlineLabel": "13 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/marketing-strategy-ideathon-2027-hackathon-by-zetheta-rs5-lakhs-worth-of-internship-stipends-zetheta-algorith-1897053",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 500000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 23,
+   "sample": false,
+   "location": "Online",
+   "organization": "Zetheta Algorithms Pvt. Ltd",
+   "id": "unstop-1897019",
+   "name": "HealthTech 2027 | Hackathon by Zetheta | ₹5 Lakhs Worth of Internship Stipends",
+   "deadline": "2027-01-14T00:00:00+05:30",
+   "deadlineLabel": "13 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/healthtech-2027-hackathon-by-zetheta-rs5-lakhs-worth-of-internship-stipends-zetheta-algorithms-pvt-ltd-1897019",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 500000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 16,
+   "sample": false,
+   "location": "Online",
+   "organization": "Zetheta Algorithms Pvt. Ltd",
+   "id": "unstop-1897001",
+   "name": "Bank-a-Thon 2027 | Hackathon by Zetheta | ₹5 Lakhs Worth of Internship Stipends",
+   "deadline": "2027-01-14T00:00:00+05:30",
+   "deadlineLabel": "13 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/bank-a-thon-2027-hackathon-by-zetheta-rs5-lakhs-worth-of-internship-stipends-zetheta-algorithms-pvt-ltd-1897001",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 500000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 15,
+   "sample": false,
+   "location": "Online",
+   "organization": "Zetheta Algorithms Pvt. Ltd",
+   "id": "unstop-1896967",
+   "name": "Invest-Thon 2027 | Hackathon by Zetheta | ₹5,00,000 Worth of Internship Stipends",
+   "deadline": "2027-01-14T00:00:00+05:30",
+   "deadlineLabel": "13 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/invest-thon-2027-by-zetheta-rs500000-worth-of-internship-stipends-zetheta-algorithms-pvt-ltd-1896967",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 500000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 32,
+   "sample": false,
+   "location": "Online",
+   "organization": "Zetheta Algorithms Pvt. Ltd",
+   "id": "unstop-1897033",
+   "name": "Fin-IdeaThon 2027 | Hackathon by Zetheta | ₹5 Lakhs Worth of Internship Stipends",
+   "deadline": "2027-01-14T00:00:00+05:30",
+   "deadlineLabel": "13 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/fin-ideathon-2027-hackathon-by-zetheta-rs5-lakhs-worth-of-internship-stipends-zetheta-algorithms-pvt-ltd-1897033",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "12-days-of-ai",
+   "name": "12 days of AI",
+   "organization": "Westwood AI Club",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-14T23:59:59.000Z",
+   "deadlineLabel": "14 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "17 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "machine learning/ai",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 224,
+   "url": "https://12-days-of-ai.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "syntax-summit",
+   "name": "Syntax Summit",
+   "organization": "Student Organization",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-14T23:59:59.000Z",
+   "deadlineLabel": "14 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "17 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "devops",
+    "machine learning/ai",
+    "robotic process automation"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 592,
+   "url": "https://syntax-summit.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 45000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 41,
+   "sample": false,
+   "location": "offline",
+   "organization": "OWASP Student Chapter PCCoE",
+   "id": "unstop-1879484",
+   "name": "QUESTCON CTF 27",
+   "deadline": "2027-01-16T00:00:00+05:30",
+   "deadlineLabel": "15 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/questcon-ctf-27-owasp-student-chapter-pccoe-1879484",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "code-for-humanity",
+   "name": "Code for Humanity",
+   "organization": "nill",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-15T23:59:59.000Z",
+   "deadlineLabel": "15 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "18 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "education",
+    "machine learning/ai",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 1369,
+   "url": "https://code-for-humanity.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "scc-healthcare-hackathon",
+   "name": "Steel City Codes Healthcare Hackathon",
+   "organization": "Steel City Codes",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-15T23:59:59.000Z",
+   "deadlineLabel": "15 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "health",
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 17,
+   "url": "https://scc-healthcare-hackathon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 2,
+   "sample": false,
+   "location": "offline",
+   "organization": "Hackers Cult",
+   "id": "unstop-1883760",
+   "name": "The Flutter Protocol",
+   "deadline": "2027-01-16T19:00:00+05:30",
+   "deadlineLabel": "16 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/the-flutter-protocol-hackers-cult-1883760",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 39,
+   "sample": false,
+   "location": "offline",
+   "organization": "Jadavpur University (JU), Kolkata",
+   "id": "unstop-1881640",
+   "name": "BYTEBLITZ – INSTRONOVA 2K27",
+   "deadline": "2027-01-16T23:59:00+05:30",
+   "deadlineLabel": "16 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/byteblitz-instronova-2k27-instronova-2k27-jadavpur-university-kolkata-1881640",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Rajpura, Punjab",
+   "organization": "",
+   "id": "mlh-techacks-5-0",
+   "name": "Techacks 5.0",
+   "source": "mlh",
+   "deadline": "2027-01-16T20:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "16 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 2750,
+   "prizeType": "cash headline",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "ai",
+    "computer vision",
+    "agents",
+    "computer use",
+    "fine-tuning",
+    "lora",
+    "qvac",
+    "visionpsy2"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules.",
+   "registrations": 485,
+   "sample": false,
+   "location": "Online",
+   "organization": "Tether",
+   "id": "dora-visionpsy",
+   "name": "VisionPsy Hackathon: Build Agents That See",
+   "deadline": "2027-01-17T16:00:00.000Z",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "url": "https://dorahacks.io/hackathon/visionpsy",
+   "source": "dorahacks",
+   "sources": [
+    "dorahacks"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Alexandria, Virginia",
+   "organization": "",
+   "id": "mlh-hackbi-x",
+   "name": "HackBI X",
+   "source": "mlh",
+   "deadline": "2027-01-17T17:15:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "hackerearth",
+    "hackathon"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Prize is not in the HackerEarth listing feed. Confirm prize, cash value and Nigeria eligibility on the official page.",
+   "registrations": 3972,
+   "sample": false,
+   "location": "Online",
+   "organization": "YugabyteDB",
+   "id": "hackerearth-contextcon-remember-everything",
+   "name": "ContextCon: Remember Everything",
+   "deadline": "2027-01-17T17:30:00.000Z",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "url": "https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/",
+   "source": "hackerearth",
+   "sources": [
+    "hackerearth"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 408,
+   "sample": false,
+   "location": "Online",
+   "organization": "RANKUP",
+   "id": "unstop-1889876",
+   "name": "CodeStorm X – AI Cybersecurity Open Innovation Hackathon",
+   "deadline": "2027-01-17T23:59:00+05:30",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/codestorm-x-ai-cybersecurity-open-innovation-hackathon-rankup-1889876",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Toronto, Ontario",
+   "organization": "",
+   "id": "mlh-uofthacks",
+   "name": "UofTHacks",
+   "source": "mlh",
+   "deadline": "2027-01-17T19:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Santa Cruz, California",
+   "organization": "",
+   "id": "mlh-cruzhacks",
+   "name": "Cruzhacks",
+   "source": "mlh",
+   "deadline": "2027-01-17T20:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Philadelphia, Pennsylvania",
+   "organization": "",
+   "id": "mlh-dragonhacks",
+   "name": "DragonHacks",
+   "source": "mlh",
+   "deadline": "2027-01-17T20:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Ottawa, Ontario ",
+   "organization": "",
+   "id": "mlh-uottahack-9",
+   "name": "uOttaHack 9",
+   "source": "mlh",
+   "deadline": "2027-01-17T21:30:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Vancouver, British Columbia",
+   "organization": "",
+   "id": "mlh-nwhacks",
+   "name": "nwHacks",
+   "source": "mlh",
+   "deadline": "2027-01-17T23:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "La Jolla, California",
+   "organization": "",
+   "id": "mlh-datahacks",
+   "name": "DataHacks",
+   "source": "mlh",
+   "deadline": "2027-01-17T23:30:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Montreal, Quebec",
+   "organization": "",
+   "id": "mlh-mchacks-14",
+   "name": "McHacks 14",
+   "source": "mlh",
+   "deadline": "2027-01-17T23:30:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "id": "syntax-hacks-2026",
+   "name": "Syntax Hacks 2026",
+   "organization": "Syntax Hacks Team",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-17T23:59:59.000Z",
+   "deadlineLabel": "17 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "20 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 1242,
+   "url": "https://syntax-hacks-2026.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "frost-byte",
+   "name": "FrostByte",
+   "organization": "FrostByte",
+   "prizeCurrency": "USD",
+   "prize": 98382,
+   "prizeType": "cash headline",
+   "deadline": "2027-01-17T23:59:59.000Z",
+   "deadlineLabel": "17 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "health",
+    "machine learning/ai",
+    "beginner friendly"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 217,
+   "url": "https://frost-byte.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Los Angeles, CA",
+   "organization": "",
+   "id": "mlh-qwer-hacks",
+   "name": "QWER Hacks",
+   "source": "mlh",
+   "deadline": "2027-01-17T23:59:59.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "17 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "id": "cosmohacks",
+   "name": "Cosmo Hacks 2026",
+   "organization": "Cosmo Hacks",
+   "prizeCurrency": "USD",
+   "prize": 1700,
+   "prizeType": "cash headline",
+   "deadline": "2027-01-18T23:59:59.000Z",
+   "deadlineLabel": "18 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "21 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "open ended",
+    "education"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 4806,
+   "url": "https://cosmohacks.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 26,
+   "sample": false,
+   "location": "offline",
+   "organization": "Delhi Technological University (DTU), New Delhi",
+   "id": "unstop-1896163",
+   "name": "Execute Hackathon",
+   "deadline": "2027-01-20T00:00:00+05:30",
+   "deadlineLabel": "19 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/execute-hackathon-dtu-new-delhi-1896163",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 30000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 6,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "ITM Skills University",
+   "id": "unstop-1879955",
+   "name": "Hack4Insights 2026–27: 24-Hour Data Analytics Hackathon | ITM DataMinds Club",
+   "deadline": "2027-01-20T00:00:00+05:30",
+   "deadlineLabel": "19 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/hack4insights-2026-27-24-hour-data-analytics-hackathon-itm-dataminds-club-itm-skills-university-1879955",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "neighborhood-hacks-access-27",
+   "name": "Neighborhood Hacks: Accessibility Challenge 2027",
+   "organization": "Neighborhood Hacks",
+   "prizeCurrency": "USD",
+   "prize": 67391,
+   "prizeType": "cash",
+   "deadline": "2027-01-19T23:59:59.000Z",
+   "deadlineLabel": "19 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "machine learning/ai",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 75,
+   "url": "https://neighborhood-hacks-access-27.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 200000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 26,
+   "sample": false,
+   "location": "offline",
+   "organization": "GLA University, Greater Noida ,Uttar Pradesh",
+   "id": "unstop-1891373",
+   "name": "Synapverse Hackathon – 2nd Global AI Summit 2027",
+   "deadline": "2027-01-20T11:59:00+05:30",
+   "deadlineLabel": "20 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/synapverse-hackathon-2nd-global-ai-summit-2027-gla-university-greater-noida-uttar-pradesh-1891373",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 10000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 235,
+   "sample": false,
+   "location": "Online",
+   "organization": "Indian Institute of Management (IIM), Sambalpur",
+   "id": "unstop-1888216",
+   "name": "HACK-A-THON 7.0",
+   "deadline": "2027-01-20T11:59:00+05:30",
+   "deadlineLabel": "20 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/hack-a-thon-70-iim-sambalpur-1888216",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 23,
+   "sample": false,
+   "location": "offline",
+   "organization": "LNM Institute of Information Technology (LNMIIT), Jaipur",
+   "id": "unstop-1883946",
+   "name": "Alice, Bob, Go!",
+   "deadline": "2027-01-21T00:00:00+05:30",
+   "deadlineLabel": "20 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/alice-bob-go-lnm-institute-of-information-technology-lnmiit-jaipur-1883946",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 17,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "Kalinga University, Raipur",
+   "id": "unstop-1878358",
+   "name": "KU Hackathon 2027 : A 24-Hour Non-Stop Innovation Challenge",
+   "deadline": "2027-01-21T00:00:00+05:30",
+   "deadlineLabel": "20 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/ku-hackathon-2027-a-24-hour-non-stop-innovation-challenge-kalinga-university-raipur-1878358",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "awspartnerautomation",
+   "name": "AWS Partnerships re:Imagined - Agents and Automations Hackathon",
+   "organization": "Amazon",
+   "prizeCurrency": "USD",
+   "prize": 40000,
+   "prizeType": "cash",
+   "deadline": "2027-01-20T23:59:59.000Z",
+   "deadlineLabel": "20 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "23 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": true,
+   "inviteNote": "AWS Partner employees with active APN membership",
+   "themes": [
+    "machine learning/ai",
+    "enterprise",
+    "productivity"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 244,
+   "url": "https://awspartnerautomation.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 2025000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 201,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "SRM Easwari Engineering College (SRMEEC), Ramapuram",
+   "id": "unstop-1890458",
+   "name": "Easwari AAKAM Hackfest '27",
+   "deadline": "2027-01-21T13:00:00+05:30",
+   "deadlineLabel": "21 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/easwari-aakam-hackfest-27-srm-easwari-engineering-college-srmeec-ramapuram-1890458",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "hackthefashion-global-26",
+   "name": "HackTheFashion Global'26",
+   "organization": "AI SKILLS LAB KIET",
+   "prizeCurrency": "USD",
+   "prize": 5000,
+   "prizeType": "cash",
+   "deadline": "2027-01-21T23:59:59.000Z",
+   "deadlineLabel": "21 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "24 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "ar/vr",
+    "beginner friendly",
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 901,
+   "url": "https://hackthefashion-global-26.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "intuition-v13-0-32403",
+   "name": "iNTUition V13.0",
+   "organization": "IEEE NTU Student Branch",
+   "prizeCurrency": "USD",
+   "prize": 4600,
+   "prizeType": "cash",
+   "deadline": "2027-01-23T23:59:59.000Z",
+   "deadlineLabel": "23 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": true,
+   "inviteNote": "Students in Singapore",
+   "themes": [
+    "beginner friendly",
+    "open ended",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 6,
+   "url": "https://intuition-v13-0-32403.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "women-in-data-2026",
+   "name": "Women in Data",
+   "organization": "women in data",
+   "prizeCurrency": "USD",
+   "prize": 500,
+   "prizeType": "cash headline",
+   "deadline": "2027-01-23T23:59:59.000Z",
+   "deadlineLabel": "23 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "education",
+    "fintech",
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 211,
+   "url": "https://women-in-data-2026.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 15000,
+   "prizeType": "cash headline",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "blockchain",
+    "ai",
+    "ai x web3",
+    "voice ai",
+    "smart healthcare",
+    "blockchain",
+    "artificial intelligence"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 285,
+   "sample": false,
+   "location": "IRL",
+   "organization": "LNMHacks",
+   "id": "dora-lnmhacks9",
+   "name": "LNMHacks 9.0",
+   "deadline": "2027-01-24T06:30:00.000Z",
+   "deadlineLabel": "24 Jan 2027 (closing date, check exact time)",
+   "url": "https://dorahacks.io/hackathon/lnmhacks9",
+   "source": "dorahacks",
+   "sources": [
+    "dorahacks",
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Washington, DC",
+   "organization": "",
+   "id": "mlh-hoya-hacks",
+   "name": "Hoya Hacks",
+   "source": "mlh",
+   "deadline": "2027-01-24T18:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "24 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "West Lafayette, Indiana",
+   "organization": "",
+   "id": "mlh-boilermake-xiv",
+   "name": "Boilermake XIV",
+   "source": "mlh",
+   "deadline": "2027-01-24T21:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "24 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Waterloo, Ontario",
+   "organization": "",
+   "id": "mlh-technova",
+   "name": "TechNova",
+   "source": "mlh",
+   "deadline": "2027-01-24T21:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "24 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "id": "csaic-hackaithon",
+   "name": "CSAIC Hack-AI-Thon",
+   "organization": "Computer Science and AI Circle @ IISH",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-24T23:59:59.000Z",
+   "deadlineLabel": "24 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "education",
+    "machine learning/ai",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 106,
+   "url": "https://csaic-hackaithon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 300,
+   "prizeType": "cash headline",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "blockchain",
+    "layer 2",
+    "developer tools",
+    "testnet",
+    "solana",
+    "solana",
+    "solieum"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules.",
+   "registrations": 105,
+   "sample": false,
+   "location": "Online",
+   "organization": "Solieum",
+   "id": "dora-solieum-testnet-bounty",
+   "name": "Solieum - Solana Layer2 Testnet Builder Bounty",
+   "deadline": "2027-01-25T18:29:00.000Z",
+   "deadlineLabel": "25 Jan 2027 (closing date, check exact time)",
+   "url": "https://dorahacks.io/hackathon/solieum-testnet-bounty",
+   "source": "dorahacks",
+   "sources": [
+    "dorahacks"
+   ]
+  },
+  {
+   "id": "unihacks-youth",
+   "name": "unihacks",
+   "organization": "VidOpt LLC",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-25T23:59:59.000Z",
+   "deadlineLabel": "25 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "28 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "education",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 130,
+   "url": "https://unihacks-youth.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "learn-specs",
+   "name": "Learn AR with SPECS",
+   "organization": "Devpost",
+   "prizeCurrency": "USD",
+   "prize": 2500,
+   "prizeType": "cash",
+   "deadline": "2027-01-25T23:59:59.000Z",
+   "deadlineLabel": "25 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "28 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "ar/vr",
+    "machine learning/ai",
+    "design"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 610,
+   "url": "https://learn-specs.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "twilio",
+   "name": "Twilio Voice AI Hackathon",
+   "organization": "Twilio",
+   "prizeCurrency": "USD",
+   "prize": 30000,
+   "prizeType": "cash",
+   "deadline": "2027-01-25T23:59:59.000Z",
+   "deadlineLabel": "25 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "28 days left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai",
+    "communication",
+    "voice skills"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 9094,
+   "url": "https://twilio.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 49,
+   "sample": false,
+   "location": "offline",
+   "organization": "Netaji Subhas University of Technology (NSUT), Delhi",
+   "id": "unstop-1892665",
+   "name": "Capture The Flag",
+   "deadline": "2027-01-27T00:00:00+05:30",
+   "deadlineLabel": "26 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/capture-the-flag-spacecon-2027-netaji-subhas-university-of-technology-nsut-delhi-1892665",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 50000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 29,
+   "sample": false,
+   "location": "offline",
+   "organization": "Inderprastha Engineering College, Ghaziabad",
+   "id": "unstop-1882531",
+   "name": "HACKWARTS: THE 24-HOUR HACKATHON",
+   "deadline": "2027-01-30T00:00:00+05:30",
+   "deadlineLabel": "29 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/hackwarts-the-24-hour-hackathon-inderprastha-engineering-college-ghaziabad-1882531",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 45000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 8,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "Indian Institute of Technology (IIT), Dharwad",
+   "id": "unstop-1877443",
+   "name": "Build a Bot 4.0",
+   "deadline": "2027-01-30T08:00:00+05:30",
+   "deadlineLabel": "30 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/build-a-bot-40-parsec-70-indian-institute-of-technology-iit-dharwad-1877443",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 211,
+   "sample": false,
+   "location": "Online",
+   "organization": "JustCode",
+   "id": "unstop-1887116",
+   "name": "CodeOrCope Hackathon",
+   "deadline": "2027-01-30T10:00:05+05:30",
+   "deadlineLabel": "30 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/codeorcope-hackathon-justcode-1887116",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 35,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "IIT Dharwad",
+   "id": "unstop-1877963",
+   "name": "Aurora 3.0",
+   "deadline": "2027-01-30T22:01:00+05:30",
+   "deadlineLabel": "30 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/aurora-30-parsec-70-iit-dharwad-1877963",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 113,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "IIT Dharwad",
+   "id": "unstop-1877801",
+   "name": "Singularity 2.0",
+   "deadline": "2027-01-30T23:59:00+05:30",
+   "deadlineLabel": "30 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/singularity-20-parsec-70-iit-dharwad-1877801",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 49,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "IIT Dharwad",
+   "id": "unstop-1877961",
+   "name": "Electroverse",
+   "deadline": "2027-01-30T23:59:00+05:30",
+   "deadlineLabel": "30 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/electroverse-parsec-70-iit-dharwad-1877961",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "morocco-dev-challenge-2027",
+   "name": "MOROCCO DEV CHALLENGE 2027",
+   "organization": "Independent Student Organizer",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-01-30T23:59:59.000Z",
+   "deadlineLabel": "30 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "web",
+    "design"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 29,
+   "url": "https://morocco-dev-challenge-2027.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "jerseyjam",
+   "name": "JerseyJam",
+   "organization": "NJhackers",
+   "prizeCurrency": "USD",
+   "prize": 1000,
+   "prizeType": "cash",
+   "deadline": "2027-01-30T23:59:59.000Z",
+   "deadlineLabel": "30 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "design",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 26,
+   "url": "https://jerseyjam.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Pune, maharashtra",
+   "organization": "",
+   "id": "mlh-innerve-11-0",
+   "name": "Innerve 11.0",
+   "source": "mlh",
+   "deadline": "2027-01-30T23:59:59.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "30 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 300000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 250,
+   "sample": false,
+   "location": "Online",
+   "organization": "Rajalakshmi Engineering College (REC), Chennai",
+   "id": "unstop-1888373",
+   "name": "0xTi 2.0",
+   "deadline": "2027-01-31T13:00:00+05:30",
+   "deadlineLabel": "31 Jan 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/0xti-20-hactivate-2027-rajalakshmi-engineering-college-rec-chennai-1888373",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "North York, Ontario",
+   "organization": "",
+   "id": "mlh-ellehacks",
+   "name": "ElleHacks",
+   "source": "mlh",
+   "deadline": "2027-01-31T19:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "31 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "gnss",
+    "space technologies",
+    "rural-urban divide",
+    "earth observation data",
+    "gnss data",
+    "esri",
+    "esri africa geoportal"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules.",
+   "registrations": 54,
+   "sample": false,
+   "location": "Online",
+   "organization": "SATNAV AFRICA JPO",
+   "id": "dora-satnav",
+   "name": "GNSS 4 for Space Applications in Africa (G4-SAA)",
+   "deadline": "2027-01-31T20:00:00.000Z",
+   "deadlineLabel": "31 Jan 2027 (closing date, check exact time)",
+   "url": "https://dorahacks.io/hackathon/satnav",
+   "source": "dorahacks",
+   "sources": [
+    "dorahacks"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Kingston, Ontario",
+   "organization": "",
+   "id": "mlh-qhacks",
+   "name": "QHacks",
+   "source": "mlh",
+   "deadline": "2027-01-31T20:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "31 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "student beginner"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
+   "registrations": 0,
+   "sample": false,
+   "location": "Oshawa, Ontario",
+   "organization": "",
+   "id": "mlh-hackhive",
+   "name": "HackHive",
+   "source": "mlh",
+   "deadline": "2027-01-31T21:00:00.000Z",
+   "url": "https://mlh.com/seasons/2027/events",
+   "deadlineLabel": "31 Jan 2027 (closing date, check exact time)",
+   "sources": [
+    "mlh"
+   ]
+  },
+  {
+   "id": "hackrise-26",
+   "name": "HACKRISE'26",
+   "organization": "Mulearn MBCCET ",
+   "prizeCurrency": "USD",
+   "prize": 1000,
+   "prizeType": "cash",
+   "deadline": "2027-01-31T23:59:59.000Z",
+   "deadlineLabel": "31 Jan 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 1 month left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "devops",
+    "machine learning/ai",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 180,
+   "url": "https://hackrise-26.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 2000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 5,
+   "sample": false,
+   "location": "Online",
+   "organization": "Hackathon Raptors",
+   "id": "unstop-1842258",
+   "name": "Speed Demon II: Golden Gate Grand Prix",
+   "deadline": "2027-02-01T20:30:00+05:30",
+   "deadlineLabel": "1 Feb 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/speed-demon-ii-golden-gate-grand-prix-hackathon-raptors-1842258",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "hackout-branchout",
+   "name": "HackOut! 2027",
+   "organization": "BranchOut!",
+   "prizeCurrency": "USD",
+   "prize": 3000,
+   "prizeType": "cash",
+   "deadline": "2027-02-01T23:59:59.000Z",
+   "deadlineLabel": "1 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 1 month left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "quantum",
+    "beginner friendly",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 570,
+   "url": "https://hackout-branchout.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "pico-space-program",
+   "name": "Build with AI - PICO Space Program",
+   "organization": "XR Bootcamp",
+   "prizeCurrency": "USD",
+   "prize": 66000,
+   "prizeType": "cash",
+   "deadline": "2027-02-01T23:59:59.000Z",
+   "deadlineLabel": "1 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 1 month left",
+   "nigeria": false,
+   "nigeriaNote": "Nigeria was not eligible for solo entry when checked on 28 December 2026.",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "ar/vr",
+    "machine learning/ai",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Nigeria was not eligible for solo entry when checked on 28 December 2026.",
+   "location": "Online",
+   "registrations": 2260,
+   "url": "https://pico-space-program.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "larpable-pitch-competition",
+   "name": "Larpable Pitch Competition",
+   "organization": "Larpable",
+   "prizeCurrency": "USD",
+   "prize": 150,
+   "prizeType": "cash",
+   "deadline": "2027-02-01T23:59:59.000Z",
+   "deadlineLabel": "1 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "low/no code",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 3,
+   "url": "https://larpable-pitch-competition.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "students-in-ai-build-challenge",
+   "name": "Students in AI Build Challenge",
+   "organization": "Students in AI",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-02-01T23:59:59.000Z",
+   "deadlineLabel": "1 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "machine learning/ai",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 78,
+   "url": "https://students-in-ai-build-challenge.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "sunnyhacks-jan-2027",
+   "name": "SunnyHacks Jan 2027",
+   "organization": "SunnyHacks",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-02-01T23:59:59.000Z",
+   "deadlineLabel": "1 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "machine learning/ai",
+    "productivity"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 447,
+   "url": "https://sunnyhacks-jan-2027.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "hack55",
+   "name": "hack55",
+   "organization": "hack55",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-02-01T23:59:59.000Z",
+   "deadlineLabel": "1 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 11,
+   "url": "https://hack55.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "playzy-games-hackathon",
+   "name": "Playzy Games Hackathon",
+   "organization": "Playzy",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-02-04T23:59:59.000Z",
+   "deadlineLabel": "4 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "gaming",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 20,
+   "url": "https://playzy-games-hackathon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "hacktitan",
+   "name": "HackTitan",
+   "organization": "IWU",
+   "prizeCurrency": "USD",
+   "prize": 10000,
+   "prizeType": "cash",
+   "deadline": "2027-02-04T23:59:59.000Z",
+   "deadlineLabel": "4 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "databases",
+    "devops"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 373,
+   "url": "https://hacktitan.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 18000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 1,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "Panimalar Engineering College (PEC), Chennai",
+   "id": "unstop-1891302",
+   "name": "Zenithon 2.0 – Zenith of Hacks Burst of Ideas",
+   "deadline": "2027-02-05T12:00:00+05:30",
+   "deadlineLabel": "5 Feb 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/zenithon-20-zenith-of-hacks-burst-of-ideas-panimalar-engineering-college-pec-chennai-1891302",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 50000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 16,
+   "sample": false,
+   "location": "Online",
+   "organization": "International Institute of Information Technology (IIIT), Bhubaneswar",
+   "id": "unstop-1889920",
+   "name": "Craft N Code Gujarat",
+   "deadline": "2027-02-06T16:00:05+05:30",
+   "deadlineLabel": "6 Feb 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/craft-n-code-gujarat-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iii-1889920",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 101,
+   "sample": false,
+   "location": "Online",
+   "organization": "DevHarbour",
+   "id": "unstop-1893905",
+   "name": "DevSprint India Hackathon",
+   "deadline": "2027-02-07T00:00:00+05:30",
+   "deadlineLabel": "6 Feb 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/devsprint-india-hackathon-devharbour-1893905",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "agentra-2k26",
+   "name": "AGENTRA 2K26",
+   "organization": "Innovation Hacks",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-02-12T23:59:59.000Z",
+   "deadlineLabel": "12 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 2 months left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai",
+    "open ended",
+    "productivity"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 125,
+   "url": "https://agentra-2k26.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "burhacks",
+   "name": "BurHacks - AI For The Little Things",
+   "organization": "BurHacks",
+   "prizeCurrency": "USD",
+   "prize": 4590,
+   "prizeType": "cash headline",
+   "deadline": "2027-02-12T23:59:59.000Z",
+   "deadlineLabel": "12 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "ar/vr",
+    "machine learning/ai",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 154,
+   "url": "https://burhacks.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "aiforhumanimpact",
+   "name": "AI for Human Impact",
+   "organization": "AI for Human Impact",
+   "prizeCurrency": "USD",
+   "prize": 10200,
+   "prizeType": "cash",
+   "deadline": "2027-02-13T23:59:59.000Z",
+   "deadlineLabel": "13 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "machine learning/ai",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 212,
+   "url": "https://aiforhumanimpact.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "hackerearth",
+    "hackathon"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Prize is not in the HackerEarth listing feed. Confirm prize, cash value and Nigeria eligibility on the official page.",
+   "registrations": 901,
+   "sample": false,
+   "location": "Online",
+   "organization": "GREAT LAKES INSTITUTE OF MANAGEMENT",
+   "id": "hackerearth-forge-2027",
+   "name": "FORGE 2027",
+   "deadline": "2027-02-14T18:29:00.000Z",
+   "deadlineLabel": "14 Feb 2027 (closing date, check exact time)",
+   "url": "https://www.hackerearth.com/challenges/hackathon/forge-2027/",
+   "source": "hackerearth",
+   "sources": [
+    "hackerearth"
+   ]
+  },
+  {
+   "id": "teens-in-ai",
+   "name": "Teens in AI Global Challenge 2027",
+   "organization": "Teens in AI",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-02-15T23:59:59.000Z",
+   "deadlineLabel": "15 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "about 2 months left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "databases",
+    "web",
+    "beginner friendly"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 697,
+   "url": "https://teens-in-ai.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 52500,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 5,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "National Forensic science University, Goa",
+   "id": "unstop-1881319",
+   "name": "DRONICS - Drone Hackathon",
+   "deadline": "2027-02-19T16:00:00+05:30",
+   "deadlineLabel": "19 Feb 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/dronics-drone-hackathon-national-forensic-science-university-goa-1881319",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "megahackathon-27",
+   "name": "MEGA Hackathon 2027",
+   "organization": "MegaHackathonLeague",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-02-21T23:59:59.000Z",
+   "deadlineLabel": "21 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "covid-19",
+    "health",
+    "beginner friendly"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 55,
+   "url": "https://megahackathon-27.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "launchlyapp",
+   "name": "Launchly Project Sprint",
+   "organization": "Launchly",
+   "prizeCurrency": "USD",
+   "prize": 1500,
+   "prizeType": "cash",
+   "deadline": "2027-02-24T23:59:59.000Z",
+   "deadlineLabel": "24 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "open ended",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 84,
+   "url": "https://launchlyapp.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 30000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 8,
+   "sample": false,
+   "location": "hybrid",
+   "organization": "KPR Institute of Engineering and Technology (KPRIET), Coimbatore",
+   "id": "unstop-1882198",
+   "name": "Algo15 – 24-Hour SDG Challenge (Software Edition)",
+   "deadline": "2027-02-26T10:00:00+05:30",
+   "deadlineLabel": "26 Feb 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/algo15-24-hour-sdg-challenge-software-edition-kpr-institute-of-engineering-and-technology-kpriet-coimbatore-1882198",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "devsprint",
+   "name": "Devsprint",
+   "organization": "devharbour",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-02-27T23:59:59.000Z",
+   "deadlineLabel": "27 Feb 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "open ended",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 0,
+   "url": "https://devsprint.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 60000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 217,
+   "sample": false,
+   "location": "Online",
+   "organization": "DotRepo Corp.",
+   "id": "unstop-1891199",
+   "name": "Bengaluru Hacks 2027",
+   "deadline": "2027-02-28T23:59:00+05:30",
+   "deadlineLabel": "28 Feb 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/bengaluru-hacks-2027-dotrepo-corp-1891199",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 105000,
+   "prizeType": "cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 186,
+   "sample": false,
+   "location": "Online",
+   "organization": "SSOJET",
+   "id": "unstop-1889873",
+   "name": "SSOJet Hackathon India 2027: Build a B2B SaaS App",
+   "deadline": "2027-02-28T23:59:00+05:30",
+   "deadlineLabel": "28 Feb 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/ssojet-hackathon-india-2027-build-a-b2b-saas-app-ssojet-1889873",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "janhacks-2027",
+   "name": "JanHacks™ 2027",
+   "organization": "JanHacks",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-03-01T23:59:59.000Z",
+   "deadlineLabel": "1 Mar 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "design",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 50,
+   "url": "https://janhacks-2027.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "wics-hackathon",
+   "name": "WiCS Hackathon",
+   "organization": "MLH",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-03-02T23:59:59.000Z",
+   "deadlineLabel": "2 Mar 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "design",
+    "education"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 35,
+   "url": "https://wics-hackathon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": false,
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 6,
+   "sample": false,
+   "location": "offline",
+   "organization": "Technocrats Institute Of Technology & Science",
+   "id": "unstop-1851454",
+   "name": "Technocrats Innovation Challenge 2k27",
+   "deadline": "2027-03-05T16:30:00+05:30",
+   "deadlineLabel": "5 Mar 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/technocrats-innovation-challenge-2k27-technocrats-institute-of-technology-science-1851454",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "nebiusaibuilderhackathon",
+   "name": "Nebius AI Builder Hackathon",
+   "organization": "nebius",
+   "prizeCurrency": "USD",
+   "prize": 50000,
+   "prizeType": "cash headline",
+   "deadline": "2027-03-11T23:59:59.000Z",
+   "deadlineLabel": "11 Mar 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "2 months left",
+   "nigeria": false,
+   "nigeriaNote": "Nigeria was not on the eligible country list when checked on 28 December 2026.",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai",
+    "beginner friendly",
+    "robotic process automation"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Nigeria was not on the eligible country list when checked on 28 December 2026.",
+   "location": "Online",
+   "registrations": 2870,
+   "url": "https://nebiusaibuilderhackathon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 10000,
+   "prizeType": "cash",
+   "nigeria": false,
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
+   "registrations": 35,
+   "sample": false,
+   "location": "offline",
+   "organization": "Admiezo Solutions Pvt Lmtd",
+   "id": "unstop-1895289",
+   "name": "SUPERBRAIN – The Ultimate Intelligence & Innovation Challenge",
+   "deadline": "2027-03-16T00:00:00+05:30",
+   "deadlineLabel": "15 Mar 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/superbrain-the-ultimate-intelligence-innovation-challenge-admiezo-solutions-pvt-lmtd-1895289",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "vaulthacks",
+   "name": "VaultHacks",
+   "organization": "Mahith Meruva",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-03-15T23:59:59.000Z",
+   "deadlineLabel": "15 Mar 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 10,
+   "url": "https://vaulthacks.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "build-beyond",
+   "name": "Build Beyond Hackathon",
+   "organization": "OSC",
+   "prizeCurrency": "USD",
+   "prize": 5000,
+   "prizeType": "cash",
+   "deadline": "2027-03-15T23:59:59.000Z",
+   "deadlineLabel": "15 Mar 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "open ended",
+    "productivity"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 242,
+   "url": "https://build-beyond.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "gnec-hackathon-2027-winter",
+   "name": "GNEC Hackathon 2027 Winter - Compete For UN-Affiliated/NGO Internships & Prizes",
+   "organization": "Global NGO Executive Committee",
+   "prizeCurrency": "USD",
+   "prize": 700,
+   "prizeType": "cash headline",
+   "deadline": "2027-03-26T23:59:59.000Z",
+   "deadlineLabel": "26 Mar 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "education",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 228,
+   "url": "https://gnec-hackathon-2027-winter.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "machineage",
+   "name": "MACHINE AGE",
+   "organization": "Paramam",
+   "prizeCurrency": "USD",
+   "prize": 10000,
+   "prizeType": "cash headline",
+   "deadline": "2027-03-31T23:59:59.000Z",
+   "deadlineLabel": "31 Mar 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 483,
+   "url": "https://machineage.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "keauhackthis-2027",
+   "name": "KeanUHackThis 2027",
+   "organization": "Kean University",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-04-03T23:59:59.000Z",
+   "deadlineLabel": "3 Apr 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "machine learning/ai",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 4,
+   "url": "https://keauhackthis-2027.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "ai-content-engine-hackathon",
+   "name": "N/A",
+   "organization": "NA",
+   "prizeCurrency": "USD",
+   "prize": 2,
+   "prizeType": "cash",
+   "deadline": "2027-04-06T23:59:59.000Z",
+   "deadlineLabel": "6 Apr 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": true,
+   "inviteNote": "N/A",
+   "themes": [
+    "design",
+    "devops",
+    "health"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 10,
+   "url": "https://ai-content-engine-hackathon.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "INR",
+   "prize": 0,
+   "prizeType": "non cash",
+   "nigeria": "unknown",
+   "solo": true,
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules.",
+   "registrations": 30,
+   "sample": false,
+   "location": "Online",
+   "organization": "Vellore Institute of Technology, Chennai Campus",
+   "id": "unstop-1897756",
+   "name": "Espresso - 100 Day DSA Challenge",
+   "deadline": "2027-04-10T23:59:00+05:30",
+   "deadlineLabel": "10 Apr 2027 (closing date, check exact time)",
+   "url": "https://unstop.com/hackathons/espresso-100-day-dsa-challenge-vellore-institute-of-technology-chennai-campus-1897756",
+   "source": "unstop",
+   "sources": [
+    "unstop"
+   ]
+  },
+  {
+   "id": "sourcehacksv2",
+   "name": "SourceHacks V2",
+   "organization": "SourceHacks",
+   "prizeCurrency": "USD",
+   "prize": 100,
+   "prizeType": "cash headline",
+   "deadline": "2027-04-10T23:59:59.000Z",
+   "deadlineLabel": "10 Apr 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "education",
+    "social good"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 21,
+   "url": "https://sourcehacksv2.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "knightlytics",
+   "name": "Knightlytics",
+   "organization": "UCF",
+   "prizeCurrency": "USD",
+   "prize": 100,
+   "prizeType": "cash",
+   "deadline": "2027-04-11T23:59:59.000Z",
+   "deadlineLabel": "11 Apr 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "databases",
+    "machine learning/ai"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 45,
+   "url": "https://knightlytics.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
    "nigeria": false,
    "solo": "unknown",
    "student": "check",
@@ -680,23 +4458,65 @@
    "themes": [
     "web3 ethereum"
    ],
-   "required": "In person Ethereum hackathon. Check official page for application and travel.",
+   "required": "Check official rules for required technology and team size.",
    "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
    "registrations": 0,
    "sample": false,
    "location": "Cannes",
-   "url": "https://ethglobal.com/events",
-   "source": "ethglobal"
+   "organization": "",
+   "id": "ethglobal-ethglobal-cannes-2027",
+   "name": "ETHGlobal Cannes 2027",
+   "source": "ethglobal",
+   "deadline": "2027-04-16T10:36:00.000Z",
+   "url": "https://ethglobal.com/events/cannes2027",
+   "deadlineLabel": "16 Apr 2027 (closing date, check exact time)",
+   "sources": [
+    "ethglobal"
+   ]
   },
   {
-   "id": "ethglobal-new-york-2027",
-   "name": "ETHGlobal New York 2027",
-   "organization": "ETHGlobal",
    "prizeCurrency": "USD",
    "prize": 0,
    "prizeType": "non cash",
-   "deadline": "2027-06-16T23:59:59.000Z",
-   "deadlineLabel": "16 Jun 2027 (closing date, check exact time)",
+   "nigeria": "unknown",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "themes": [
+    "cybersecurity",
+    "ai",
+    "machine learning",
+    "ethical hacking",
+    "phishing detection",
+    "llm security",
+    "fintech",
+    "cloud security",
+    "python",
+    "openai",
+    "n8n",
+    "azure",
+    "linux"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules.",
+   "registrations": 4,
+   "sample": false,
+   "location": "Online",
+   "organization": "M/s SS HACKER TEAM",
+   "id": "dora-sshackerteam",
+   "name": "Cybersecurity & AI Global Challenge 2.0 (2027)",
+   "deadline": "2027-05-10T04:30:00.000Z",
+   "deadlineLabel": "10 May 2027 (closing date, check exact time)",
+   "url": "https://dorahacks.io/hackathon/sshackerteam",
+   "source": "dorahacks",
+   "sources": [
+    "dorahacks"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
    "nigeria": false,
    "solo": "unknown",
    "student": "check",
@@ -704,23 +4524,122 @@
    "themes": [
     "web3 ethereum"
    ],
-   "required": "In person Ethereum hackathon. Check official page for application and travel.",
+   "required": "Check official rules for required technology and team size.",
    "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
    "registrations": 0,
    "sample": false,
-   "location": "New York",
-   "url": "https://ethglobal.com/events",
-   "source": "ethglobal"
+   "location": "New York City",
+   "organization": "",
+   "id": "ethglobal-ethglobal-new-york-2027",
+   "name": "ETHGlobal New York 2027",
+   "source": "ethglobal",
+   "deadline": "2027-06-16T11:07:00.000Z",
+   "url": "https://ethglobal.com/events/newyork2027",
+   "deadlineLabel": "16 Jun 2027 (closing date, check exact time)",
+   "sources": [
+    "ethglobal"
+   ]
   },
   {
-   "id": "ethglobal-tokyo-2027",
-   "name": "ETHGlobal Tokyo 2027",
-   "organization": "ETHGlobal",
+   "id": "medx-hacks",
+   "name": "Health Hacks",
+   "organization": "Independent Student Organizer",
    "prizeCurrency": "USD",
    "prize": 0,
    "prizeType": "non cash",
-   "deadline": "2027-08-25T23:59:59.000Z",
-   "deadlineLabel": "25 Aug 2027 (closing date, check exact time)",
+   "deadline": "2027-06-17T23:59:59.000Z",
+   "deadlineLabel": "17 Jun 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "health",
+    "beginner friendly",
+    "low/no code"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 7,
+   "url": "https://medx-hacks.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "phystech2027",
+   "name": "PhysTech 2027: Physical Activity and Technology Hack Day",
+   "organization": "Binnovative",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-06-26T23:59:59.000Z",
+   "deadlineLabel": "26 Jun 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "6 months left",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "health",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 77,
+   "url": "https://phystech2027.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "checkpoint-2",
+   "name": "checkpoint 2 — build it better",
+   "organization": "Checkpoint",
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
+   "deadline": "2027-07-11T23:59:59.000Z",
+   "deadlineLabel": "11 Jul 2027 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "machine learning/ai",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 2,
+   "url": "https://checkpoint-2.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "prizeCurrency": "USD",
+   "prize": 0,
+   "prizeType": "non cash",
    "nigeria": false,
    "solo": "unknown",
    "student": "check",
@@ -728,23 +4647,26 @@
    "themes": [
     "web3 ethereum"
    ],
-   "required": "In person Ethereum hackathon. Check official page for application and travel.",
+   "required": "Check official rules for required technology and team size.",
    "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
    "registrations": 0,
    "sample": false,
    "location": "Tokyo",
-   "url": "https://ethglobal.com/events",
-   "source": "ethglobal"
+   "organization": "",
+   "id": "ethglobal-ethglobal-tokyo-2027",
+   "name": "ETHGlobal Tokyo 2027",
+   "source": "ethglobal",
+   "deadline": "2027-08-25T10:19:00.000Z",
+   "url": "https://ethglobal.com/events/tokyo2027",
+   "deadlineLabel": "25 Aug 2027 (closing date, check exact time)",
+   "sources": [
+    "ethglobal"
+   ]
   },
   {
-   "id": "ethglobal-lisbon-2027",
-   "name": "ETHGlobal Lisbon 2027",
-   "organization": "ETHGlobal",
    "prizeCurrency": "USD",
    "prize": 0,
    "prizeType": "non cash",
-   "deadline": "2027-10-16T23:59:59.000Z",
-   "deadlineLabel": "16 Oct 2027 (closing date, check exact time)",
    "nigeria": false,
    "solo": "unknown",
    "student": "check",
@@ -752,13 +4674,85 @@
    "themes": [
     "web3 ethereum"
    ],
-   "required": "In person Ethereum hackathon. Check official page for application and travel.",
+   "required": "Check official rules for required technology and team size.",
    "risk": "In person event. Confirm travel, visa and Nigeria eligibility before building.",
    "registrations": 0,
    "sample": false,
    "location": "Lisbon",
-   "url": "https://ethglobal.com/events",
-   "source": "ethglobal"
+   "organization": "",
+   "id": "ethglobal-ethglobal-lisbon-2027",
+   "name": "ETHGlobal Lisbon 2027",
+   "source": "ethglobal",
+   "deadline": "2027-10-16T10:24:00.000Z",
+   "url": "https://ethglobal.com/events/lisbon2027",
+   "deadlineLabel": "16 Oct 2027 (closing date, check exact time)",
+   "sources": [
+    "ethglobal"
+   ]
+  },
+  {
+   "id": "unitedhacksv10",
+   "name": "United Hacks V10",
+   "organization": "Hack United",
+   "prizeCurrency": "USD",
+   "prize": 1,
+   "prizeType": "cash",
+   "deadline": "2028-01-09T23:59:59.000Z",
+   "deadlineLabel": "9 Jan 2028 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "beginner friendly",
+    "education",
+    "open ended"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 17,
+   "url": "https://unitedhacksv10.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
+  },
+  {
+   "id": "brewing-codes-4-0",
+   "name": "Brewing Codes 4.0",
+   "organization": "HARD MODE",
+   "prizeCurrency": "USD",
+   "prize": 100000,
+   "prizeType": "cash",
+   "deadline": "2028-03-27T23:59:59.000Z",
+   "deadlineLabel": "27 Mar 2028 (Devpost closing date, check exact time)",
+   "timeLeftLabel": "Upcoming",
+   "nigeria": "unknown",
+   "nigeriaNote": "",
+   "solo": "unknown",
+   "student": "check",
+   "inviteOnly": false,
+   "inviteNote": "",
+   "themes": [
+    "low/no code",
+    "machine learning/ai",
+    "web"
+   ],
+   "required": "Check official rules for required technology and team size.",
+   "risk": "Confirm Nigeria eligibility in the official rules before building.",
+   "location": "Online",
+   "registrations": 134,
+   "url": "https://brewing-codes-4-0.devpost.com/",
+   "sample": false,
+   "source": "devpost",
+   "sources": [
+    "devpost"
+   ]
   }
  ]
 }

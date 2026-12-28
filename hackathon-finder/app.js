@@ -2,8 +2,9 @@
 // labelled sample data last. Every listing must be verified on its own page before joining.
 export const SAMPLE_NOTE = "Sample data checked 28 December 2026, shown only because live Devpost data could not be loaded. Verify prize, deadline and eligibility on the official page before you join.";
 export const LIVE_NOTE = "Live listings merged and deduplicated from Devpost, DoraHacks and Unstop public APIs in the visitor browser, plus MLH, ETHGlobal and HackerEarth through the hourly snapshot. Listing data often does not carry country eligibility, team size or student gates, so confirm Nigeria eligibility, solo entry and required technology in the official rules before joining. Headline prizes can mix cash with credits or other rewards, and prizes stay in their listed currency.";
-export const DORAHACKS_API = "https://dorahacks.io/api/hackathon/?status=ongoing&page=1";
-export const DORAHACKS_UPCOMING_API = "https://dorahacks.io/api/hackathon/?status=upcoming&page=1";
+export const DORAHACKS_API = "https://dorahacks.io/api/v1/hub/hackathons?status=ongoing&page=1";
+export const DORAHACKS_UPCOMING_API = "https://dorahacks.io/api/v1/hub/hackathons?status=upcoming&page=1";
+export const HACKEREARTH_API = "https://www.hackerearth.com/api/community/challenges/compete/";
 export const UNSTOP_API = "https://unstop.com/api/public/opportunity/search-result?opportunity=hackathons&per_page=50&oppstatus=open";
 export const DEVPOST_API = "https://devpost.com/api/hackathons?challenge_type%5B%5D=online&status%5B%5D=open&status%5B%5D=upcoming&order_by=deadline&per_page=50";
 // Researched 28 December 2026: Nigeria excluded or not eligible for solo entry.
@@ -109,14 +110,14 @@ function isoLabel(iso){ const d=new Date(iso); return isNaN(d) ? "Check official
 function baseListing(o){ return { prizeCurrency:"USD", prize:0, prizeType:"non cash", nigeria:"unknown", solo:"unknown", student:"check", inviteOnly:false, themes:[], required:"Check official rules for required technology and team size.", risk:"Confirm Nigeria eligibility in the official rules before building.", registrations:0, sample:false, location:"Online", organization:"", ...o }; }
 export function normalizeDoraHacks(h){
   const uname = h.uname || h.slug || slugify(h.title || h.name);
-  const end = h.end_time || h.endTime || h.submission_end_time || h.deadline;
+  const end = h.timeline_end || h.end_time || h.endTime || h.submission_end_time || h.deadline;
   const deadline = typeof end === "number" ? new Date(end * (end < 1e12 ? 1000 : 1)).toISOString() : (end || new Date(Date.now()+86400000).toISOString());
   const prize = Number(h.bonus_price || h.prize_pool || h.total_prize || 0) || 0;
-  const virtual = /virtual|online/i.test(h.participation_form || h.location || "Virtual");
-  return baseListing({ id:"dora-"+uname, name:String(h.title||h.name||"Untitled hackathon").trim(), organization:h.organizer_name||h.organization||"",
+  const virtual = /virtual|online/i.test(h.venue_form || h.participation_form || h.location || "Virtual");
+  return baseListing({ id:"dora-"+uname, name:String(h.title||h.name||"Untitled hackathon").trim(), organization:(h.owner && h.owner.name)||h.organizer_name||h.organization||"", prizeCurrency: /^[A-Z]{3}$/.test(h.bonus_token||"") ? h.bonus_token : "USD",
     prize, prizeType: prize>0 ? "cash headline" : "non cash", deadline, deadlineLabel: isoLabel(deadline),
-    nigeria: virtual ? "unknown" : false, location: virtual ? "Online" : (h.participation_form||"In person"),
-    themes: [].concat(h.field||[], h.tags||[]).map(t=>String(t.name||t).toLowerCase()),
+    nigeria: virtual ? "unknown" : false, location: virtual ? "Online" : (h.venue_form||h.participation_form||"In person"),
+    themes: [].concat(h.field||[], typeof h.tags==="string" ? h.tags.split(",") : (h.tags||[]), h.ecosystem ? String(h.ecosystem).split(",") : []).map(t=>String(t.name||t).trim().toLowerCase()).filter(Boolean),
     registrations: h.hackers_count||h.participants_count||0,
     risk: virtual ? "DoraHacks prizes are often paid in tokens. Confirm cash value and Nigeria eligibility in the official rules." : "In person event. Confirm travel and Nigeria eligibility before building.",
     url:"https://dorahacks.io/hackathon/"+uname, source:"dorahacks" });
@@ -138,6 +139,15 @@ export function normalizeUnstop(h){
     registrations: h.registerCount || h.reg_count || 0,
     risk: online ? "Unstop is India centred. Confirm Nigeria eligibility and prize payout country in the official rules." : "Offline event, likely in India. Confirm travel and Nigeria eligibility before building.",
     url: /^https:\/\/unstop\.com\//.test(h.seo_url||"") ? h.seo_url : "https://unstop.com/hackathons", source:"unstop" });
+}
+export function normalizeHackerEarth(h){
+  const deadline = h.end ? new Date(/Z$|[+-]\d\d:?\d\d$/.test(h.end) ? h.end : h.end + "Z").toISOString() : new Date(Date.now()+86400000).toISOString();
+  const url = /^https:\/\/www\.hackerearth\.com\//.test(h.url||"") ? h.url : "https://www.hackerearth.com/challenges/hackathon/" + (h.slug||"");
+  return baseListing({ id:"hackerearth-"+(h.slug||slugify(h.title)), name:String(h.title||"Untitled hackathon").trim(),
+    organization:h.company_name||"", deadline, deadlineLabel: isoLabel(deadline),
+    solo: h.min_team_size === 1 ? true : "unknown", themes:["hackerearth", String(h.type||"hackathon").toLowerCase()],
+    registrations:h.subscription_count||0, url, source:"hackerearth",
+    risk:"Prize is not in the HackerEarth listing feed. Confirm prize, cash value and Nigeria eligibility on the official page." });
 }
 // Rows already normalized by the hourly snapshot script (MLH, ETHGlobal, HackerEarth).
 export function normalizeGeneric(h){
@@ -196,6 +206,12 @@ export async function fetchLiveListings(fetchFn = fetch) {
       if (!rows.length) throw new Error("no listings");
       return rows.map(normalizeUnstop);
     }],
+    ["hackerearth", async () => {
+      const data = await fetchJson(HACKEREARTH_API, fetchFn);
+      const rows = (data.data || []).filter(h => /hackathon/i.test(h.type||"") && new Date(h.end) > new Date());
+      if (!rows.length) throw new Error("no listings");
+      return rows.map(normalizeHackerEarth);
+    }],
   ];
   const settled = await Promise.allSettled(jobs.map(([,fn]) => fn()));
   let listings = [];
@@ -210,11 +226,12 @@ export async function fetchLiveListings(fetchFn = fetch) {
     const snapRows = [].concat((snap.listings||[]).map(normalizeGeneric),
       listings.length ? [] : (snap.hackathons||[]).map(normalizeDevpost));
     if (snapRows.length) { listings = listings.concat(snapRows);
-      perSource.snapshot = { ok:true, count:snapRows.length, fetchedAt:snap.fetchedAt||null }; }
+      perSource.snapshot = { ok:true, count:snapRows.length, fetchedAt:snap.fetchedAt||null };
+      for (const r of snapRows) { const k=r.source||"snapshot"; if (!perSource[k] || !perSource[k].ok) perSource[k]={ok:true,count:(perSource[k]&&perSource[k].count||0)+1,via:"snapshot"}; } }
   } catch (e) { perSource.snapshot = { ok:false, error:String(e.message||e) }; }
   if (listings.length) {
     const deduped = dedupeListings(listings);
-    const liveCount = ["devpost","dorahacks","unstop"].filter(k => perSource[k] && perSource[k].ok).length;
+    const liveCount = ["devpost","dorahacks","unstop","hackerearth"].filter(k => perSource[k] && perSource[k].ok && !perSource[k].via).length;
     return { listings: deduped, source: { mode: liveCount ? "live" : "snapshot", fetchedAt: new Date().toISOString(), note: LIVE_NOTE, total: deduped.length, perSource } };
   }
   return { listings: HACKATHONS, source: { mode: "sample", fetchedAt: null, note: SAMPLE_NOTE, perSource } };
@@ -266,7 +283,7 @@ function render(){
   for (const h of results){
     const card = document.createElement("article"); card.className = "card";
     card.innerHTML = `<div class="card-top"><h3></h3><span class="badge ${h.prizeType.startsWith("cash") ? "cash" : "credit"}">${h.prizeType.startsWith("cash") ? "Cash" : "Non cash"}</span></div>
-      <p class="prize">${money(h.prize)} <span>${h.prizeType}</span></p>
+      <p class="prize">${money(h.prize, h.prizeCurrency)} <span>${h.prizeType}</span></p>
       <p class="meta">Closes ${h.deadlineLabel} · ${h.daysLeft} days left</p>
       <p class="meta">Needs: ${h.required}</p>
       <p class="meta">${h.nigeria === false ? "Nigeria: excluded, see risk" : h.nigeria === "unknown" ? "Nigeria: confirm in official rules" : "Nigeria eligible in sample data"}${h.inviteOnly ? " · Invite only" : ""}${h.registrations ? " · " + h.registrations.toLocaleString("en-US") + " registered" : ""}</p>
@@ -278,8 +295,9 @@ function render(){
     card.querySelector("h3").textContent = h.name;
     list.append(card);
   }
-  const srcLabel = state.source.mode === "live" ? "live listings, Devpost, DoraHacks, Unstop and snapshot sources merged" : state.source.mode === "snapshot" ? "snapshot listings" : "sample listings (live data unavailable)";
-  document.querySelector("#count").textContent = results.length + " " + srcLabel + ", soonest first";
+  const counts = {}; for (const h of results) for (const src of (h.sources||[h.source||"sample"])) counts[src]=(counts[src]||0)+1;
+  const countLabel = Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+" "+v).join(", ");
+  document.querySelector("#count").textContent = results.length + " listings (" + countLabel + "), soonest first";
   const status = document.querySelector("#data-status");
   if (status) status.textContent = state.source.note + (state.source.fetchedAt ? " Fetched " + new Date(state.source.fetchedAt).toLocaleString("en-GB", { timeZone: "Africa/Lagos" }) + " Lagos time." : "");
   list.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => showPlan(b.dataset.plan)));

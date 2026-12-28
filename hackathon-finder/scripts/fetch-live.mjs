@@ -4,7 +4,7 @@
 // failing never sinks the rest. Output is normalized, deduplicated listings
 // in live.json beside the site, same origin so no CORS issue.
 import { writeFileSync } from "node:fs";
-import { normalizeDevpost, normalizeDoraHacks, normalizeUnstop, normalizeGeneric, dedupeListings, slugify } from "../app.js";
+import { normalizeDevpost, normalizeDoraHacks, normalizeUnstop, normalizeGeneric, normalizeHackerEarth, dedupeListings, slugify } from "../app.js";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 async function get(url, headers = {}) {
@@ -70,7 +70,7 @@ const fetchers = {
   dorahacks: async () => {
     const rows = [];
     for (const status of ["ongoing", "upcoming"]) {
-      const data = await getJson(`https://dorahacks.io/api/hackathon/?status=${status}&page=1`, { Referer: "https://dorahacks.io/" });
+      const data = await getJson(`https://dorahacks.io/api/v1/hub/hackathons?status=${status}&page=1`, { Referer: "https://dorahacks.io/" });
       rows.push(...(data.results || data.data || []));
     }
     return rows.filter(h => h.uname || h.slug).map(normalizeDoraHacks);
@@ -101,12 +101,8 @@ const fetchers = {
       (e, loc) => /online|virtual|global hack week/i.test(loc + " " + e.name));
   },
   hackerearth: async () => {
-    const html = await (await get("https://www.hackerearth.com/challenges/")).text();
-    const events = embeddedJson(html);
-    return pageListings(events, "hackerearth", e => {
-      const u = e.node.url || e.node.challenge_url || "";
-      return /^https:\/\/www\.hackerearth\.com\//.test(u) ? u : "https://www.hackerearth.com/challenges/";
-    }, () => true);
+    const data = await getJson("https://www.hackerearth.com/api/community/challenges/compete/");
+    return (data.data || []).filter(h => /hackathon/i.test(h.type || "") && new Date(h.end) > new Date()).map(normalizeHackerEarth);
   },
 };
 
