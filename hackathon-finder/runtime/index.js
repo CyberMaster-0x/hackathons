@@ -7,14 +7,14 @@
 
 export { Engine } from "./engine.js";
 export { TraceBus } from "./trace.js";
-export { mountApp } from "./ui.js";
+export { mountApp } from "./ui.js?v=20261228e";
 export { AgentNetwork, validateNetwork, ChatMessageType } from "./kernel.js";
 export { parseHocon } from "./hocon.js";
 export { ActionRegistry } from "./actions.js";
 
 import { Engine } from "./engine.js";
 import { TraceBus } from "./trace.js";
-import { mountApp } from "./ui.js";
+import { mountApp } from "./ui.js?v=20261228e";
 import { getSelectedByokProfile, loadTabByokSetup } from "./byok.js";
 import { OpenRouterConnect } from "./openrouter-connect.js";
 import { OtariConnect } from "./otari-connect.js";

@@ -160,3 +160,17 @@ check("developer graph and log collapsed, chat visible outside", () => {
   assert.match(site, /localStorage\.setItem\("nsweb-dev", "0"\)/);
 });
 console.log("developer details tests done, total " + passed + " checks");
+check("saved API key never rendered, settings collapsed", () => {
+  const ui = read2(new URL("../runtime/ui.js", import.meta.url), "utf8");
+  assert.deepEqual([...ui.matchAll(/keyEl\.value\s*=\s*([^;]+);/g)].map(m => m[1]), ['""'], "key field only ever cleared");
+  assert.match(ui, /setSavedKey\(loadTabByokSetup\(selectedProfile\)\.key\)/);
+  assert.match(ui, /Saved key hidden\. Paste a new key to replace it/);
+  assert.match(ui, /<details class="ns-settings">/);
+  assert.match(ui, /disclosure\.open = false/);
+  const line = read2(new URL("../runtime/in-use-line.js", import.meta.url), "utf8");
+  assert.ok(!line.includes("key ending") && !line.includes("slice(-4)"), "no key ending shown");
+  assert.match(line, /key saved hidden/);
+  const html = read2(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(!/<details class="assistant-settings"[^>]*\bopen\b/.test(html), "settings start collapsed");
+});
+console.log("api key privacy tests done, total " + passed + " checks");

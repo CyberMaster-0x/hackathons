@@ -11,14 +11,9 @@ import { isPlaceholderModel, normalizeModelName } from "./model.js";
  * Builds the "In use" line from the setup the chat uses.
  *
  * The provider shows by name when the panel knows it, otherwise as the Provider URL's
- * host. The key shows only by its last four characters.
+ * host. No part of the key is ever shown.
  */
 export class InUseLine {
-  /**
-   * A key needs at least this many characters before its ending is shown.
-   */
-  static MIN_KEY_LENGTH = 12;
-
   /**
    * Build the line's text.
    *
@@ -82,14 +77,13 @@ export class InUseLine {
   }
 
   /**
-   * Describe a key by its last four characters.
+   * Describe a key without revealing any of it.
    *
    * :param key: The key.
-   * :return: "key ending …" and the last four characters, or "key set" for a short key.
+   * :return: "key saved hidden" when a key is set, or "no key set".
    */
   static keyLabel(key) {
-    if (key.length < InUseLine.MIN_KEY_LENGTH) return "key set";
-    return `key ending …${key.slice(-4)}`;
+    return key ? "key saved hidden" : "no key set";
   }
 
   /**

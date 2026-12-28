@@ -27,7 +27,7 @@ import { createTurnStatusController } from "./turn-status.js";
 import { reviewActions, setActionWindowPrompt } from "./action-transport.js";
 import { OpenRouterConnect } from "./openrouter-connect.js";
 import { OtariConnect } from "./otari-connect.js";
-import { InUseLine } from "./in-use-line.js";
+import { InUseLine } from "./in-use-line.js?v=20261228e";
 import { EnterKey } from "./enter-key.js";
 import { isPublisherFundedRouter } from "./engine.js";
 import { trustedHtml } from "./trusted-types.js";
@@ -379,7 +379,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         <div class="ns-key-providers">${providerLinksHtml}</div>
         <div class="ns-hint">Free tiers have usage limits and may vary by region. Other providers may require billing.</div>
       </div>
-      <label><span>API key <span aria-hidden="true">*</span></span><input id="ns-key" type="password" autocomplete="off" placeholder="Paste your API key" required aria-required="true"></label>
+      <label><span>API key <span aria-hidden="true">*</span></span><input id="ns-key" type="password" placeholder="Paste your API key" autocomplete="new-password" spellcheck="false" required aria-required="true"></label>
       <div class="ns-openrouter-key" hidden>
         <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">Manage this key on OpenRouter <span aria-hidden="true">↗</span></a>
         <div class="ns-hint">See what it spends, set a spending limit, or revoke it.</div>
@@ -416,7 +416,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       </div>
     </div>`;
   const settingsHtml = `
-    <details class="ns-settings"${needsByok ? " open" : ""}>
+    <details class="ns-settings">
       <summary>⚙ ${AI_MODEL_SETTINGS_LABEL}</summary>
       ${settingsBodyHtml}
     </details>`;
@@ -486,7 +486,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       const disclosure = settingsSlot.closest("details");
       if (disclosure && root.contains(disclosure)) {
         disclosure.classList.add("ns-settings");
-        if (needsByok) disclosure.open = true;
+        disclosure.open = false;
         settingsSlot.innerHTML = trustedHtml(settingsBodyHtml);
       } else {
         settingsSlot.innerHTML = trustedHtml(settingsHtml);
@@ -1097,6 +1097,22 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const profileNameEl = root.querySelector("#ns-profile-name");
   const routerEl = root.querySelector("#ns-router");
   const keyEl = root.querySelector("#ns-key");
+  // A saved key is never written back into the password field: rendered dots
+  // would reveal its length. It stays in this closure; the field only ever
+  // holds a newly typed replacement and starts blank.
+  let savedKey = "";
+  const enteredKey = () => keyEl.value.trim();
+  const effectiveKey = () => enteredKey() || savedKey;
+  const setSavedKey = (key) => {
+    savedKey = String(key || "").trim();
+    keyEl.value = "";
+    keyEl.placeholder = savedKey
+      ? "Saved key hidden. Paste a new key to replace it"
+      : "Paste your API key";
+    keyEl.required = !savedKey;
+    keyEl.setAttribute("aria-required", String(!savedKey));
+  };
+  const keyState = { get value() { return effectiveKey(); } };
   const modelEl = root.querySelector("#ns-model");
   const modelOptionsEl = root.querySelector("#ns-model-options");
   const hintEl = root.querySelector("#ns-router-hint");
@@ -1111,9 +1127,9 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   // An otari.ai key gets a link to the keys page on otari.ai.
   const otariKeyEl = root.querySelector(".ns-otari-key");
   const refreshKeyHelp = () => {
-    if (keyHelpEl) keyHelpEl.hidden = keyEl.value.trim().length > 0;
-    OpenRouterConnect.refreshKeyLink(keyEl, openRouterKeyEl);
-    OtariConnect.refreshKeyLink(keyEl, otariKeyEl);
+    if (keyHelpEl) keyHelpEl.hidden = effectiveKey().length > 0;
+    OpenRouterConnect.refreshKeyLink(keyState, openRouterKeyEl);
+    OtariConnect.refreshKeyLink(keyState, otariKeyEl);
   };
   // The compiled LLM may already point at BYOK after a saved-profile upgrade.
   // New manifests identify an opt-in mock separately; retain compatibility with
@@ -1157,14 +1173,15 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
 
   routerEl.value = engine.routerOverride || engine.top?.llm?.baseUrl || byokRouter || mockUrl;
   modelEl.value = engine.modelOverride || "";
-  // The key shown comes from the same source as the router and model the engine
-  // uses, so it never shows another setup's key next to this tab's router.
-  keyEl.value = loadTabByokSetup(selectedProfile).key;
+  // The saved key comes from the same source as the router and model the engine
+  // uses, so it never pairs another setup's key with this tab's router. It is
+  // kept out of the field entirely (see setSavedKey).
+  setSavedKey(loadTabByokSetup(selectedProfile).key);
   // The provider whose settings the form holds. Another key from the same provider
   // does not fill in that provider's defaults again.
-  let formProvider = providerForApiKey(keyEl.value);
-  OpenRouterConnect.refreshKeyLink(keyEl, openRouterKeyEl);
-  OtariConnect.refreshKeyLink(keyEl, otariKeyEl);
+  let formProvider = providerForApiKey(effectiveKey());
+  OpenRouterConnect.refreshKeyLink(keyState, openRouterKeyEl);
+  OtariConnect.refreshKeyLink(keyState, otariKeyEl);
   profileNameEl.value = selectedProfile?.name || "";
 
   const profileStorageText = canUseByokCookie()
@@ -1185,8 +1202,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const applyProfileToForm = (profile) => {
     if (!profile) return;
     profileNameEl.value = profile.name || "";
-    keyEl.value = profile.key || "";
-    formProvider = providerForApiKey(keyEl.value);
+    setSavedKey(profile.key || "");
+    formProvider = providerForApiKey(effectiveKey());
     refreshKeyHelp();
     modelEl.value = profile.model || "";
     routerEl.value = resolveByokRouter(profile.router || "");
@@ -1194,7 +1211,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   };
   const currentProfileDraft = (id) => {
     let router = routerEl.value.trim();
-    const key = keyEl.value.trim();
+    const key = effectiveKey();
     const model = normalizeModelName(modelEl.value);
     if ((key || model) && byokRouter && isMockRouter(router)) {
       router = byokRouter;
@@ -1220,6 +1237,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     if (!res.profile) return null;
     profileStore = res.store;
     selectedProfile = res.profile;
+    setSavedKey(res.profile.key);
     profileNameEl.value = res.profile.name;
     refreshProfileOptions(res.profile.id);
     setProfileHint(`Saved setup "${res.profile.name}".`);
@@ -1241,7 +1259,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     url && ((mockUrl && normalizedRouter(url) === normalizedRouter(mockUrl)) || /:8003(\/|$)/.test(url)),
   );
   const refreshHint = () => {
-    const hasKey = keyEl.value.trim().length > 0;
+    const hasKey = effectiveKey().length > 0;
     if (hasKey && isMockRouter(routerEl.value.trim())) {
       hintEl.className = "ns-hint warn";
       hintEl.textContent = `⚠ This router is the MOCK (ignores your key). It will be switched to the real proxy ${byokRouter || ""} when you save.`;
@@ -1327,7 +1345,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   };
   validateConfiguredModel = async (requireActiveKey = true) => {
     let router = routerEl.value.trim();
-    const key = keyEl.value.trim();
+    const key = effectiveKey();
     const model = normalizeModelName(modelEl.value);
     modelEl.value = model;
     if (requireActiveKey && !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo")) {
@@ -1406,10 +1424,10 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       if (isPublisherFundedRouter(manifest, routerEl.value.trim())) routerEl.value = "";
       root.querySelector(".ns-settings-advanced").open = true;
       setProfileHint(unrecognizedKeyMessage());
-    } else if (!key && needsByok) {
+    } else if (!key && !savedKey && needsByok) {
       setProfileHint(setupMessage, "warn");
     }
-    if (profileEl.value && selectedProfile?.key !== keyEl.value.trim()) profileEl.value = "";
+    if (profileEl.value && selectedProfile?.key !== effectiveKey()) profileEl.value = "";
     refreshKeyHelp();
     refreshHint();
   });
@@ -1426,8 +1444,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       const provider = API_KEY_PROVIDERS.find((candidate) => candidate.name === link.dataset.nsProvider);
       if (!provider) return;
       // A key recognized as another provider's must not be sent to this provider.
-      const keyProvider = providerForApiKey(keyEl.value.trim());
-      if (keyProvider && keyProvider !== provider) keyEl.value = "";
+      const keyProvider = providerForApiKey(effectiveKey());
+      if (keyProvider && keyProvider !== provider) setSavedKey("");
       refreshKeyHelp();
       applyProviderDefaults(provider, `${provider.name} selected. Create a key in the new tab, then paste it here.`);
     });
@@ -1457,6 +1475,9 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       setProfileHint(`Loaded setup "${selectedProfile.name}". Select Save and start to use it for this page.`);
     } else {
       profileNameEl.value = "";
+      setSavedKey("");
+      formProvider = null;
+      refreshKeyHelp();
       setProfileHint();
     }
     refreshProfileOptions(id);
@@ -1472,6 +1493,10 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     profileStore = deleteByokProfile(id);
     selectedProfile = getSelectedByokProfile(profileStore);
     refreshProfileOptions(profileStore.selectedId);
+    setSavedKey("");
+    formProvider = null;
+    refreshKeyHelp();
+    refreshHint();
     setProfileHint(`Deleted setup "${oldName}".`);
   });
   refreshHint();
@@ -1487,7 +1512,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   root.querySelector("#ns-apply").addEventListener("click", async () => {
     const p = new URLSearchParams(location.search);
     p.delete("key"); // the key must never appear in the URL
-    const key = keyEl.value.trim();
+    const key = effectiveKey();
     const model = normalizeModelName(modelEl.value);
     modelEl.value = model;
     if (!key) {

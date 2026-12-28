@@ -10,7 +10,7 @@ export class AssistantMount {
     const siteBase = new URL("./", import.meta.url).href;
     AssistantMount.prepareDeveloperDetails();
     try {
-      const { boot } = await import("./runtime/index.js");
+      const { boot } = await import("./runtime/index.js?v=20261228e");
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
