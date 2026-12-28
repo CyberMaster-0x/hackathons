@@ -49,7 +49,7 @@ export class AssistantMount {
       heading.id = "join-review-title";
       heading.textContent = "Request approval to join " + check.name + "?";
       const sentence = document.createElement("p");
-      sentence.textContent = "This records a request in a demo store only. It does not register you, agree to rules, or submit anything. A human decides next.";
+      sentence.textContent = "Hackathon: " + check.name + " (" + (items[0].arguments || {}).id + ") on this site. This records a request in a demo store only. It does not register you, agree to rules, or submit anything. A human decides next.";
       const confirm = document.createElement("button");
       confirm.textContent = "Request approval";
       confirm.className = "primary";
