@@ -27,6 +27,19 @@ Listing data often does not carry country eligibility, team size or student gate
 - `website_plan_entry` builds a dated entry plan for one listing.
 - `website_request_join_approval` is marked irreversible, so the browser asks first. Demo store only.
 
+## Telegram alerts
+
+Visitors set country, keywords, cash only, minimum prize, closing window and
+solo friendly on the site, then subscribe in Telegram. Preferences travel in
+the bot deep link. A free Cloudflare Worker in `telegram-worker/` stores
+subscribers in KV, sends new matching hackathons once, and sends deadline
+reminders 7, 3 and 1 day before closing on a daily cron. Every alert carries
+the same approval gate as the site. Approve opens the official page, Skip
+hides the listing, Remind me watches it. Nothing is registered for the user.
+The bot token lives only as a Cloudflare secret, never in this repo or on the
+site, and the webhook rejects calls without its secret header. Setup steps are
+in `telegram-worker/SETUP.md`. Tests: `node telegram-worker/tests/telegram.test.mjs`.
+
 ## Open Agentic Web fit
 
 Public `agent-manifest.json` at the site base, one network named `hackathon_finder`, front agent `finder`, resolved network file with no substitutions, browser runtime with bring your own key, closed peer policy, no API keys in published files, consent before the irreversible action. The runtime and bridge come from the official agentic web example under Apache 2.0. See `RUNTIME_LICENSE.txt` and `runtime/LICENSE.txt`.
