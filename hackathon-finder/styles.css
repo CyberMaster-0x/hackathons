@@ -14,7 +14,6 @@ button:hover{border-color:var(--teal);color:var(--teal-dark)}
 button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
 button.primary:hover{background:var(--teal-dark);color:#fff}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #99f6e4;outline-offset:2px}
-.sample-note{font-size:14px;color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:10px 14px;max-width:36em}
 .panel{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--soft)}
 .panel-title{margin:0;color:var(--teal);font-weight:750;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
 .panel-name{font-size:24px;font-weight:800;margin:8px 0 4px}

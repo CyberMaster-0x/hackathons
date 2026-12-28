@@ -298,8 +298,6 @@ function render(){
   const counts = {}; for (const h of results) for (const src of (h.sources||[h.source||"sample"])) counts[src]=(counts[src]||0)+1;
   const countLabel = Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+" "+v).join(", ");
   document.querySelector("#count").textContent = results.length + " listings (" + countLabel + "), soonest first";
-  const status = document.querySelector("#data-status");
-  if (status) status.textContent = state.source.note + (state.source.fetchedAt ? " Fetched " + new Date(state.source.fetchedAt).toLocaleString("en-GB", { timeZone: "Africa/Lagos" }) + " Lagos time." : "");
   list.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => showPlan(b.dataset.plan)));
   list.querySelectorAll("[data-join]").forEach(b => b.addEventListener("click", () => confirmJoin(b.dataset.join)));
 }
