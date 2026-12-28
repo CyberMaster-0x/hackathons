@@ -48,6 +48,12 @@ h2{font-size:28px;margin:40px 0 6px;letter-spacing:-.01em}
 .how ol{max-width:44em}.how li{margin:8px 0}
 .assistant{border-top:1px solid var(--line);margin-top:48px;padding-top:8px}
 #assistant-status{color:var(--muted)}
+.assistant-tools{display:grid;gap:12px;margin-top:12px}
+.assistant-settings,.developer-details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.assistant-settings>summary,.developer-details>summary{cursor:pointer;font-weight:650;color:var(--muted)}
+.assistant-settings[open]>summary,.developer-details[open]>summary{margin-bottom:12px}
+#agent-app .developer-details .ns-dev{height:auto;max-height:760px}
+#agent-app .developer-details .ns-log{min-height:240px}
 footer{border-top:1px solid var(--line);padding:22px clamp(20px,5vw,64px);color:var(--muted);font-size:14px}
 footer a{color:var(--teal-dark)}
 dialog{border:1px solid var(--line);border-radius:16px;padding:26px;max-width:440px}

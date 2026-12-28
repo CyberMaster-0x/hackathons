@@ -149,3 +149,14 @@ check("seeded snapshot multi source", () => {
   assert.ok(snap.listings.length >= 100);
 });
 console.log("multi source tests done, total " + passed + " checks");
+check("developer graph and log collapsed, chat visible outside", () => {
+  const html = read2(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /<details class="developer-details">\s*<summary>Developer details<\/summary>\s*<div data-ns-slot="agents"><\/div>\s*<\/details>/);
+  assert.ok(!/<details class="developer-details"[^>]*\bopen\b/.test(html), "developer details must start closed");
+  const chatAt = html.indexOf('data-ns-slot="chat"');
+  const developerAt = html.indexOf('class="developer-details"');
+  assert.ok(chatAt > -1 && developerAt > chatAt, "chat slot stays outside and before developer details");
+  const site = read2(new URL("../site.js", import.meta.url), "utf8");
+  assert.match(site, /localStorage\.setItem\("nsweb-dev", "0"\)/);
+});
+console.log("developer details tests done, total " + passed + " checks");

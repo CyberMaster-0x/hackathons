@@ -8,6 +8,7 @@ export class AssistantMount {
   static async start() {
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
+    AssistantMount.prepareDeveloperDetails();
     try {
       const { boot } = await import("./runtime/index.js");
       const booted = await boot("#agent-app", {
@@ -18,6 +19,7 @@ export class AssistantMount {
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       ChatFollow.start(document.querySelector("#agent-app"));
+      AssistantMount.syncDeveloperDetails();
       const needsKey = !booted.engine.mockLLM && !booted.engine.publisherFundedLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
@@ -33,6 +35,30 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  // Developer graph and log start collapsed on every normal load. A saved
+  // developer preference from an earlier visit must not reopen them; only an
+  // explicit ?dev=1 link does. The chat itself stays outside the disclosure.
+  static prepareDeveloperDetails() {
+    if (new URLSearchParams(window.location.search).get("dev") === "1") return;
+    try { window.localStorage.setItem("nsweb-dev", "0"); } catch {}
+  }
+
+  // Keep the Developer details disclosure and the runtime Developer button in
+  // step, whichever one the visitor uses.
+  static syncDeveloperDetails() {
+    const app = document.querySelector("#agent-app");
+    const details = document.querySelector(".developer-details");
+    const toggle = document.querySelector("#ns-devtoggle");
+    if (!app || !details || !toggle) return;
+    if (app.dataset.dev !== "true") details.open = false;
+    toggle.addEventListener("click", () => {
+      details.open = app.dataset.dev === "true";
+    });
+    details.addEventListener("toggle", () => {
+      if (details.open !== (app.dataset.dev === "true")) toggle.click();
+    });
   }
 
   // Own confirmation words for the join approval gate. Everything else uses the runtime dialog.

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Hackathon Finder Agent. Find cash hackathons you can enter from your country, with eligibility flags and a human approval gate before joining.">
 <title>Hackathon Finder Agent</title>
-<link rel="stylesheet" href="styles.css?v=20261228c">
+<link rel="stylesheet" href="styles.css?v=20261228d">
 <script type="module" src="app.js?v=20261228c"></script>
-<script type="module" src="site.js?v=20261228c"></script>
+<script type="module" src="site.js?v=20261228d"></script>
 </head>
 <body>
 <header>
@@ -66,14 +66,17 @@
     <p id="assistant-status" role="status">Connecting the assistant. If this message stays, use the filters above.</p>
     <div id="agent-app">
       <div data-ns-slot="header"></div>
+      <div data-ns-slot="chat"></div>
       <div class="assistant-tools">
-        <div data-ns-slot="agents"></div>
         <details class="assistant-settings">
           <summary>AI model settings</summary>
           <div data-ns-slot="settings"></div>
         </details>
+        <details class="developer-details">
+          <summary>Developer details</summary>
+          <div data-ns-slot="agents"></div>
+        </details>
       </div>
-      <div data-ns-slot="chat"></div>
     </div>
   </section>
 </main>
